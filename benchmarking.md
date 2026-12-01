@@ -1,45 +1,38 @@
 # Strategia e Analisi di Microbenchmarking (JMH, JU2JMH e AMBER)
 
-## 1. Metodi sottoposti a Benchmark
-Sono stati valutati **12 microbenchmark** sul dominio core di `spring-petclinic` (`org.springframework.samples.petclinic.benchmarks`), combinando **3 benchmark scritti manualmente** (`PetClinicDomainBenchmark`) e **9 convertiti da test JUnit 5** tramite **JU2JMH** (`OwnerUnitTest_JU5Benchmark`, `PetUnitTest_JU5Benchmark`):
+## 1. Metodi Benchmarkati e Tassonomia delle Operazioni
+Sono stati eseguiti **14 microbenchmark** su **OpenJDK 21** (`org.springframework.samples.petclinic.benchmarks`), isolati in `src/jmh/java` e attivabili tramite profilo Maven `-Pbenchmarks` per non interferire con JaCoCo, PITest, Gradle e la build ordinaria:
 
-* **Benchmark manuali (`PetClinicDomainBenchmark`):**
-  * `benchmarkVetGetSpecialtiesSorted`: copia e ordinamento delle specialità di `Vet`.
-  * `benchmarkOwnerGetPetByNameWorstCase`: ricerca lineare case-insensitive (`getPet(name, ignoreNew)`) nel caso peggiore.
-  * `benchmarkPetAddVisit`: aggiunta di una `Visit` a un `Pet` con reset stato per iterazione (`@Setup(Level.Iteration)`).
-* **Benchmark convertiti con JU2JMH:**
-  * `OwnerUnitTest_JU5Benchmark` (6): `addPet_WhenPetHasExistingId_AddsPetToOwner`, `addPet_WhenPetIsNew_AddsPetToOwner`, `addVisit_WhenInvalidArguments_ThrowsIllegalArgumentException`, `addVisit_WhenValidPetId_AddsVisitToPet`, `getPetById_WhenPetExistsAndIsNotNew_ReturnsPet`, `getPetByName_CaseInsensitiveAndIgnoreNewFlag_ReturnsExpectedPet`.
-  * `PetUnitTest_JU5Benchmark` (3): `addVisit_WhenVisitAdded_StoresVisitInCollection`, `getVisits_WhenNoVisitsAdded_ReturnsEmptyCollection`, `setAndGetProperties_BirthDateAndType_ReturnsExpectedValues`.
+* **Operazioni di sola lettura (`PetClinicDomainBenchmark`):**
+  * `benchmarkOwnerGetPetLegacyToLowerCase` vs `benchmarkOwnerGetPetEqualsIgnoreCase`: confronto A/B della ricerca case-insensitive su 100 `Pet` nel caso peggiore.
+  * `benchmarkVetGetSpecialtiesPropertyComparator` vs `benchmarkVetGetSpecialtiesTypedComparator`: confronto A/B dell'ordinamento di 20 `Specialty` via reflection Spring (`PropertyComparator`) rispetto a `Comparator` tipizzato.
+* **Operazioni che modificano lo stato (`PetClinicDomainBenchmark`):**
+  * `benchmarkPetAddVisit`: inserimento di una `Visit` pre-inizializzata (data deterministica `2026-01-01`) su un `Pet` con collezione vuota ripristinata a ogni invocazione (`@Setup(Level.Invocation)`).
+* **Scenari composti convertiti da JUnit 5 (`OwnerUnitTest_JU5Benchmark`, `PetUnitTest_JU5Benchmark`):**
+  * 9 metodi convertiti con **JU2JMH** (fork con supporto JUnit 5) a partire dai test unitari del Lab 3, adattati sostituendo le asserzioni JUnit con `Blackhole.consume(...)` e verificando esplicitamente il lancio di `IllegalArgumentException` in `addVisit_WhenInvalidArguments` tramite `IllegalStateException` di guardia. Gli score misurano l'intero scenario di test (setup e invocazioni multiple) e non singole chiamate atomiche.
 
-## 2. Motivazione della Scelta
-I metodi scelti rappresentano le operazioni in-memory più frequenti di PetClinic (scansione collezioni, ordinamento, ricerca entità e validazione). Essendo puri, deterministici e indipendenti da database o contesto Spring, isolano il comportamento del compilatore JIT e i costi di allocazione JVM, evitando *dead-code elimination* tramite valori di ritorno e JMH `Blackhole`.
+## 2. Configurazione Warm-up, Misurazione e Riproducibilità AMBER
+I benchmark sono compilati con `jmh-core` `1.37-extended` (`Mode.Throughput`, `ops/ms`, 1 fork, 1 thread) e `@DynamicHalt(model = "oscnn")` collegato al microservizio Docker `jpt-service` (`-hhost host.docker.internal -hport 50001`).
+* **Riproducibilità JPT:** Nel container `jpt-service` è stato configurato `/service/setup.py` per caricare esclusivamente il modello PyTorch `OSCNN` su CPU (evitando il crash TensorFlow `std::runtime_error: random_device could not be read`) ed è stato convertito il modello caricato con `.double()` in `/service/wrap_oscnn.py` (risolvendo `expected scalar type Double but found Float`).
+* **Significato di `Cnt` e confronto warm-up:** Nel formato JMH esteso da AMBER, `Cnt = 100` indica il numero complessivo di campioni aggregati nella finestra di valutazione (`@Warmup(time = 1s)`, `@Measurement(iterations = 5, time = 2s)`). Nel confronto preliminare tra warm-up da `1s` e `500ms`, la durata totale è scesa da ~17 a ~10 minuti, ma alcuni intervalli di confidenza non si sono sovrapposti (es. `getPetByName`: `14661.30 ± 45.17` vs `16138.65 ± 138.12 ops/ms`), dimostrando che un warm-up troppo breve non garantisce lo stesso regime JIT su tutti i metodi.
 
-## 3. Configurazione Warm-up, Misurazione e AMBER
-I benchmark sono compilati con `jmh-core` `1.37-extended` ed eseguiti su OpenJDK 17 (`Mode.Throughput`, `ops/ms`, 1 fork, 1 thread) con **AMBER** (`@DynamicHalt(model = "oscnn")`) collegato a `jpt-service` su Docker (`host.docker.internal:50001`). Sono state confrontate due strategie di warm-up:
-1. **Baseline AMBER (`1s`):** `@Warmup(time = 1s)`, `@Measurement(iterations = 5, time = 2s)`.
-2. **AMBER ridotto (`500ms`):** `-w 500ms` con lo stesso modello `oscnn`.
+## 3. Risultati su JDK 21 e Confronto Prima/Dopo
 
-In entrambi i run AMBER ha attivato l'arresto dinamico all'iterazione 100 (`Cnt = 100`), riducendo la durata totale da ~17 min a ~10 min con `500ms` mantenendo intervalli di confidenza allineati.
-
-## 4. Risultati e Analisi dei Colli di Bottiglia
-
-| Benchmark | AMBER `1s` (ops/ms) | AMBER `500ms` (ops/ms) |
+| Benchmark (JDK 21, `oscnn`) | Throughput (ops/ms) | Categoria / Confronto |
 | :--- | :---: | :---: |
-| `PetUnitTest.getVisits_Empty` | `49856.88 ± 105.35` | `49840.78 ± 175.11` |
-| `PetUnitTest.setAndGetProperties` | `45455.21 ± 113.75` | `45375.89 ± 189.88` |
-| `OwnerUnitTest.addPet_IsNew` | `39765.58 ± 157.25` | `39506.80 ± 255.55` |
-| `OwnerUnitTest.addPet_ExistingId` | `39592.66 ± 171.81` | `39268.59 ± 297.80` |
-| `OwnerUnitTest.getPetById` | `32811.50 ± 187.45` | `33122.28 ± 165.17` |
-| `OwnerUnitTest.getPetByName` | `14661.30 ± 45.17` | `16138.65 ± 138.12` |
-| `PetUnitTest.addVisit_StoresVisit` | `10611.41 ± 28.09` | `10672.05 ± 37.74` |
-| `OwnerUnitTest.addVisit_ValidPetId` | `9412.05 ± 37.72` | `9442.63 ± 31.12` |
-| `Domain.benchmarkPetAddVisit` | `2821.26 ± 51.36` | `2824.23 ± 60.26` |
-| `Domain.benchmarkOwnerGetPetWorstCase` | `2010.29 ± 4.58` | `2007.03 ± 5.01` |
-| `Domain.benchmarkVetGetSpecialtiesSorted` | `1858.28 ± 25.41` | `1898.31 ± 25.21` |
-| `OwnerUnitTest.addVisit_InvalidArgs` | `576.61 ± 3.58` | `559.92 ± 5.07` |
+| `PetUnitTest.getVisits_WhenNoVisitsAdded` | `49867.84 ± 87.10` | Scenario composto (read) |
+| `PetUnitTest.setAndGetProperties` | `46030.61 ± 154.48` | Scenario composto (mutating) |
+| `OwnerUnitTest.addPet_WhenPetIsNew` | `38475.00 ± 141.05` | Scenario composto (mutating) |
+| `OwnerUnitTest.addPet_WhenPetHasExistingId` | `38215.84 ± 106.19` | Scenario composto (mutating) |
+| `OwnerUnitTest.getPetById` | `32185.85 ± 73.82` | Scenario composto (read) |
+| `Domain.benchmarkPetAddVisit` | `20609.90 ± 75.09` | Mutating (stato controllato) |
+| `OwnerUnitTest.getPetByName` | `18111.33 ± 92.22` | Scenario composto (read) |
+| `PetUnitTest.addVisit_WhenVisitAdded` | `10785.09 ± 25.76` | Scenario composto (mutating) |
+| `OwnerUnitTest.addVisit_WhenValidPetId` | `9892.30 ± 18.06` | Scenario composto (mutating) |
+| `Domain.benchmarkOwnerGetPetEqualsIgnoreCase` | `2975.75 ± 5.92` | **Ottimizzato (+165%)** |
+| `Domain.benchmarkVetGetSpecialtiesTypedComparator` | `1788.10 ± 19.13` | **Ottimizzato (+610%)** |
+| `Domain.benchmarkOwnerGetPetLegacyToLowerCase` | `1123.36 ± 4.89` | Baseline legacy (`toLowerCase`) |
+| `OwnerUnitTest.addVisit_WhenInvalidArguments` | `511.40 ± 0.89` | Scenario eccezioni (3× throw) |
+| `Domain.benchmarkVetGetSpecialtiesPropertyComparator` | `251.84 ± 0.72` | Baseline legacy (reflection) |
 
-* **Colli di bottiglia:** `addVisit_WhenInvalidArguments` (`576.61 ops/ms`) è il più lento per l'istanziazione delle eccezioni e dello stack trace JVM. Nei percorsi nominali, `Vet.getSpecialties()` (`1858.28 ops/ms`) e `Owner.getPet()` worst-case (`2010.29 ops/ms`) sono ~20 volte più lenti degli accessi diretti (`45k–49k ops/ms`) per l'allocazione/ordinamento della `ArrayList` e la scansione lineare $O(n)$.
-* **Criticità risolte:** Su `jpt-service` (Docker) è stato isolato il modello PyTorch `OSCNN` in `setup.py` (evitando il crash TensorFlow `random_device could not be read`) e convertiti i pesi con `.double()` in `wrap_oscnn.py` (risolvendo `expected scalar type Double but found Float`).
-
-## 5. Miglioramenti e Conservazione del Codice
-`Vet.getSpecialties()` era già stato rifattorizzato sostituendo `PropertyComparator.sort` (reflection Spring) con `Comparator` tipizzato, e `Owner.getPet()` ottimizzato con `equalsIgnoreCase()` evitando allocazioni `.toLowerCase()`. Avendo entrambe le classi contratti formali **OpenJML** (`//@ ensures`, `loop_invariant`), le implementazioni verificate sono state preservate intatte.
+**Analisi dei Miglioramenti:** Eliminare la reflection di `PropertyComparator` a favore di un `Comparator` tipizzato incrementa il throughput di **7,1×** (`251.84 → 1788.10 ops/ms`), mentre sostituire `toLowerCase().equals()` con `equalsIgnoreCase()` migliora la ricerca lineare di **2,65×** (`1123.36 → 2975.75 ops/ms`), mantenendo intatte le specifiche formali **OpenJML** di `Vet` e `Owner`.

@@ -100,18 +100,21 @@ public class OwnerUnitTest_JU5Benchmark {
 		Visit visit = new Visit();
 		try {
 			owner.addVisit(null, visit);
+			throw new IllegalStateException("Expected IllegalArgumentException");
 		}
 		catch (IllegalArgumentException e) {
 			bh.consume(e);
 		}
 		try {
 			owner.addVisit(10, null);
+			throw new IllegalStateException("Expected IllegalArgumentException");
 		}
 		catch (IllegalArgumentException e) {
 			bh.consume(e);
 		}
 		try {
 			owner.addVisit(999, visit);
+			throw new IllegalStateException("Expected IllegalArgumentException");
 		}
 		catch (IllegalArgumentException e) {
 			bh.consume(e);
