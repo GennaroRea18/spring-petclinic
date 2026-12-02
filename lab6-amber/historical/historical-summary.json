@@ -1,0 +1,13 @@
+﻿{
+    "Before_Implementation":  "Java Streams",
+    "Before_Score":  1474.541,
+    "Before_Error":  50.749,
+    "After_Implementation":  "ArrayList and sort",
+    "After_Score":  2081.377,
+    "After_Error":  46.131,
+    "Speedup":  1.412,
+    "VariationPercent":  41.15,
+    "Unit":  "ops/ms",
+    "ExitCodeBefore":  0,
+    "ExitCodeAfter":  0
+}

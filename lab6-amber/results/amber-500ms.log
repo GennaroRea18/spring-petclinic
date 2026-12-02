@@ -1,0 +1,1753 @@
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addPet_WhenPetHasExistingId_AddsPetToOwner
+
+# Run progress: 0,00% complete, ETA 00:02:41
+# Fork: 1 of 1
+# Warmup Iteration   1: 34390,130 ops/ms
+# Warmup Iteration   2: 36064,317 ops/ms
+# Warmup Iteration   3: 35640,318 ops/ms
+# Warmup Iteration   4: 35770,972 ops/ms
+# Warmup Iteration   5: 36096,302 ops/ms
+# Warmup Iteration   6: 37012,520 ops/ms
+# Warmup Iteration   7: 36783,645 ops/ms
+# Warmup Iteration   8: 36745,479 ops/ms
+# Warmup Iteration   9: 36914,543 ops/ms
+# Warmup Iteration  10: 35894,120 ops/ms
+# Warmup Iteration  11: 36173,566 ops/ms
+# Warmup Iteration  12: 36809,060 ops/ms
+# Warmup Iteration  13: 36819,400 ops/ms
+# Warmup Iteration  14: 36786,925 ops/ms
+# Warmup Iteration  15: 36819,341 ops/ms
+# Warmup Iteration  16: 36824,840 ops/ms
+# Warmup Iteration  17: 36911,235 ops/ms
+# Warmup Iteration  18: 35656,882 ops/ms
+# Warmup Iteration  19: 35918,054 ops/ms
+# Warmup Iteration  20: 35812,042 ops/ms
+# Warmup Iteration  21: 35819,599 ops/ms
+# Warmup Iteration  22: 36803,511 ops/ms
+# Warmup Iteration  23: 34594,144 ops/ms
+# Warmup Iteration  24: 36854,834 ops/ms
+# Warmup Iteration  25: 36848,503 ops/ms
+# Warmup Iteration  26: 36707,376 ops/ms
+# Warmup Iteration  27: 36412,858 ops/ms
+# Warmup Iteration  28: 36653,931 ops/ms
+# Warmup Iteration  29: 36577,014 ops/ms
+# Warmup Iteration  30: 36097,376 ops/ms
+# Warmup Iteration  31: 36425,672 ops/ms
+# Warmup Iteration  32: 36315,582 ops/ms
+# Warmup Iteration  33: 36426,669 ops/ms
+# Warmup Iteration  34: 36652,480 ops/ms
+# Warmup Iteration  35: 35855,433 ops/ms
+# Warmup Iteration  36: 36777,477 ops/ms
+# Warmup Iteration  37: 36558,719 ops/ms
+# Warmup Iteration  38: 36773,196 ops/ms
+# Warmup Iteration  39: 36410,011 ops/ms
+# Warmup Iteration  40: 36424,923 ops/ms
+# Warmup Iteration  41: 36574,787 ops/ms
+# Warmup Iteration  42: 36455,598 ops/ms
+# Warmup Iteration  43: 33704,573 ops/ms
+# Warmup Iteration  44: 35610,920 ops/ms
+# Warmup Iteration  45: 35412,566 ops/ms
+# Warmup Iteration  46: 35609,536 ops/ms
+# Warmup Iteration  47: 35560,737 ops/ms
+# Warmup Iteration  48: 32191,408 ops/ms
+# Warmup Iteration  49: 32861,964 ops/ms
+# Warmup Iteration  50: 32675,090 ops/ms
+# Warmup Iteration  51: 26963,734 ops/ms
+# Warmup Iteration  52: 27299,264 ops/ms
+# Warmup Iteration  53: 33712,449 ops/ms
+# Warmup Iteration  54: 32807,958 ops/ms
+# Warmup Iteration  55: 32203,611 ops/ms
+# Warmup Iteration  56: 31884,185 ops/ms
+# Warmup Iteration  57: 33452,816 ops/ms
+# Warmup Iteration  58: 27639,797 ops/ms
+# Warmup Iteration  59: 33416,529 ops/ms
+# Warmup Iteration  60: 33561,030 ops/ms
+# Warmup Iteration  61: 33245,964 ops/ms
+# Warmup Iteration  62: 30156,598 ops/ms
+# Warmup Iteration  63: 29835,963 ops/ms
+# Warmup Iteration  64: 32978,856 ops/ms
+# Warmup Iteration  65: 32735,044 ops/ms
+# Warmup Iteration  66: 32902,116 ops/ms
+# Warmup Iteration  67: 27815,887 ops/ms
+# Warmup Iteration  68: 33692,260 ops/ms
+# Warmup Iteration  69: 34199,888 ops/ms
+# Warmup Iteration  70: 33985,832 ops/ms
+# Warmup Iteration  71: 33990,547 ops/ms
+# Warmup Iteration  72: 29217,205 ops/ms
+# Warmup Iteration  73: 29637,056 ops/ms
+# Warmup Iteration  74: 35471,838 ops/ms
+# Warmup Iteration  75: 35208,021 ops/ms
+# Warmup Iteration  76: 35128,588 ops/ms
+# Warmup Iteration  77: 33160,780 ops/ms
+# Warmup Iteration  78: 34675,689 ops/ms
+# Warmup Iteration  79: 35649,780 ops/ms
+# Warmup Iteration  80: 35679,072 ops/ms
+# Warmup Iteration  81: 36149,497 ops/ms
+# Warmup Iteration  82: 30009,515 ops/ms
+# Warmup Iteration  83: 35288,853 ops/ms
+# Warmup Iteration  84: 33218,805 ops/ms
+# Warmup Iteration  85: 34626,051 ops/ms
+# Warmup Iteration  86: 31898,903 ops/ms
+# Warmup Iteration  87: 34287,741 ops/ms
+# Warmup Iteration  88: 32976,443 ops/ms
+# Warmup Iteration  89: 34245,622 ops/ms
+# Warmup Iteration  90: 29943,227 ops/ms
+# Warmup Iteration  91: 31593,006 ops/ms
+# Warmup Iteration  92: 29935,437 ops/ms
+# Warmup Iteration  93: 32467,688 ops/ms
+# Warmup Iteration  94: 34370,796 ops/ms
+# Warmup Iteration  95: 33876,685 ops/ms
+# Warmup Iteration  96: 35215,028 ops/ms
+# Warmup Iteration  97: 36058,929 ops/ms
+# Warmup Iteration  98: 35233,550 ops/ms
+# Warmup Iteration  99: 35458,355 ops/ms
+# Warmup Iteration 100: 34427,811 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addPet_WhenPetHasExistingId_AddsPetToOwner":
+  34440,805 ▒(99.9%) 832,151 ops/ms [Average]
+  (min, avg, max) = (26963,734, 34440,805, 37012,520), stdev = 2453,616
+  CI (99.9%): [33608,654, 35272,956] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addPet_WhenPetIsNew_AddsPetToOwner
+
+# Run progress: 7,14% complete, ETA 00:11:04
+# Fork: 1 of 1
+# Warmup Iteration   1: 30920,858 ops/ms
+# Warmup Iteration   2: 36290,291 ops/ms
+# Warmup Iteration   3: 36437,522 ops/ms
+# Warmup Iteration   4: 35320,607 ops/ms
+# Warmup Iteration   5: 36429,440 ops/ms
+# Warmup Iteration   6: 35681,896 ops/ms
+# Warmup Iteration   7: 34016,476 ops/ms
+# Warmup Iteration   8: 31172,569 ops/ms
+# Warmup Iteration   9: 27039,157 ops/ms
+# Warmup Iteration  10: 33888,577 ops/ms
+# Warmup Iteration  11: 33839,804 ops/ms
+# Warmup Iteration  12: 33608,246 ops/ms
+# Warmup Iteration  13: 35572,767 ops/ms
+# Warmup Iteration  14: 35565,537 ops/ms
+# Warmup Iteration  15: 35510,871 ops/ms
+# Warmup Iteration  16: 36271,266 ops/ms
+# Warmup Iteration  17: 35370,648 ops/ms
+# Warmup Iteration  18: 35344,765 ops/ms
+# Warmup Iteration  19: 35544,031 ops/ms
+# Warmup Iteration  20: 34801,325 ops/ms
+# Warmup Iteration  21: 29095,623 ops/ms
+# Warmup Iteration  22: 34456,867 ops/ms
+# Warmup Iteration  23: 34574,147 ops/ms
+# Warmup Iteration  24: 34743,083 ops/ms
+# Warmup Iteration  25: 34301,356 ops/ms
+# Warmup Iteration  26: 34990,265 ops/ms
+# Warmup Iteration  27: 35192,711 ops/ms
+# Warmup Iteration  28: 35431,439 ops/ms
+# Warmup Iteration  29: 30127,760 ops/ms
+# Warmup Iteration  30: 33192,926 ops/ms
+# Warmup Iteration  31: 28719,834 ops/ms
+# Warmup Iteration  32: 33109,850 ops/ms
+# Warmup Iteration  33: 33732,110 ops/ms
+# Warmup Iteration  34: 32697,808 ops/ms
+# Warmup Iteration  35: 34469,011 ops/ms
+# Warmup Iteration  36: 32732,276 ops/ms
+# Warmup Iteration  37: 31920,776 ops/ms
+# Warmup Iteration  38: 33204,923 ops/ms
+# Warmup Iteration  39: 34438,490 ops/ms
+# Warmup Iteration  40: 34057,222 ops/ms
+# Warmup Iteration  41: 30348,837 ops/ms
+# Warmup Iteration  42: 34353,659 ops/ms
+# Warmup Iteration  43: 34958,219 ops/ms
+# Warmup Iteration  44: 35400,648 ops/ms
+# Warmup Iteration  45: 34438,660 ops/ms
+# Warmup Iteration  46: 35477,015 ops/ms
+# Warmup Iteration  47: 35726,709 ops/ms
+# Warmup Iteration  48: 36035,635 ops/ms
+# Warmup Iteration  49: 31123,835 ops/ms
+# Warmup Iteration  50: 33757,532 ops/ms
+# Warmup Iteration  51: 30454,164 ops/ms
+# Warmup Iteration  52: 34236,749 ops/ms
+# Warmup Iteration  53: 34392,037 ops/ms
+# Warmup Iteration  54: 35579,949 ops/ms
+# Warmup Iteration  55: 35682,662 ops/ms
+# Warmup Iteration  56: 35313,976 ops/ms
+# Warmup Iteration  57: 35945,017 ops/ms
+# Warmup Iteration  58: 35890,017 ops/ms
+# Warmup Iteration  59: 35892,758 ops/ms
+# Warmup Iteration  60: 31076,580 ops/ms
+# Warmup Iteration  61: 32667,195 ops/ms
+# Warmup Iteration  62: 35316,891 ops/ms
+# Warmup Iteration  63: 35641,343 ops/ms
+# Warmup Iteration  64: 35173,385 ops/ms
+# Warmup Iteration  65: 33004,344 ops/ms
+# Warmup Iteration  66: 35264,334 ops/ms
+# Warmup Iteration  67: 35519,309 ops/ms
+# Warmup Iteration  68: 31102,745 ops/ms
+# Warmup Iteration  69: 34776,498 ops/ms
+# Warmup Iteration  70: 35505,392 ops/ms
+# Warmup Iteration  71: 35017,462 ops/ms
+# Warmup Iteration  72: 33204,982 ops/ms
+# Warmup Iteration  73: 33440,569 ops/ms
+# Warmup Iteration  74: 31799,313 ops/ms
+# Warmup Iteration  75: 31719,701 ops/ms
+# Warmup Iteration  76: 27645,572 ops/ms
+# Warmup Iteration  77: 31982,282 ops/ms
+# Warmup Iteration  78: 31604,690 ops/ms
+# Warmup Iteration  79: 35318,210 ops/ms
+# Warmup Iteration  80: 27931,957 ops/ms
+# Warmup Iteration  81: 33029,186 ops/ms
+# Warmup Iteration  82: 35060,538 ops/ms
+# Warmup Iteration  83: 35775,920 ops/ms
+# Warmup Iteration  84: 33055,333 ops/ms
+# Warmup Iteration  85: 34113,463 ops/ms
+# Warmup Iteration  86: 33386,373 ops/ms
+# Warmup Iteration  87: 34800,823 ops/ms
+# Warmup Iteration  88: 33937,011 ops/ms
+# Warmup Iteration  89: 35233,881 ops/ms
+# Warmup Iteration  90: 35503,848 ops/ms
+# Warmup Iteration  91: 30904,398 ops/ms
+# Warmup Iteration  92: 33992,301 ops/ms
+# Warmup Iteration  93: 34117,748 ops/ms
+# Warmup Iteration  94: 33519,803 ops/ms
+# Warmup Iteration  95: 35126,737 ops/ms
+# Warmup Iteration  96: 34569,264 ops/ms
+# Warmup Iteration  97: 35162,421 ops/ms
+# Warmup Iteration  98: 35850,233 ops/ms
+# Warmup Iteration  99: 35390,116 ops/ms
+# Warmup Iteration 100: 27897,469 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addPet_WhenPetIsNew_AddsPetToOwner":
+  33839,628 ▒(99.9%) 724,152 ops/ms [Average]
+  (min, avg, max) = (27039,157, 33839,628, 36437,522), stdev = 2135,180
+  CI (99.9%): [33115,476, 34563,781] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addVisit_WhenInvalidArguments_ThrowsIllegalArgumentException
+
+# Run progress: 14,29% complete, ETA 00:10:13
+# Fork: 1 of 1
+# Warmup Iteration   1: 430,224 ops/ms
+# Warmup Iteration   2: 509,471 ops/ms
+# Warmup Iteration   3: 548,954 ops/ms
+# Warmup Iteration   4: 552,681 ops/ms
+# Warmup Iteration   5: 530,628 ops/ms
+# Warmup Iteration   6: 547,301 ops/ms
+# Warmup Iteration   7: 470,529 ops/ms
+# Warmup Iteration   8: 540,902 ops/ms
+# Warmup Iteration   9: 526,919 ops/ms
+# Warmup Iteration  10: 505,422 ops/ms
+# Warmup Iteration  11: 518,041 ops/ms
+# Warmup Iteration  12: 528,180 ops/ms
+# Warmup Iteration  13: 527,142 ops/ms
+# Warmup Iteration  14: 537,722 ops/ms
+# Warmup Iteration  15: 524,446 ops/ms
+# Warmup Iteration  16: 528,649 ops/ms
+# Warmup Iteration  17: 578,894 ops/ms
+# Warmup Iteration  18: 571,670 ops/ms
+# Warmup Iteration  19: 461,831 ops/ms
+# Warmup Iteration  20: 546,301 ops/ms
+# Warmup Iteration  21: 557,144 ops/ms
+# Warmup Iteration  22: 576,489 ops/ms
+# Warmup Iteration  23: 528,068 ops/ms
+# Warmup Iteration  24: 407,606 ops/ms
+# Warmup Iteration  25: 568,536 ops/ms
+# Warmup Iteration  26: 574,840 ops/ms
+# Warmup Iteration  27: 547,260 ops/ms
+# Warmup Iteration  28: 409,552 ops/ms
+# Warmup Iteration  29: 557,407 ops/ms
+# Warmup Iteration  30: 518,074 ops/ms
+# Warmup Iteration  31: 508,289 ops/ms
+# Warmup Iteration  32: 565,195 ops/ms
+# Warmup Iteration  33: 555,459 ops/ms
+# Warmup Iteration  34: 573,795 ops/ms
+# Warmup Iteration  35: 566,920 ops/ms
+# Warmup Iteration  36: 567,653 ops/ms
+# Warmup Iteration  37: 575,181 ops/ms
+# Warmup Iteration  38: 534,205 ops/ms
+# Warmup Iteration  39: 466,402 ops/ms
+# Warmup Iteration  40: 567,230 ops/ms
+# Warmup Iteration  41: 563,022 ops/ms
+# Warmup Iteration  42: 561,301 ops/ms
+# Warmup Iteration  43: 567,629 ops/ms
+# Warmup Iteration  44: 574,736 ops/ms
+# Warmup Iteration  45: 584,400 ops/ms
+# Warmup Iteration  46: 566,648 ops/ms
+# Warmup Iteration  47: 459,073 ops/ms
+# Warmup Iteration  48: 419,005 ops/ms
+# Warmup Iteration  49: 576,167 ops/ms
+# Warmup Iteration  50: 480,658 ops/ms
+# Warmup Iteration  51: 559,743 ops/ms
+# Warmup Iteration  52: 541,079 ops/ms
+# Warmup Iteration  53: 554,163 ops/ms
+# Warmup Iteration  54: 570,159 ops/ms
+# Warmup Iteration  55: 573,657 ops/ms
+# Warmup Iteration  56: 570,294 ops/ms
+# Warmup Iteration  57: 578,453 ops/ms
+# Warmup Iteration  58: 475,754 ops/ms
+# Warmup Iteration  59: 527,802 ops/ms
+# Warmup Iteration  60: 536,500 ops/ms
+# Warmup Iteration  61: 557,973 ops/ms
+# Warmup Iteration  62: 542,639 ops/ms
+# Warmup Iteration  63: 519,137 ops/ms
+# Warmup Iteration  64: 517,977 ops/ms
+# Warmup Iteration  65: 527,841 ops/ms
+# Warmup Iteration  66: 459,656 ops/ms
+# Warmup Iteration  67: 374,142 ops/ms
+# Warmup Iteration  68: 569,324 ops/ms
+# Warmup Iteration  69: 560,596 ops/ms
+# Warmup Iteration  70: 551,601 ops/ms
+# Warmup Iteration  71: 513,443 ops/ms
+# Warmup Iteration  72: 496,439 ops/ms
+# Warmup Iteration  73: 552,146 ops/ms
+# Warmup Iteration  74: 546,681 ops/ms
+# Warmup Iteration  75: 583,599 ops/ms
+# Warmup Iteration  76: 578,892 ops/ms
+# Warmup Iteration  77: 570,310 ops/ms
+# Warmup Iteration  78: 462,452 ops/ms
+# Warmup Iteration  79: 593,616 ops/ms
+# Warmup Iteration  80: 572,544 ops/ms
+# Warmup Iteration  81: 594,761 ops/ms
+# Warmup Iteration  82: 461,117 ops/ms
+# Warmup Iteration  83: 589,633 ops/ms
+# Warmup Iteration  84: 588,591 ops/ms
+# Warmup Iteration  85: 567,033 ops/ms
+# Warmup Iteration  86: 481,678 ops/ms
+# Warmup Iteration  87: 507,409 ops/ms
+# Warmup Iteration  88: 545,808 ops/ms
+# Warmup Iteration  89: 600,038 ops/ms
+# Warmup Iteration  90: 585,229 ops/ms
+# Warmup Iteration  91: 600,626 ops/ms
+# Warmup Iteration  92: 598,125 ops/ms
+# Warmup Iteration  93: 490,529 ops/ms
+# Warmup Iteration  94: 588,339 ops/ms
+# Warmup Iteration  95: 600,086 ops/ms
+# Warmup Iteration  96: 590,958 ops/ms
+# Warmup Iteration  97: 602,577 ops/ms
+# Warmup Iteration  98: 452,083 ops/ms
+# Warmup Iteration  99: 592,218 ops/ms
+# Warmup Iteration 100: 596,756 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addVisit_WhenInvalidArguments_ThrowsIllegalArgumentException":
+  539,361 ▒(99.9%) 16,554 ops/ms [Average]
+  (min, avg, max) = (374,142, 539,361, 602,577), stdev = 48,810
+  CI (99.9%): [522,807, 555,914] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addVisit_WhenValidPetId_AddsVisitToPet
+
+# Run progress: 21,43% complete, ETA 00:09:21
+# Fork: 1 of 1
+# Warmup Iteration   1: 8963,771 ops/ms
+# Warmup Iteration   2: 10443,987 ops/ms
+# Warmup Iteration   3: 10678,462 ops/ms
+# Warmup Iteration   4: 10687,299 ops/ms
+# Warmup Iteration   5: 10688,550 ops/ms
+# Warmup Iteration   6: 10040,663 ops/ms
+# Warmup Iteration   7: 10508,774 ops/ms
+# Warmup Iteration   8: 10484,657 ops/ms
+# Warmup Iteration   9: 10161,157 ops/ms
+# Warmup Iteration  10: 10046,875 ops/ms
+# Warmup Iteration  11: 10168,296 ops/ms
+# Warmup Iteration  12: 10451,970 ops/ms
+# Warmup Iteration  13: 10349,336 ops/ms
+# Warmup Iteration  14: 10402,657 ops/ms
+# Warmup Iteration  15: 10077,963 ops/ms
+# Warmup Iteration  16: 10517,589 ops/ms
+# Warmup Iteration  17: 8446,725 ops/ms
+# Warmup Iteration  18: 10437,596 ops/ms
+# Warmup Iteration  19: 10208,539 ops/ms
+# Warmup Iteration  20: 10383,098 ops/ms
+# Warmup Iteration  21: 10254,943 ops/ms
+# Warmup Iteration  22: 8493,739 ops/ms
+# Warmup Iteration  23: 10230,320 ops/ms
+# Warmup Iteration  24: 9835,525 ops/ms
+# Warmup Iteration  25: 8424,255 ops/ms
+# Warmup Iteration  26: 10506,702 ops/ms
+# Warmup Iteration  27: 10487,708 ops/ms
+# Warmup Iteration  28: 10278,669 ops/ms
+# Warmup Iteration  29: 10095,500 ops/ms
+# Warmup Iteration  30: 10120,498 ops/ms
+# Warmup Iteration  31: 10436,803 ops/ms
+# Warmup Iteration  32: 10281,804 ops/ms
+# Warmup Iteration  33: 10514,382 ops/ms
+# Warmup Iteration  34: 10454,410 ops/ms
+# Warmup Iteration  35: 10591,279 ops/ms
+# Warmup Iteration  36: 10511,582 ops/ms
+# Warmup Iteration  37: 8557,117 ops/ms
+# Warmup Iteration  38: 10478,714 ops/ms
+# Warmup Iteration  39: 10440,714 ops/ms
+# Warmup Iteration  40: 10476,159 ops/ms
+# Warmup Iteration  41: 8899,739 ops/ms
+# Warmup Iteration  42: 10129,786 ops/ms
+# Warmup Iteration  43: 10418,594 ops/ms
+# Warmup Iteration  44: 10610,873 ops/ms
+# Warmup Iteration  45: 8899,290 ops/ms
+# Warmup Iteration  46: 9386,652 ops/ms
+# Warmup Iteration  47: 10536,149 ops/ms
+# Warmup Iteration  48: 10373,321 ops/ms
+# Warmup Iteration  49: 10321,064 ops/ms
+# Warmup Iteration  50: 10230,463 ops/ms
+# Warmup Iteration  51: 10463,060 ops/ms
+# Warmup Iteration  52: 10214,814 ops/ms
+# Warmup Iteration  53: 10221,591 ops/ms
+# Warmup Iteration  54: 10497,768 ops/ms
+# Warmup Iteration  55: 10439,022 ops/ms
+# Warmup Iteration  56: 9383,046 ops/ms
+# Warmup Iteration  57: 9260,757 ops/ms
+# Warmup Iteration  58: 10394,703 ops/ms
+# Warmup Iteration  59: 10388,894 ops/ms
+# Warmup Iteration  60: 10418,109 ops/ms
+# Warmup Iteration  61: 8789,949 ops/ms
+# Warmup Iteration  62: 10525,205 ops/ms
+# Warmup Iteration  63: 10462,999 ops/ms
+# Warmup Iteration  64: 10593,321 ops/ms
+# Warmup Iteration  65: 10390,535 ops/ms
+# Warmup Iteration  66: 10502,270 ops/ms
+# Warmup Iteration  67: 10404,671 ops/ms
+# Warmup Iteration  68: 10535,806 ops/ms
+# Warmup Iteration  69: 10049,452 ops/ms
+# Warmup Iteration  70: 10516,503 ops/ms
+# Warmup Iteration  71: 10581,525 ops/ms
+# Warmup Iteration  72: 10255,822 ops/ms
+# Warmup Iteration  73: 10452,656 ops/ms
+# Warmup Iteration  74: 10541,193 ops/ms
+# Warmup Iteration  75: 10544,027 ops/ms
+# Warmup Iteration  76: 8473,617 ops/ms
+# Warmup Iteration  77: 10062,951 ops/ms
+# Warmup Iteration  78: 9670,057 ops/ms
+# Warmup Iteration  79: 10436,685 ops/ms
+# Warmup Iteration  80: 9857,781 ops/ms
+# Warmup Iteration  81: 8753,192 ops/ms
+# Warmup Iteration  82: 10129,843 ops/ms
+# Warmup Iteration  83: 10349,283 ops/ms
+# Warmup Iteration  84: 9978,579 ops/ms
+# Warmup Iteration  85: 8214,373 ops/ms
+# Warmup Iteration  86: 9608,919 ops/ms
+# Warmup Iteration  87: 10314,206 ops/ms
+# Warmup Iteration  88: 10523,828 ops/ms
+# Warmup Iteration  89: 10140,974 ops/ms
+# Warmup Iteration  90: 10286,746 ops/ms
+# Warmup Iteration  91: 10590,513 ops/ms
+# Warmup Iteration  92: 10026,940 ops/ms
+# Warmup Iteration  93: 10585,369 ops/ms
+# Warmup Iteration  94: 10543,202 ops/ms
+# Warmup Iteration  95: 10535,106 ops/ms
+# Warmup Iteration  96: 8205,532 ops/ms
+# Warmup Iteration  97: 10609,570 ops/ms
+# Warmup Iteration  98: 10406,724 ops/ms
+# Warmup Iteration  99: 10506,330 ops/ms
+# Warmup Iteration 100: 9227,695 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.addVisit_WhenValidPetId_AddsVisitToPet":
+  10102,904 ▒(99.9%) 215,814 ops/ms [Average]
+  (min, avg, max) = (8205,532, 10102,904, 10688,550), stdev = 636,331
+  CI (99.9%): [9887,091, 10318,718] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.getPetById_WhenPetExistsAndIsNotNew_ReturnsPet
+
+# Run progress: 28,57% complete, ETA 00:08:30
+# Fork: 1 of 1
+# Warmup Iteration   1: 30466,000 ops/ms
+# Warmup Iteration   2: 32045,244 ops/ms
+# Warmup Iteration   3: 32860,374 ops/ms
+# Warmup Iteration   4: 31444,439 ops/ms
+# Warmup Iteration   5: 32943,078 ops/ms
+# Warmup Iteration   6: 32458,452 ops/ms
+# Warmup Iteration   7: 32312,679 ops/ms
+# Warmup Iteration   8: 30976,054 ops/ms
+# Warmup Iteration   9: 30268,193 ops/ms
+# Warmup Iteration  10: 28589,723 ops/ms
+# Warmup Iteration  11: 26965,833 ops/ms
+# Warmup Iteration  12: 31017,622 ops/ms
+# Warmup Iteration  13: 32380,651 ops/ms
+# Warmup Iteration  14: 32416,617 ops/ms
+# Warmup Iteration  15: 25955,929 ops/ms
+# Warmup Iteration  16: 31225,546 ops/ms
+# Warmup Iteration  17: 31665,389 ops/ms
+# Warmup Iteration  18: 32204,292 ops/ms
+# Warmup Iteration  19: 31551,185 ops/ms
+# Warmup Iteration  20: 30812,406 ops/ms
+# Warmup Iteration  21: 31756,929 ops/ms
+# Warmup Iteration  22: 32493,914 ops/ms
+# Warmup Iteration  23: 29107,505 ops/ms
+# Warmup Iteration  24: 30309,065 ops/ms
+# Warmup Iteration  25: 29502,798 ops/ms
+# Warmup Iteration  26: 27385,634 ops/ms
+# Warmup Iteration  27: 32118,785 ops/ms
+# Warmup Iteration  28: 31308,366 ops/ms
+# Warmup Iteration  29: 32320,668 ops/ms
+# Warmup Iteration  30: 32104,563 ops/ms
+# Warmup Iteration  31: 32689,219 ops/ms
+# Warmup Iteration  32: 32029,695 ops/ms
+# Warmup Iteration  33: 32388,751 ops/ms
+# Warmup Iteration  34: 32082,487 ops/ms
+# Warmup Iteration  35: 26902,672 ops/ms
+# Warmup Iteration  36: 32201,707 ops/ms
+# Warmup Iteration  37: 30559,589 ops/ms
+# Warmup Iteration  38: 32224,823 ops/ms
+# Warmup Iteration  39: 29919,030 ops/ms
+# Warmup Iteration  40: 32148,146 ops/ms
+# Warmup Iteration  41: 30853,967 ops/ms
+# Warmup Iteration  42: 32731,555 ops/ms
+# Warmup Iteration  43: 30651,670 ops/ms
+# Warmup Iteration  44: 28232,302 ops/ms
+# Warmup Iteration  45: 30468,639 ops/ms
+# Warmup Iteration  46: 32570,662 ops/ms
+# Warmup Iteration  47: 31867,541 ops/ms
+# Warmup Iteration  48: 31472,927 ops/ms
+# Warmup Iteration  49: 32798,537 ops/ms
+# Warmup Iteration  50: 31976,131 ops/ms
+# Warmup Iteration  51: 31234,904 ops/ms
+# Warmup Iteration  52: 32702,838 ops/ms
+# Warmup Iteration  53: 31875,695 ops/ms
+# Warmup Iteration  54: 31267,522 ops/ms
+# Warmup Iteration  55: 27215,284 ops/ms
+# Warmup Iteration  56: 32342,016 ops/ms
+# Warmup Iteration  57: 31895,103 ops/ms
+# Warmup Iteration  58: 32437,864 ops/ms
+# Warmup Iteration  59: 26688,321 ops/ms
+# Warmup Iteration  60: 31596,477 ops/ms
+# Warmup Iteration  61: 32404,910 ops/ms
+# Warmup Iteration  62: 32376,244 ops/ms
+# Warmup Iteration  63: 28600,670 ops/ms
+# Warmup Iteration  64: 26008,260 ops/ms
+# Warmup Iteration  65: 31514,518 ops/ms
+# Warmup Iteration  66: 32580,294 ops/ms
+# Warmup Iteration  67: 32347,099 ops/ms
+# Warmup Iteration  68: 31149,233 ops/ms
+# Warmup Iteration  69: 32043,129 ops/ms
+# Warmup Iteration  70: 32605,279 ops/ms
+# Warmup Iteration  71: 32063,212 ops/ms
+# Warmup Iteration  72: 32592,385 ops/ms
+# Warmup Iteration  73: 32432,384 ops/ms
+# Warmup Iteration  74: 28575,935 ops/ms
+# Warmup Iteration  75: 30933,084 ops/ms
+# Warmup Iteration  76: 32221,570 ops/ms
+# Warmup Iteration  77: 32442,538 ops/ms
+# Warmup Iteration  78: 32411,081 ops/ms
+# Warmup Iteration  79: 29115,508 ops/ms
+# Warmup Iteration  80: 31227,796 ops/ms
+# Warmup Iteration  81: 32555,863 ops/ms
+# Warmup Iteration  82: 32446,465 ops/ms
+# Warmup Iteration  83: 27977,023 ops/ms
+# Warmup Iteration  84: 28816,205 ops/ms
+# Warmup Iteration  85: 31950,336 ops/ms
+# Warmup Iteration  86: 32513,951 ops/ms
+# Warmup Iteration  87: 32826,579 ops/ms
+# Warmup Iteration  88: 30903,295 ops/ms
+# Warmup Iteration  89: 32341,239 ops/ms
+# Warmup Iteration  90: 32312,496 ops/ms
+# Warmup Iteration  91: 32324,614 ops/ms
+# Warmup Iteration  92: 32397,689 ops/ms
+# Warmup Iteration  93: 32440,515 ops/ms
+# Warmup Iteration  94: 26644,506 ops/ms
+# Warmup Iteration  95: 32314,743 ops/ms
+# Warmup Iteration  96: 32212,354 ops/ms
+# Warmup Iteration  97: 32336,684 ops/ms
+# Warmup Iteration  98: 30632,809 ops/ms
+# Warmup Iteration  99: 30553,031 ops/ms
+# Warmup Iteration 100: 32040,206 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.getPetById_WhenPetExistsAndIsNotNew_ReturnsPet":
+  31191,797 ▒(99.9%) 593,145 ops/ms [Average]
+  (min, avg, max) = (25955,929, 31191,797, 32943,078), stdev = 1748,902
+  CI (99.9%): [30598,652, 31784,943] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.getPetByName_CaseInsensitiveAndIgnoreNewFlag_ReturnsExpectedPet
+
+# Run progress: 35,71% complete, ETA 00:07:39
+# Fork: 1 of 1
+# Warmup Iteration   1: 14292,065 ops/ms
+# Warmup Iteration   2: 14862,487 ops/ms
+# Warmup Iteration   3: 14887,708 ops/ms
+# Warmup Iteration   4: 14948,848 ops/ms
+# Warmup Iteration   5: 14869,492 ops/ms
+# Warmup Iteration   6: 14068,450 ops/ms
+# Warmup Iteration   7: 12807,630 ops/ms
+# Warmup Iteration   8: 14547,209 ops/ms
+# Warmup Iteration   9: 14145,964 ops/ms
+# Warmup Iteration  10: 14740,965 ops/ms
+# Warmup Iteration  11: 14652,891 ops/ms
+# Warmup Iteration  12: 14792,818 ops/ms
+# Warmup Iteration  13: 12715,774 ops/ms
+# Warmup Iteration  14: 11681,326 ops/ms
+# Warmup Iteration  15: 12628,406 ops/ms
+# Warmup Iteration  16: 14594,342 ops/ms
+# Warmup Iteration  17: 14315,439 ops/ms
+# Warmup Iteration  18: 11036,096 ops/ms
+# Warmup Iteration  19: 13983,272 ops/ms
+# Warmup Iteration  20: 14586,848 ops/ms
+# Warmup Iteration  21: 14913,009 ops/ms
+# Warmup Iteration  22: 11070,765 ops/ms
+# Warmup Iteration  23: 12175,983 ops/ms
+# Warmup Iteration  24: 14880,121 ops/ms
+# Warmup Iteration  25: 14687,023 ops/ms
+# Warmup Iteration  26: 14563,176 ops/ms
+# Warmup Iteration  27: 13735,017 ops/ms
+# Warmup Iteration  28: 13459,561 ops/ms
+# Warmup Iteration  29: 11990,120 ops/ms
+# Warmup Iteration  30: 14177,489 ops/ms
+# Warmup Iteration  31: 14479,308 ops/ms
+# Warmup Iteration  32: 14783,903 ops/ms
+# Warmup Iteration  33: 11165,004 ops/ms
+# Warmup Iteration  34: 14657,412 ops/ms
+# Warmup Iteration  35: 14328,951 ops/ms
+# Warmup Iteration  36: 14718,743 ops/ms
+# Warmup Iteration  37: 12848,897 ops/ms
+# Warmup Iteration  38: 12525,009 ops/ms
+# Warmup Iteration  39: 14833,342 ops/ms
+# Warmup Iteration  40: 12494,059 ops/ms
+# Warmup Iteration  41: 10457,074 ops/ms
+# Warmup Iteration  42: 14579,742 ops/ms
+# Warmup Iteration  43: 14334,580 ops/ms
+# Warmup Iteration  44: 14309,715 ops/ms
+# Warmup Iteration  45: 14543,332 ops/ms
+# Warmup Iteration  46: 14225,333 ops/ms
+# Warmup Iteration  47: 13899,731 ops/ms
+# Warmup Iteration  48: 14275,785 ops/ms
+# Warmup Iteration  49: 14398,494 ops/ms
+# Warmup Iteration  50: 14667,111 ops/ms
+# Warmup Iteration  51: 14838,814 ops/ms
+# Warmup Iteration  52: 14516,680 ops/ms
+# Warmup Iteration  53: 11221,545 ops/ms
+# Warmup Iteration  54: 14795,184 ops/ms
+# Warmup Iteration  55: 14442,842 ops/ms
+# Warmup Iteration  56: 14458,284 ops/ms
+# Warmup Iteration  57: 11667,922 ops/ms
+# Warmup Iteration  58: 14583,931 ops/ms
+# Warmup Iteration  59: 12102,581 ops/ms
+# Warmup Iteration  60: 12263,710 ops/ms
+# Warmup Iteration  61: 12641,670 ops/ms
+# Warmup Iteration  62: 14894,646 ops/ms
+# Warmup Iteration  63: 14567,227 ops/ms
+# Warmup Iteration  64: 14905,193 ops/ms
+# Warmup Iteration  65: 14835,037 ops/ms
+# Warmup Iteration  66: 14813,344 ops/ms
+# Warmup Iteration  67: 14321,600 ops/ms
+# Warmup Iteration  68: 14698,642 ops/ms
+# Warmup Iteration  69: 14699,724 ops/ms
+# Warmup Iteration  70: 14677,411 ops/ms
+# Warmup Iteration  71: 14834,013 ops/ms
+# Warmup Iteration  72: 14272,092 ops/ms
+# Warmup Iteration  73: 11297,895 ops/ms
+# Warmup Iteration  74: 14737,439 ops/ms
+# Warmup Iteration  75: 14714,348 ops/ms
+# Warmup Iteration  76: 14638,300 ops/ms
+# Warmup Iteration  77: 13232,697 ops/ms
+# Warmup Iteration  78: 14369,058 ops/ms
+# Warmup Iteration  79: 14797,703 ops/ms
+# Warmup Iteration  80: 14486,646 ops/ms
+# Warmup Iteration  81: 10724,586 ops/ms
+# Warmup Iteration  82: 13178,016 ops/ms
+# Warmup Iteration  83: 14580,364 ops/ms
+# Warmup Iteration  84: 14772,100 ops/ms
+# Warmup Iteration  85: 14797,480 ops/ms
+# Warmup Iteration  86: 14890,397 ops/ms
+# Warmup Iteration  87: 14105,568 ops/ms
+# Warmup Iteration  88: 14233,325 ops/ms
+# Warmup Iteration  89: 14544,397 ops/ms
+# Warmup Iteration  90: 14205,349 ops/ms
+# Warmup Iteration  91: 14823,784 ops/ms
+# Warmup Iteration  92: 12906,620 ops/ms
+# Warmup Iteration  93: 13050,224 ops/ms
+# Warmup Iteration  94: 14851,833 ops/ms
+# Warmup Iteration  95: 14857,284 ops/ms
+# Warmup Iteration  96: 14717,573 ops/ms
+# Warmup Iteration  97: 12038,552 ops/ms
+# Warmup Iteration  98: 14472,897 ops/ms
+# Warmup Iteration  99: 14647,170 ops/ms
+# Warmup Iteration 100: 14210,190 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.OwnerUnitTest_JU5Benchmark.getPetByName_CaseInsensitiveAndIgnoreNewFlag_ReturnsExpectedPet":
+  13932,697 ▒(99.9%) 399,444 ops/ms [Average]
+  (min, avg, max) = (10457,074, 13932,697, 14948,848), stdev = 1177,770
+  CI (99.9%): [13533,253, 14332,141] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkOwnerGetPetEqualsIgnoreCase
+
+# Run progress: 42,86% complete, ETA 00:06:48
+# Fork: 1 of 1
+# Warmup Iteration   1: 1315,621 ops/ms
+# Warmup Iteration   2: 1359,569 ops/ms
+# Warmup Iteration   3: 1355,137 ops/ms
+# Warmup Iteration   4: 1359,829 ops/ms
+# Warmup Iteration   5: 1358,893 ops/ms
+# Warmup Iteration   6: 1303,814 ops/ms
+# Warmup Iteration   7: 1323,991 ops/ms
+# Warmup Iteration   8: 1332,805 ops/ms
+# Warmup Iteration   9: 1304,758 ops/ms
+# Warmup Iteration  10: 1333,449 ops/ms
+# Warmup Iteration  11: 1173,700 ops/ms
+# Warmup Iteration  12: 1229,057 ops/ms
+# Warmup Iteration  13: 1246,052 ops/ms
+# Warmup Iteration  14: 1308,308 ops/ms
+# Warmup Iteration  15: 1313,953 ops/ms
+# Warmup Iteration  16: 1114,665 ops/ms
+# Warmup Iteration  17: 1303,419 ops/ms
+# Warmup Iteration  18: 1328,696 ops/ms
+# Warmup Iteration  19: 1327,484 ops/ms
+# Warmup Iteration  20: 1008,172 ops/ms
+# Warmup Iteration  21: 1129,494 ops/ms
+# Warmup Iteration  22: 1269,839 ops/ms
+# Warmup Iteration  23: 1312,460 ops/ms
+# Warmup Iteration  24: 1309,411 ops/ms
+# Warmup Iteration  25: 1339,529 ops/ms
+# Warmup Iteration  26: 1319,728 ops/ms
+# Warmup Iteration  27: 1283,527 ops/ms
+# Warmup Iteration  28: 1342,957 ops/ms
+# Warmup Iteration  29: 1335,437 ops/ms
+# Warmup Iteration  30: 1342,490 ops/ms
+# Warmup Iteration  31: 1055,010 ops/ms
+# Warmup Iteration  32: 1297,345 ops/ms
+# Warmup Iteration  33: 1329,435 ops/ms
+# Warmup Iteration  34: 1341,532 ops/ms
+# Warmup Iteration  35: 1252,814 ops/ms
+# Warmup Iteration  36: 1164,871 ops/ms
+# Warmup Iteration  37: 1338,971 ops/ms
+# Warmup Iteration  38: 1334,291 ops/ms
+# Warmup Iteration  39: 1121,062 ops/ms
+# Warmup Iteration  40: 1249,432 ops/ms
+# Warmup Iteration  41: 1330,801 ops/ms
+# Warmup Iteration  42: 1349,476 ops/ms
+# Warmup Iteration  43: 1331,392 ops/ms
+# Warmup Iteration  44: 1342,827 ops/ms
+# Warmup Iteration  45: 1325,435 ops/ms
+# Warmup Iteration  46: 1039,952 ops/ms
+# Warmup Iteration  47: 1307,195 ops/ms
+# Warmup Iteration  48: 1317,444 ops/ms
+# Warmup Iteration  49: 1305,341 ops/ms
+# Warmup Iteration  50: 1324,956 ops/ms
+# Warmup Iteration  51: 1039,940 ops/ms
+# Warmup Iteration  52: 1296,725 ops/ms
+# Warmup Iteration  53: 1253,987 ops/ms
+# Warmup Iteration  54: 1115,836 ops/ms
+# Warmup Iteration  55: 981,046 ops/ms
+# Warmup Iteration  56: 1304,091 ops/ms
+# Warmup Iteration  57: 1298,048 ops/ms
+# Warmup Iteration  58: 1010,431 ops/ms
+# Warmup Iteration  59: 1055,967 ops/ms
+# Warmup Iteration  60: 1341,833 ops/ms
+# Warmup Iteration  61: 1336,720 ops/ms
+# Warmup Iteration  62: 1156,000 ops/ms
+# Warmup Iteration  63: 1317,362 ops/ms
+# Warmup Iteration  64: 1332,965 ops/ms
+# Warmup Iteration  65: 1321,641 ops/ms
+# Warmup Iteration  66: 1261,502 ops/ms
+# Warmup Iteration  67: 1324,655 ops/ms
+# Warmup Iteration  68: 1288,278 ops/ms
+# Warmup Iteration  69: 1348,912 ops/ms
+# Warmup Iteration  70: 1300,339 ops/ms
+# Warmup Iteration  71: 1123,472 ops/ms
+# Warmup Iteration  72: 1326,898 ops/ms
+# Warmup Iteration  73: 1287,712 ops/ms
+# Warmup Iteration  74: 1325,848 ops/ms
+# Warmup Iteration  75: 1227,107 ops/ms
+# Warmup Iteration  76: 1329,134 ops/ms
+# Warmup Iteration  77: 1137,959 ops/ms
+# Warmup Iteration  78: 1333,501 ops/ms
+# Warmup Iteration  79: 1041,509 ops/ms
+# Warmup Iteration  80: 1316,815 ops/ms
+# Warmup Iteration  81: 945,454 ops/ms
+# Warmup Iteration  82: 1266,015 ops/ms
+# Warmup Iteration  83: 1332,140 ops/ms
+# Warmup Iteration  84: 1331,489 ops/ms
+# Warmup Iteration  85: 1321,025 ops/ms
+# Warmup Iteration  86: 1270,169 ops/ms
+# Warmup Iteration  87: 1344,722 ops/ms
+# Warmup Iteration  88: 1327,422 ops/ms
+# Warmup Iteration  89: 1334,988 ops/ms
+# Warmup Iteration  90: 1131,343 ops/ms
+# Warmup Iteration  91: 1274,055 ops/ms
+# Warmup Iteration  92: 1327,891 ops/ms
+# Warmup Iteration  93: 1334,260 ops/ms
+# Warmup Iteration  94: 1272,846 ops/ms
+# Warmup Iteration  95: 1183,725 ops/ms
+# Warmup Iteration  96: 1298,928 ops/ms
+# Warmup Iteration  97: 1315,548 ops/ms
+# Warmup Iteration  98: 1329,004 ops/ms
+# Warmup Iteration  99: 1025,252 ops/ms
+# Warmup Iteration 100: 1128,340 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkOwnerGetPetEqualsIgnoreCase":
+  1263,767 ▒(99.9%) 35,126 ops/ms [Average]
+  (min, avg, max) = (945,454, 1263,767, 1359,829), stdev = 103,569
+  CI (99.9%): [1228,641, 1298,893] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkOwnerGetPetLegacyToLowerCase
+
+# Run progress: 50,00% complete, ETA 00:05:57
+# Fork: 1 of 1
+# Warmup Iteration   1: 847,463 ops/ms
+# Warmup Iteration   2: 875,712 ops/ms
+# Warmup Iteration   3: 918,288 ops/ms
+# Warmup Iteration   4: 914,488 ops/ms
+# Warmup Iteration   5: 919,468 ops/ms
+# Warmup Iteration   6: 905,997 ops/ms
+# Warmup Iteration   7: 901,051 ops/ms
+# Warmup Iteration   8: 890,758 ops/ms
+# Warmup Iteration   9: 779,222 ops/ms
+# Warmup Iteration  10: 827,700 ops/ms
+# Warmup Iteration  11: 845,615 ops/ms
+# Warmup Iteration  12: 898,005 ops/ms
+# Warmup Iteration  13: 902,883 ops/ms
+# Warmup Iteration  14: 736,077 ops/ms
+# Warmup Iteration  15: 874,543 ops/ms
+# Warmup Iteration  16: 911,423 ops/ms
+# Warmup Iteration  17: 795,944 ops/ms
+# Warmup Iteration  18: 641,781 ops/ms
+# Warmup Iteration  19: 676,310 ops/ms
+# Warmup Iteration  20: 741,917 ops/ms
+# Warmup Iteration  21: 618,689 ops/ms
+# Warmup Iteration  22: 633,094 ops/ms
+# Warmup Iteration  23: 795,458 ops/ms
+# Warmup Iteration  24: 652,593 ops/ms
+# Warmup Iteration  25: 653,527 ops/ms
+# Warmup Iteration  26: 782,584 ops/ms
+# Warmup Iteration  27: 698,039 ops/ms
+# Warmup Iteration  28: 854,202 ops/ms
+# Warmup Iteration  29: 724,179 ops/ms
+# Warmup Iteration  30: 888,150 ops/ms
+# Warmup Iteration  31: 882,388 ops/ms
+# Warmup Iteration  32: 874,789 ops/ms
+# Warmup Iteration  33: 867,655 ops/ms
+# Warmup Iteration  34: 804,886 ops/ms
+# Warmup Iteration  35: 848,433 ops/ms
+# Warmup Iteration  36: 882,805 ops/ms
+# Warmup Iteration  37: 813,115 ops/ms
+# Warmup Iteration  38: 794,469 ops/ms
+# Warmup Iteration  39: 849,304 ops/ms
+# Warmup Iteration  40: 847,197 ops/ms
+# Warmup Iteration  41: 899,161 ops/ms
+# Warmup Iteration  42: 809,984 ops/ms
+# Warmup Iteration  43: 902,260 ops/ms
+# Warmup Iteration  44: 869,852 ops/ms
+# Warmup Iteration  45: 879,235 ops/ms
+# Warmup Iteration  46: 884,091 ops/ms
+# Warmup Iteration  47: 911,188 ops/ms
+# Warmup Iteration  48: 909,295 ops/ms
+# Warmup Iteration  49: 728,043 ops/ms
+# Warmup Iteration  50: 887,265 ops/ms
+# Warmup Iteration  51: 895,186 ops/ms
+# Warmup Iteration  52: 893,776 ops/ms
+# Warmup Iteration  53: 825,377 ops/ms
+# Warmup Iteration  54: 881,240 ops/ms
+# Warmup Iteration  55: 901,564 ops/ms
+# Warmup Iteration  56: 898,300 ops/ms
+# Warmup Iteration  57: 764,927 ops/ms
+# Warmup Iteration  58: 793,494 ops/ms
+# Warmup Iteration  59: 889,975 ops/ms
+# Warmup Iteration  60: 897,786 ops/ms
+# Warmup Iteration  61: 898,491 ops/ms
+# Warmup Iteration  62: 881,462 ops/ms
+# Warmup Iteration  63: 907,948 ops/ms
+# Warmup Iteration  64: 654,537 ops/ms
+# Warmup Iteration  65: 855,920 ops/ms
+# Warmup Iteration  66: 855,088 ops/ms
+# Warmup Iteration  67: 835,572 ops/ms
+# Warmup Iteration  68: 815,617 ops/ms
+# Warmup Iteration  69: 719,187 ops/ms
+# Warmup Iteration  70: 896,134 ops/ms
+# Warmup Iteration  71: 885,891 ops/ms
+# Warmup Iteration  72: 894,160 ops/ms
+# Warmup Iteration  73: 669,954 ops/ms
+# Warmup Iteration  74: 792,401 ops/ms
+# Warmup Iteration  75: 862,757 ops/ms
+# Warmup Iteration  76: 821,732 ops/ms
+# Warmup Iteration  77: 598,879 ops/ms
+# Warmup Iteration  78: 897,273 ops/ms
+# Warmup Iteration  79: 851,138 ops/ms
+# Warmup Iteration  80: 892,447 ops/ms
+# Warmup Iteration  81: 898,989 ops/ms
+# Warmup Iteration  82: 901,520 ops/ms
+# Warmup Iteration  83: 902,961 ops/ms
+# Warmup Iteration  84: 864,109 ops/ms
+# Warmup Iteration  85: 876,740 ops/ms
+# Warmup Iteration  86: 899,187 ops/ms
+# Warmup Iteration  87: 906,328 ops/ms
+# Warmup Iteration  88: 743,993 ops/ms
+# Warmup Iteration  89: 827,142 ops/ms
+# Warmup Iteration  90: 879,625 ops/ms
+# Warmup Iteration  91: 874,277 ops/ms
+# Warmup Iteration  92: 884,817 ops/ms
+# Warmup Iteration  93: 728,700 ops/ms
+# Warmup Iteration  94: 900,641 ops/ms
+# Warmup Iteration  95: 824,838 ops/ms
+# Warmup Iteration  96: 817,252 ops/ms
+# Warmup Iteration  97: 702,235 ops/ms
+# Warmup Iteration  98: 824,762 ops/ms
+# Warmup Iteration  99: 867,511 ops/ms
+# Warmup Iteration 100: 882,059 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkOwnerGetPetLegacyToLowerCase":
+  833,865 ▒(99.9%) 27,463 ops/ms [Average]
+  (min, avg, max) = (598,879, 833,865, 919,468), stdev = 80,974
+  CI (99.9%): [806,402, 861,327] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkPetAddVisit
+
+# Run progress: 57,14% complete, ETA 00:05:06
+# Fork: 1 of 1
+# Warmup Iteration   1: 18709,896 ops/ms
+# Warmup Iteration   2: 19832,468 ops/ms
+# Warmup Iteration   3: 20013,132 ops/ms
+# Warmup Iteration   4: 20046,363 ops/ms
+# Warmup Iteration   5: 19869,640 ops/ms
+# Warmup Iteration   6: 19969,794 ops/ms
+# Warmup Iteration   7: 18616,818 ops/ms
+# Warmup Iteration   8: 16914,208 ops/ms
+# Warmup Iteration   9: 19141,643 ops/ms
+# Warmup Iteration  10: 19699,068 ops/ms
+# Warmup Iteration  11: 19362,061 ops/ms
+# Warmup Iteration  12: 16730,721 ops/ms
+# Warmup Iteration  13: 19346,644 ops/ms
+# Warmup Iteration  14: 17953,376 ops/ms
+# Warmup Iteration  15: 18027,991 ops/ms
+# Warmup Iteration  16: 17425,635 ops/ms
+# Warmup Iteration  17: 18047,284 ops/ms
+# Warmup Iteration  18: 19149,458 ops/ms
+# Warmup Iteration  19: 19848,889 ops/ms
+# Warmup Iteration  20: 19710,746 ops/ms
+# Warmup Iteration  21: 19341,868 ops/ms
+# Warmup Iteration  22: 19758,193 ops/ms
+# Warmup Iteration  23: 19292,176 ops/ms
+# Warmup Iteration  24: 19494,171 ops/ms
+# Warmup Iteration  25: 18659,807 ops/ms
+# Warmup Iteration  26: 19374,643 ops/ms
+# Warmup Iteration  27: 16586,050 ops/ms
+# Warmup Iteration  28: 19048,554 ops/ms
+# Warmup Iteration  29: 19736,474 ops/ms
+# Warmup Iteration  30: 19679,756 ops/ms
+# Warmup Iteration  31: 19064,508 ops/ms
+# Warmup Iteration  32: 19039,424 ops/ms
+# Warmup Iteration  33: 19631,059 ops/ms
+# Warmup Iteration  34: 19579,173 ops/ms
+# Warmup Iteration  35: 17819,716 ops/ms
+# Warmup Iteration  36: 17989,754 ops/ms
+# Warmup Iteration  37: 19881,985 ops/ms
+# Warmup Iteration  38: 19718,525 ops/ms
+# Warmup Iteration  39: 19989,557 ops/ms
+# Warmup Iteration  40: 19842,981 ops/ms
+# Warmup Iteration  41: 19986,178 ops/ms
+# Warmup Iteration  42: 19415,869 ops/ms
+# Warmup Iteration  43: 19977,720 ops/ms
+# Warmup Iteration  44: 19019,783 ops/ms
+# Warmup Iteration  45: 19466,649 ops/ms
+# Warmup Iteration  46: 19649,202 ops/ms
+# Warmup Iteration  47: 16638,590 ops/ms
+# Warmup Iteration  48: 18878,570 ops/ms
+# Warmup Iteration  49: 18698,300 ops/ms
+# Warmup Iteration  50: 19782,631 ops/ms
+# Warmup Iteration  51: 18838,022 ops/ms
+# Warmup Iteration  52: 18830,881 ops/ms
+# Warmup Iteration  53: 18870,104 ops/ms
+# Warmup Iteration  54: 17249,937 ops/ms
+# Warmup Iteration  55: 19188,710 ops/ms
+# Warmup Iteration  56: 19381,375 ops/ms
+# Warmup Iteration  57: 19543,317 ops/ms
+# Warmup Iteration  58: 18629,500 ops/ms
+# Warmup Iteration  59: 19443,626 ops/ms
+# Warmup Iteration  60: 19126,857 ops/ms
+# Warmup Iteration  61: 19957,220 ops/ms
+# Warmup Iteration  62: 19752,709 ops/ms
+# Warmup Iteration  63: 20120,874 ops/ms
+# Warmup Iteration  64: 19473,779 ops/ms
+# Warmup Iteration  65: 19489,060 ops/ms
+# Warmup Iteration  66: 19880,019 ops/ms
+# Warmup Iteration  67: 16395,219 ops/ms
+# Warmup Iteration  68: 19331,071 ops/ms
+# Warmup Iteration  69: 19349,873 ops/ms
+# Warmup Iteration  70: 19193,071 ops/ms
+# Warmup Iteration  71: 18493,707 ops/ms
+# Warmup Iteration  72: 18990,811 ops/ms
+# Warmup Iteration  73: 19582,659 ops/ms
+# Warmup Iteration  74: 20058,432 ops/ms
+# Warmup Iteration  75: 18390,128 ops/ms
+# Warmup Iteration  76: 15820,934 ops/ms
+# Warmup Iteration  77: 19138,058 ops/ms
+# Warmup Iteration  78: 19661,768 ops/ms
+# Warmup Iteration  79: 19790,644 ops/ms
+# Warmup Iteration  80: 19555,890 ops/ms
+# Warmup Iteration  81: 19583,709 ops/ms
+# Warmup Iteration  82: 16847,877 ops/ms
+# Warmup Iteration  83: 19528,332 ops/ms
+# Warmup Iteration  84: 19947,194 ops/ms
+# Warmup Iteration  85: 19368,229 ops/ms
+# Warmup Iteration  86: 18637,503 ops/ms
+# Warmup Iteration  87: 17265,184 ops/ms
+# Warmup Iteration  88: 19210,479 ops/ms
+# Warmup Iteration  89: 17711,801 ops/ms
+# Warmup Iteration  90: 19694,598 ops/ms
+# Warmup Iteration  91: 19390,331 ops/ms
+# Warmup Iteration  92: 19475,432 ops/ms
+# Warmup Iteration  93: 19545,824 ops/ms
+# Warmup Iteration  94: 18489,421 ops/ms
+# Warmup Iteration  95: 19448,156 ops/ms
+# Warmup Iteration  96: 19589,979 ops/ms
+# Warmup Iteration  97: 19313,622 ops/ms
+# Warmup Iteration  98: 19760,812 ops/ms
+# Warmup Iteration  99: 19783,570 ops/ms
+# Warmup Iteration 100: 19906,750 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkPetAddVisit":
+  19074,848 ▒(99.9%) 320,100 ops/ms [Average]
+  (min, avg, max) = (15820,934, 19074,848, 20120,874), stdev = 943,824
+  CI (99.9%): [18754,747, 19394,948] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkVetGetSpecialtiesPropertyComparator
+
+# Run progress: 64,29% complete, ETA 00:04:15
+# Fork: 1 of 1
+# Warmup Iteration   1: 219,741 ops/ms
+# Warmup Iteration   2: 276,091 ops/ms
+# Warmup Iteration   3: 274,877 ops/ms
+# Warmup Iteration   4: 271,899 ops/ms
+# Warmup Iteration   5: 264,992 ops/ms
+# Warmup Iteration   6: 251,052 ops/ms
+# Warmup Iteration   7: 268,943 ops/ms
+# Warmup Iteration   8: 266,901 ops/ms
+# Warmup Iteration   9: 265,811 ops/ms
+# Warmup Iteration  10: 229,186 ops/ms
+# Warmup Iteration  11: 263,371 ops/ms
+# Warmup Iteration  12: 247,317 ops/ms
+# Warmup Iteration  13: 220,209 ops/ms
+# Warmup Iteration  14: 270,195 ops/ms
+# Warmup Iteration  15: 270,046 ops/ms
+# Warmup Iteration  16: 268,033 ops/ms
+# Warmup Iteration  17: 268,728 ops/ms
+# Warmup Iteration  18: 268,430 ops/ms
+# Warmup Iteration  19: 260,303 ops/ms
+# Warmup Iteration  20: 259,923 ops/ms
+# Warmup Iteration  21: 269,577 ops/ms
+# Warmup Iteration  22: 266,882 ops/ms
+# Warmup Iteration  23: 269,562 ops/ms
+# Warmup Iteration  24: 264,851 ops/ms
+# Warmup Iteration  25: 217,317 ops/ms
+# Warmup Iteration  26: 265,089 ops/ms
+# Warmup Iteration  27: 266,455 ops/ms
+# Warmup Iteration  28: 268,189 ops/ms
+# Warmup Iteration  29: 250,414 ops/ms
+# Warmup Iteration  30: 229,848 ops/ms
+# Warmup Iteration  31: 271,372 ops/ms
+# Warmup Iteration  32: 266,777 ops/ms
+# Warmup Iteration  33: 242,331 ops/ms
+# Warmup Iteration  34: 158,634 ops/ms
+# Warmup Iteration  35: 246,996 ops/ms
+# Warmup Iteration  36: 268,701 ops/ms
+# Warmup Iteration  37: 268,453 ops/ms
+# Warmup Iteration  38: 261,765 ops/ms
+# Warmup Iteration  39: 264,527 ops/ms
+# Warmup Iteration  40: 266,118 ops/ms
+# Warmup Iteration  41: 265,369 ops/ms
+# Warmup Iteration  42: 268,761 ops/ms
+# Warmup Iteration  43: 264,265 ops/ms
+# Warmup Iteration  44: 260,975 ops/ms
+# Warmup Iteration  45: 216,965 ops/ms
+# Warmup Iteration  46: 272,411 ops/ms
+# Warmup Iteration  47: 267,545 ops/ms
+# Warmup Iteration  48: 269,443 ops/ms
+# Warmup Iteration  49: 220,287 ops/ms
+# Warmup Iteration  50: 255,844 ops/ms
+# Warmup Iteration  51: 266,231 ops/ms
+# Warmup Iteration  52: 265,087 ops/ms
+# Warmup Iteration  53: 234,183 ops/ms
+# Warmup Iteration  54: 197,897 ops/ms
+# Warmup Iteration  55: 260,146 ops/ms
+# Warmup Iteration  56: 267,624 ops/ms
+# Warmup Iteration  57: 270,681 ops/ms
+# Warmup Iteration  58: 266,855 ops/ms
+# Warmup Iteration  59: 268,031 ops/ms
+# Warmup Iteration  60: 264,745 ops/ms
+# Warmup Iteration  61: 268,663 ops/ms
+# Warmup Iteration  62: 263,211 ops/ms
+# Warmup Iteration  63: 262,907 ops/ms
+# Warmup Iteration  64: 264,132 ops/ms
+# Warmup Iteration  65: 199,401 ops/ms
+# Warmup Iteration  66: 262,277 ops/ms
+# Warmup Iteration  67: 266,793 ops/ms
+# Warmup Iteration  68: 257,332 ops/ms
+# Warmup Iteration  69: 243,684 ops/ms
+# Warmup Iteration  70: 255,723 ops/ms
+# Warmup Iteration  71: 242,599 ops/ms
+# Warmup Iteration  72: 264,408 ops/ms
+# Warmup Iteration  73: 200,830 ops/ms
+# Warmup Iteration  74: 261,535 ops/ms
+# Warmup Iteration  75: 248,425 ops/ms
+# Warmup Iteration  76: 253,336 ops/ms
+# Warmup Iteration  77: 267,167 ops/ms
+# Warmup Iteration  78: 265,170 ops/ms
+# Warmup Iteration  79: 271,451 ops/ms
+# Warmup Iteration  80: 268,390 ops/ms
+# Warmup Iteration  81: 269,316 ops/ms
+# Warmup Iteration  82: 266,614 ops/ms
+# Warmup Iteration  83: 267,679 ops/ms
+# Warmup Iteration  84: 240,818 ops/ms
+# Warmup Iteration  85: 229,998 ops/ms
+# Warmup Iteration  86: 268,327 ops/ms
+# Warmup Iteration  87: 267,891 ops/ms
+# Warmup Iteration  88: 266,436 ops/ms
+# Warmup Iteration  89: 220,612 ops/ms
+# Warmup Iteration  90: 268,980 ops/ms
+# Warmup Iteration  91: 269,901 ops/ms
+# Warmup Iteration  92: 262,976 ops/ms
+# Warmup Iteration  93: 240,805 ops/ms
+# Warmup Iteration  94: 208,261 ops/ms
+# Warmup Iteration  95: 266,527 ops/ms
+# Warmup Iteration  96: 262,394 ops/ms
+# Warmup Iteration  97: 269,231 ops/ms
+# Warmup Iteration  98: 268,799 ops/ms
+# Warmup Iteration  99: 220,539 ops/ms
+# Warmup Iteration 100: 258,006 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkVetGetSpecialtiesPropertyComparator":
+  255,748 ▒(99.9%) 7,112 ops/ms [Average]
+  (min, avg, max) = (158,634, 255,748, 276,091), stdev = 20,971
+  CI (99.9%): [248,636, 262,860] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkVetGetSpecialtiesTypedComparator
+
+# Run progress: 71,43% complete, ETA 00:03:24
+# Fork: 1 of 1
+# Warmup Iteration   1: 1959,193 ops/ms
+# Warmup Iteration   2: 2011,696 ops/ms
+# Warmup Iteration   3: 2093,863 ops/ms
+# Warmup Iteration   4: 1944,865 ops/ms
+# Warmup Iteration   5: 2096,609 ops/ms
+# Warmup Iteration   6: 2126,155 ops/ms
+# Warmup Iteration   7: 2084,829 ops/ms
+# Warmup Iteration   8: 1954,399 ops/ms
+# Warmup Iteration   9: 2088,793 ops/ms
+# Warmup Iteration  10: 2142,577 ops/ms
+# Warmup Iteration  11: 2128,037 ops/ms
+# Warmup Iteration  12: 1758,766 ops/ms
+# Warmup Iteration  13: 1634,397 ops/ms
+# Warmup Iteration  14: 2148,711 ops/ms
+# Warmup Iteration  15: 2137,540 ops/ms
+# Warmup Iteration  16: 2133,538 ops/ms
+# Warmup Iteration  17: 2065,268 ops/ms
+# Warmup Iteration  18: 2090,672 ops/ms
+# Warmup Iteration  19: 1904,403 ops/ms
+# Warmup Iteration  20: 1931,132 ops/ms
+# Warmup Iteration  21: 1596,220 ops/ms
+# Warmup Iteration  22: 1937,507 ops/ms
+# Warmup Iteration  23: 1671,412 ops/ms
+# Warmup Iteration  24: 2062,894 ops/ms
+# Warmup Iteration  25: 2060,455 ops/ms
+# Warmup Iteration  26: 2047,734 ops/ms
+# Warmup Iteration  27: 2049,540 ops/ms
+# Warmup Iteration  28: 1703,468 ops/ms
+# Warmup Iteration  29: 1864,654 ops/ms
+# Warmup Iteration  30: 2018,178 ops/ms
+# Warmup Iteration  31: 1876,687 ops/ms
+# Warmup Iteration  32: 1345,920 ops/ms
+# Warmup Iteration  33: 2023,193 ops/ms
+# Warmup Iteration  34: 2097,847 ops/ms
+# Warmup Iteration  35: 2125,927 ops/ms
+# Warmup Iteration  36: 2109,086 ops/ms
+# Warmup Iteration  37: 2050,758 ops/ms
+# Warmup Iteration  38: 2059,083 ops/ms
+# Warmup Iteration  39: 2096,107 ops/ms
+# Warmup Iteration  40: 2120,045 ops/ms
+# Warmup Iteration  41: 2095,116 ops/ms
+# Warmup Iteration  42: 2085,963 ops/ms
+# Warmup Iteration  43: 1635,732 ops/ms
+# Warmup Iteration  44: 2113,457 ops/ms
+# Warmup Iteration  45: 2094,414 ops/ms
+# Warmup Iteration  46: 1956,229 ops/ms
+# Warmup Iteration  47: 1900,930 ops/ms
+# Warmup Iteration  48: 1791,750 ops/ms
+# Warmup Iteration  49: 2104,359 ops/ms
+# Warmup Iteration  50: 2131,515 ops/ms
+# Warmup Iteration  51: 1511,127 ops/ms
+# Warmup Iteration  52: 1804,773 ops/ms
+# Warmup Iteration  53: 2114,206 ops/ms
+# Warmup Iteration  54: 2119,204 ops/ms
+# Warmup Iteration  55: 2109,976 ops/ms
+# Warmup Iteration  56: 2077,006 ops/ms
+# Warmup Iteration  57: 1749,509 ops/ms
+# Warmup Iteration  58: 2052,594 ops/ms
+# Warmup Iteration  59: 2059,510 ops/ms
+# Warmup Iteration  60: 2143,078 ops/ms
+# Warmup Iteration  61: 2132,248 ops/ms
+# Warmup Iteration  62: 2039,306 ops/ms
+# Warmup Iteration  63: 1700,725 ops/ms
+# Warmup Iteration  64: 2159,685 ops/ms
+# Warmup Iteration  65: 2106,334 ops/ms
+# Warmup Iteration  66: 2130,298 ops/ms
+# Warmup Iteration  67: 1896,766 ops/ms
+# Warmup Iteration  68: 2063,702 ops/ms
+# Warmup Iteration  69: 2126,304 ops/ms
+# Warmup Iteration  70: 2086,917 ops/ms
+# Warmup Iteration  71: 1852,002 ops/ms
+# Warmup Iteration  72: 1956,043 ops/ms
+# Warmup Iteration  73: 2054,403 ops/ms
+# Warmup Iteration  74: 2116,724 ops/ms
+# Warmup Iteration  75: 2134,579 ops/ms
+# Warmup Iteration  76: 2092,328 ops/ms
+# Warmup Iteration  77: 2107,392 ops/ms
+# Warmup Iteration  78: 2147,760 ops/ms
+# Warmup Iteration  79: 2153,507 ops/ms
+# Warmup Iteration  80: 2084,054 ops/ms
+# Warmup Iteration  81: 2126,205 ops/ms
+# Warmup Iteration  82: 1952,631 ops/ms
+# Warmup Iteration  83: 1845,285 ops/ms
+# Warmup Iteration  84: 2069,110 ops/ms
+# Warmup Iteration  85: 2109,205 ops/ms
+# Warmup Iteration  86: 2078,505 ops/ms
+# Warmup Iteration  87: 1775,101 ops/ms
+# Warmup Iteration  88: 2114,622 ops/ms
+# Warmup Iteration  89: 2093,058 ops/ms
+# Warmup Iteration  90: 1551,049 ops/ms
+# Warmup Iteration  91: 2014,023 ops/ms
+# Warmup Iteration  92: 2149,257 ops/ms
+# Warmup Iteration  93: 2091,368 ops/ms
+# Warmup Iteration  94: 2045,251 ops/ms
+# Warmup Iteration  95: 2080,346 ops/ms
+# Warmup Iteration  96: 2138,902 ops/ms
+# Warmup Iteration  97: 2060,293 ops/ms
+# Warmup Iteration  98: 2001,546 ops/ms
+# Warmup Iteration  99: 1970,379 ops/ms
+# Warmup Iteration 100: 2107,573 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetClinicDomainBenchmark.benchmarkVetGetSpecialtiesTypedComparator":
+  2005,174 ▒(99.9%) 55,833 ops/ms [Average]
+  (min, avg, max) = (1345,920, 2005,174, 2159,685), stdev = 164,625
+  CI (99.9%): [1949,341, 2061,007] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetUnitTest_JU5Benchmark.addVisit_WhenVisitAdded_StoresVisitInCollection
+
+# Run progress: 78,57% complete, ETA 00:02:33
+# Fork: 1 of 1
+# Warmup Iteration   1: 10714,417 ops/ms
+# Warmup Iteration   2: 10530,803 ops/ms
+# Warmup Iteration   3: 12234,408 ops/ms
+# Warmup Iteration   4: 12242,954 ops/ms
+# Warmup Iteration   5: 12229,824 ops/ms
+# Warmup Iteration   6: 10521,397 ops/ms
+# Warmup Iteration   7: 11833,497 ops/ms
+# Warmup Iteration   8: 10712,468 ops/ms
+# Warmup Iteration   9: 11850,289 ops/ms
+# Warmup Iteration  10: 10217,532 ops/ms
+# Warmup Iteration  11: 10812,097 ops/ms
+# Warmup Iteration  12: 12120,805 ops/ms
+# Warmup Iteration  13: 11956,954 ops/ms
+# Warmup Iteration  14: 11984,798 ops/ms
+# Warmup Iteration  15: 11915,158 ops/ms
+# Warmup Iteration  16: 7366,075 ops/ms
+# Warmup Iteration  17: 8723,951 ops/ms
+# Warmup Iteration  18: 11995,210 ops/ms
+# Warmup Iteration  19: 11655,555 ops/ms
+# Warmup Iteration  20: 11785,646 ops/ms
+# Warmup Iteration  21: 9838,113 ops/ms
+# Warmup Iteration  22: 10852,094 ops/ms
+# Warmup Iteration  23: 12072,671 ops/ms
+# Warmup Iteration  24: 11805,192 ops/ms
+# Warmup Iteration  25: 11512,340 ops/ms
+# Warmup Iteration  26: 9202,885 ops/ms
+# Warmup Iteration  27: 11934,590 ops/ms
+# Warmup Iteration  28: 11818,963 ops/ms
+# Warmup Iteration  29: 11676,672 ops/ms
+# Warmup Iteration  30: 9913,259 ops/ms
+# Warmup Iteration  31: 10815,058 ops/ms
+# Warmup Iteration  32: 11856,226 ops/ms
+# Warmup Iteration  33: 12018,364 ops/ms
+# Warmup Iteration  34: 12187,713 ops/ms
+# Warmup Iteration  35: 11980,382 ops/ms
+# Warmup Iteration  36: 11417,052 ops/ms
+# Warmup Iteration  37: 11713,405 ops/ms
+# Warmup Iteration  38: 11760,049 ops/ms
+# Warmup Iteration  39: 11932,862 ops/ms
+# Warmup Iteration  40: 11743,872 ops/ms
+# Warmup Iteration  41: 9741,563 ops/ms
+# Warmup Iteration  42: 11686,854 ops/ms
+# Warmup Iteration  43: 11732,870 ops/ms
+# Warmup Iteration  44: 11383,932 ops/ms
+# Warmup Iteration  45: 10522,105 ops/ms
+# Warmup Iteration  46: 10748,443 ops/ms
+# Warmup Iteration  47: 11443,488 ops/ms
+# Warmup Iteration  48: 11780,170 ops/ms
+# Warmup Iteration  49: 9591,054 ops/ms
+# Warmup Iteration  50: 12067,495 ops/ms
+# Warmup Iteration  51: 12153,821 ops/ms
+# Warmup Iteration  52: 11985,293 ops/ms
+# Warmup Iteration  53: 11946,929 ops/ms
+# Warmup Iteration  54: 12030,051 ops/ms
+# Warmup Iteration  55: 11873,648 ops/ms
+# Warmup Iteration  56: 11666,687 ops/ms
+# Warmup Iteration  57: 12100,598 ops/ms
+# Warmup Iteration  58: 11722,455 ops/ms
+# Warmup Iteration  59: 12016,680 ops/ms
+# Warmup Iteration  60: 11775,657 ops/ms
+# Warmup Iteration  61: 9634,343 ops/ms
+# Warmup Iteration  62: 11667,671 ops/ms
+# Warmup Iteration  63: 12021,278 ops/ms
+# Warmup Iteration  64: 11872,537 ops/ms
+# Warmup Iteration  65: 11375,621 ops/ms
+# Warmup Iteration  66: 11546,979 ops/ms
+# Warmup Iteration  67: 11816,630 ops/ms
+# Warmup Iteration  68: 11940,944 ops/ms
+# Warmup Iteration  69: 10344,226 ops/ms
+# Warmup Iteration  70: 9586,544 ops/ms
+# Warmup Iteration  71: 11892,130 ops/ms
+# Warmup Iteration  72: 12011,976 ops/ms
+# Warmup Iteration  73: 12101,237 ops/ms
+# Warmup Iteration  74: 11856,830 ops/ms
+# Warmup Iteration  75: 11916,826 ops/ms
+# Warmup Iteration  76: 11434,135 ops/ms
+# Warmup Iteration  77: 11966,571 ops/ms
+# Warmup Iteration  78: 11879,954 ops/ms
+# Warmup Iteration  79: 12042,002 ops/ms
+# Warmup Iteration  80: 11727,438 ops/ms
+# Warmup Iteration  81: 9453,497 ops/ms
+# Warmup Iteration  82: 11737,137 ops/ms
+# Warmup Iteration  83: 11870,341 ops/ms
+# Warmup Iteration  84: 12003,695 ops/ms
+# Warmup Iteration  85: 9270,856 ops/ms
+# Warmup Iteration  86: 11966,327 ops/ms
+# Warmup Iteration  87: 11962,869 ops/ms
+# Warmup Iteration  88: 11992,086 ops/ms
+# Warmup Iteration  89: 11644,827 ops/ms
+# Warmup Iteration  90: 7815,815 ops/ms
+# Warmup Iteration  91: 11786,778 ops/ms
+# Warmup Iteration  92: 11945,378 ops/ms
+# Warmup Iteration  93: 11876,463 ops/ms
+# Warmup Iteration  94: 11875,263 ops/ms
+# Warmup Iteration  95: 11843,742 ops/ms
+# Warmup Iteration  96: 11917,252 ops/ms
+# Warmup Iteration  97: 11986,726 ops/ms
+# Warmup Iteration  98: 11548,712 ops/ms
+# Warmup Iteration  99: 11920,540 ops/ms
+# Warmup Iteration 100: 11076,186 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetUnitTest_JU5Benchmark.addVisit_WhenVisitAdded_StoresVisitInCollection":
+  11395,558 ▒(99.9%) 328,702 ops/ms [Average]
+  (min, avg, max) = (7366,075, 11395,558, 12242,954), stdev = 969,186
+  CI (99.9%): [11066,855, 11724,260] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetUnitTest_JU5Benchmark.getVisits_WhenNoVisitsAdded_ReturnsEmptyCollection
+
+# Run progress: 85,71% complete, ETA 00:01:42
+# Fork: 1 of 1
+# Warmup Iteration   1: 41768,048 ops/ms
+# Warmup Iteration   2: 41951,280 ops/ms
+# Warmup Iteration   3: 42524,971 ops/ms
+# Warmup Iteration   4: 42378,563 ops/ms
+# Warmup Iteration   5: 42442,377 ops/ms
+# Warmup Iteration   6: 40918,246 ops/ms
+# Warmup Iteration   7: 38337,464 ops/ms
+# Warmup Iteration   8: 38578,377 ops/ms
+# Warmup Iteration   9: 42014,665 ops/ms
+# Warmup Iteration  10: 42254,097 ops/ms
+# Warmup Iteration  11: 41307,332 ops/ms
+# Warmup Iteration  12: 42204,066 ops/ms
+# Warmup Iteration  13: 41525,739 ops/ms
+# Warmup Iteration  14: 42132,108 ops/ms
+# Warmup Iteration  15: 41505,521 ops/ms
+# Warmup Iteration  16: 41713,258 ops/ms
+# Warmup Iteration  17: 42086,625 ops/ms
+# Warmup Iteration  18: 41944,834 ops/ms
+# Warmup Iteration  19: 42037,244 ops/ms
+# Warmup Iteration  20: 34053,808 ops/ms
+# Warmup Iteration  21: 40216,191 ops/ms
+# Warmup Iteration  22: 42053,409 ops/ms
+# Warmup Iteration  23: 41212,468 ops/ms
+# Warmup Iteration  24: 37410,458 ops/ms
+# Warmup Iteration  25: 41931,166 ops/ms
+# Warmup Iteration  26: 37588,827 ops/ms
+# Warmup Iteration  27: 37219,352 ops/ms
+# Warmup Iteration  28: 39746,986 ops/ms
+# Warmup Iteration  29: 42118,867 ops/ms
+# Warmup Iteration  30: 42224,466 ops/ms
+# Warmup Iteration  31: 42287,927 ops/ms
+# Warmup Iteration  32: 42038,703 ops/ms
+# Warmup Iteration  33: 41733,938 ops/ms
+# Warmup Iteration  34: 37862,088 ops/ms
+# Warmup Iteration  35: 39559,165 ops/ms
+# Warmup Iteration  36: 41333,541 ops/ms
+# Warmup Iteration  37: 42130,088 ops/ms
+# Warmup Iteration  38: 42166,483 ops/ms
+# Warmup Iteration  39: 40329,028 ops/ms
+# Warmup Iteration  40: 37085,886 ops/ms
+# Warmup Iteration  41: 41005,400 ops/ms
+# Warmup Iteration  42: 41153,823 ops/ms
+# Warmup Iteration  43: 41978,960 ops/ms
+# Warmup Iteration  44: 37072,483 ops/ms
+# Warmup Iteration  45: 42142,467 ops/ms
+# Warmup Iteration  46: 42039,296 ops/ms
+# Warmup Iteration  47: 40944,685 ops/ms
+# Warmup Iteration  48: 37849,838 ops/ms
+# Warmup Iteration  49: 38444,796 ops/ms
+# Warmup Iteration  50: 41632,560 ops/ms
+# Warmup Iteration  51: 41796,187 ops/ms
+# Warmup Iteration  52: 41799,274 ops/ms
+# Warmup Iteration  53: 42121,785 ops/ms
+# Warmup Iteration  54: 41805,865 ops/ms
+# Warmup Iteration  55: 41988,396 ops/ms
+# Warmup Iteration  56: 41411,500 ops/ms
+# Warmup Iteration  57: 41768,659 ops/ms
+# Warmup Iteration  58: 41587,646 ops/ms
+# Warmup Iteration  59: 36587,200 ops/ms
+# Warmup Iteration  60: 40870,623 ops/ms
+# Warmup Iteration  61: 40899,935 ops/ms
+# Warmup Iteration  62: 41612,938 ops/ms
+# Warmup Iteration  63: 40659,981 ops/ms
+# Warmup Iteration  64: 39687,279 ops/ms
+# Warmup Iteration  65: 41840,742 ops/ms
+# Warmup Iteration  66: 41660,494 ops/ms
+# Warmup Iteration  67: 41513,875 ops/ms
+# Warmup Iteration  68: 39437,915 ops/ms
+# Warmup Iteration  69: 38594,455 ops/ms
+# Warmup Iteration  70: 42316,529 ops/ms
+# Warmup Iteration  71: 41494,130 ops/ms
+# Warmup Iteration  72: 41662,247 ops/ms
+# Warmup Iteration  73: 41835,389 ops/ms
+# Warmup Iteration  74: 42126,753 ops/ms
+# Warmup Iteration  75: 42143,755 ops/ms
+# Warmup Iteration  76: 42131,253 ops/ms
+# Warmup Iteration  77: 42331,996 ops/ms
+# Warmup Iteration  78: 41949,780 ops/ms
+# Warmup Iteration  79: 34987,901 ops/ms
+# Warmup Iteration  80: 41833,211 ops/ms
+# Warmup Iteration  81: 40658,591 ops/ms
+# Warmup Iteration  82: 42129,785 ops/ms
+# Warmup Iteration  83: 41250,339 ops/ms
+# Warmup Iteration  84: 38752,188 ops/ms
+# Warmup Iteration  85: 41392,528 ops/ms
+# Warmup Iteration  86: 41544,846 ops/ms
+# Warmup Iteration  87: 41752,644 ops/ms
+# Warmup Iteration  88: 36462,474 ops/ms
+# Warmup Iteration  89: 41403,446 ops/ms
+# Warmup Iteration  90: 41757,169 ops/ms
+# Warmup Iteration  91: 42216,719 ops/ms
+# Warmup Iteration  92: 41725,091 ops/ms
+# Warmup Iteration  93: 42245,248 ops/ms
+# Warmup Iteration  94: 40556,925 ops/ms
+# Warmup Iteration  95: 41535,766 ops/ms
+# Warmup Iteration  96: 42072,325 ops/ms
+# Warmup Iteration  97: 42135,884 ops/ms
+# Warmup Iteration  98: 41985,159 ops/ms
+# Warmup Iteration  99: 35092,869 ops/ms
+# Warmup Iteration 100: 42441,239 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetUnitTest_JU5Benchmark.getVisits_WhenNoVisitsAdded_ReturnsEmptyCollection":
+  40877,609 ▒(99.9%) 636,454 ops/ms [Average]
+  (min, avg, max) = (34053,808, 40877,609, 42524,971), stdev = 1876,600
+  CI (99.9%): [40241,155, 41514,063] (assumes normal distribution)
+
+
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.PetUnitTest_JU5Benchmark.setAndGetProperties_BirthDateAndType_ReturnsExpectedValues
+
+# Run progress: 92,86% complete, ETA 00:00:51
+# Fork: 1 of 1
+# Warmup Iteration   1: 34478,013 ops/ms
+# Warmup Iteration   2: 37057,393 ops/ms
+# Warmup Iteration   3: 37377,073 ops/ms
+# Warmup Iteration   4: 37388,920 ops/ms
+# Warmup Iteration   5: 37389,783 ops/ms
+# Warmup Iteration   6: 34920,624 ops/ms
+# Warmup Iteration   7: 36726,255 ops/ms
+# Warmup Iteration   8: 36804,801 ops/ms
+# Warmup Iteration   9: 37082,466 ops/ms
+# Warmup Iteration  10: 36513,654 ops/ms
+# Warmup Iteration  11: 36995,093 ops/ms
+# Warmup Iteration  12: 36599,759 ops/ms
+# Warmup Iteration  13: 35872,228 ops/ms
+# Warmup Iteration  14: 36797,327 ops/ms
+# Warmup Iteration  15: 36375,930 ops/ms
+# Warmup Iteration  16: 37087,967 ops/ms
+# Warmup Iteration  17: 36854,442 ops/ms
+# Warmup Iteration  18: 29707,494 ops/ms
+# Warmup Iteration  19: 31511,074 ops/ms
+# Warmup Iteration  20: 29460,842 ops/ms
+# Warmup Iteration  21: 34685,387 ops/ms
+# Warmup Iteration  22: 34251,879 ops/ms
+# Warmup Iteration  23: 36286,590 ops/ms
+# Warmup Iteration  24: 35861,474 ops/ms
+# Warmup Iteration  25: 36823,940 ops/ms
+# Warmup Iteration  26: 36037,774 ops/ms
+# Warmup Iteration  27: 33023,702 ops/ms
+# Warmup Iteration  28: 35453,206 ops/ms
+# Warmup Iteration  29: 35942,849 ops/ms
+# Warmup Iteration  30: 36302,411 ops/ms
+# Warmup Iteration  31: 36197,880 ops/ms
+# Warmup Iteration  32: 36436,966 ops/ms
+# Warmup Iteration  33: 35972,109 ops/ms
+# Warmup Iteration  34: 36986,405 ops/ms
+# Warmup Iteration  35: 37364,898 ops/ms
+# Warmup Iteration  36: 37130,811 ops/ms
+# Warmup Iteration  37: 37022,059 ops/ms
+# Warmup Iteration  38: 25725,974 ops/ms
+# Warmup Iteration  39: 32354,733 ops/ms
+# Warmup Iteration  40: 34412,785 ops/ms
+# Warmup Iteration  41: 33821,415 ops/ms
+# Warmup Iteration  42: 32958,573 ops/ms
+# Warmup Iteration  43: 28314,383 ops/ms
+# Warmup Iteration  44: 35035,086 ops/ms
+# Warmup Iteration  45: 36347,685 ops/ms
+# Warmup Iteration  46: 29001,195 ops/ms
+# Warmup Iteration  47: 31379,364 ops/ms
+# Warmup Iteration  48: 36314,086 ops/ms
+# Warmup Iteration  49: 35769,104 ops/ms
+# Warmup Iteration  50: 36449,413 ops/ms
+# Warmup Iteration  51: 34851,807 ops/ms
+# Warmup Iteration  52: 34883,723 ops/ms
+# Warmup Iteration  53: 32585,418 ops/ms
+# Warmup Iteration  54: 36526,339 ops/ms
+# Warmup Iteration  55: 36773,182 ops/ms
+# Warmup Iteration  56: 36919,899 ops/ms
+# Warmup Iteration  57: 36667,601 ops/ms
+# Warmup Iteration  58: 29765,812 ops/ms
+# Warmup Iteration  59: 36997,147 ops/ms
+# Warmup Iteration  60: 36375,706 ops/ms
+# Warmup Iteration  61: 36009,743 ops/ms
+# Warmup Iteration  62: 34262,832 ops/ms
+# Warmup Iteration  63: 36234,525 ops/ms
+# Warmup Iteration  64: 37062,538 ops/ms
+# Warmup Iteration  65: 37161,396 ops/ms
+# Warmup Iteration  66: 34578,163 ops/ms
+# Warmup Iteration  67: 34442,087 ops/ms
+# Warmup Iteration  68: 36892,491 ops/ms
+# Warmup Iteration  69: 37055,744 ops/ms
+# Warmup Iteration  70: 36640,467 ops/ms
+# Warmup Iteration  71: 36979,754 ops/ms
+# Warmup Iteration  72: 36118,318 ops/ms
+# Warmup Iteration  73: 37016,286 ops/ms
+# Warmup Iteration  74: 37311,965 ops/ms
+# Warmup Iteration  75: 36662,898 ops/ms
+# Warmup Iteration  76: 36831,075 ops/ms
+# Warmup Iteration  77: 33300,704 ops/ms
+# Warmup Iteration  78: 34704,025 ops/ms
+# Warmup Iteration  79: 36791,303 ops/ms
+# Warmup Iteration  80: 36292,136 ops/ms
+# Warmup Iteration  81: 35197,153 ops/ms
+# Warmup Iteration  82: 32706,732 ops/ms
+# Warmup Iteration  83: 36521,256 ops/ms
+# Warmup Iteration  84: 36770,147 ops/ms
+# Warmup Iteration  85: 36845,050 ops/ms
+# Warmup Iteration  86: 34546,311 ops/ms
+# Warmup Iteration  87: 30714,243 ops/ms
+# Warmup Iteration  88: 36834,493 ops/ms
+# Warmup Iteration  89: 37090,180 ops/ms
+# Warmup Iteration  90: 36868,833 ops/ms
+# Warmup Iteration  91: 37168,391 ops/ms
+# Warmup Iteration  92: 36317,824 ops/ms
+# Warmup Iteration  93: 35876,237 ops/ms
+# Warmup Iteration  94: 34051,630 ops/ms
+# Warmup Iteration  95: 35696,287 ops/ms
+# Warmup Iteration  96: 35838,384 ops/ms
+# Warmup Iteration  97: 30774,521 ops/ms
+# Warmup Iteration  98: 35709,243 ops/ms
+# Warmup Iteration  99: 35582,208 ops/ms
+# Warmup Iteration 100: 35912,595 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.PetUnitTest_JU5Benchmark.setAndGetProperties_BirthDateAndType_ReturnsExpectedValues":
+  35343,821 ▒(99.9%) 780,882 ops/ms [Average]
+  (min, avg, max) = (25725,974, 35343,821, 37389,783), stdev = 2302,450
+  CI (99.9%): [34562,938, 36124,703] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:11:53
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                                                                    Mode  Cnt      Score     Error   Units
+OwnerUnitTest_JU5Benchmark.addPet_WhenPetHasExistingId_AddsPetToOwner                       thrpt  100  34440,805 ▒ 832,151  ops/ms
+OwnerUnitTest_JU5Benchmark.addPet_WhenPetIsNew_AddsPetToOwner                               thrpt  100  33839,628 ▒ 724,152  ops/ms
+OwnerUnitTest_JU5Benchmark.addVisit_WhenInvalidArguments_ThrowsIllegalArgumentException     thrpt  100    539,361 ▒  16,554  ops/ms
+OwnerUnitTest_JU5Benchmark.addVisit_WhenValidPetId_AddsVisitToPet                           thrpt  100  10102,904 ▒ 215,814  ops/ms
+OwnerUnitTest_JU5Benchmark.getPetById_WhenPetExistsAndIsNotNew_ReturnsPet                   thrpt  100  31191,797 ▒ 593,145  ops/ms
+OwnerUnitTest_JU5Benchmark.getPetByName_CaseInsensitiveAndIgnoreNewFlag_ReturnsExpectedPet  thrpt  100  13932,697 ▒ 399,444  ops/ms
+PetClinicDomainBenchmark.benchmarkOwnerGetPetEqualsIgnoreCase                               thrpt  100   1263,767 ▒  35,126  ops/ms
+PetClinicDomainBenchmark.benchmarkOwnerGetPetLegacyToLowerCase                              thrpt  100    833,865 ▒  27,463  ops/ms
+PetClinicDomainBenchmark.benchmarkPetAddVisit                                               thrpt  100  19074,848 ▒ 320,100  ops/ms
+PetClinicDomainBenchmark.benchmarkVetGetSpecialtiesPropertyComparator                       thrpt  100    255,748 ▒   7,112  ops/ms
+PetClinicDomainBenchmark.benchmarkVetGetSpecialtiesTypedComparator                          thrpt  100   2005,174 ▒  55,833  ops/ms
+PetUnitTest_JU5Benchmark.addVisit_WhenVisitAdded_StoresVisitInCollection                    thrpt  100  11395,558 ▒ 328,702  ops/ms
+PetUnitTest_JU5Benchmark.getVisits_WhenNoVisitsAdded_ReturnsEmptyCollection                 thrpt  100  40877,609 ▒ 636,454  ops/ms
+PetUnitTest_JU5Benchmark.setAndGetProperties_BirthDateAndType_ReturnsExpectedValues         thrpt  100  35343,821 ▒ 780,882  ops/ms
+
+Benchmark result is saved to %USERPROFILE%\Lab6-BenchmarkResults\final-experiments\amber-500ms.json

@@ -35,9 +35,13 @@
     <maven-checkstyle.version>3.6.0</maven-checkstyle.version>
     <nohttp-checkstyle.version>0.0.11</nohttp-checkstyle.version>
     <spring-format.version>0.0.47</spring-format.version>
+
     <!-- Aggiunta per la terza sessione di laboratorio -->
     <junit-jupiter.version>6.1.3</junit-jupiter.version>
     <mockito.version>5.24.0</mockito.version>
+
+    <!-- JMH -->
+    <jmh.version>1.37</jmh.version>
   </properties>
 
   <dependencies>
@@ -121,6 +125,8 @@
       <optional>true</optional>
     </dependency>
 
+
+    <!-- Test dependencies -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-data-jpa-test</artifactId>
@@ -181,6 +187,7 @@
       <artifactId>testcontainers-mysql</artifactId>
       <scope>test</scope>
     </dependency>
+
     <!-- Aggiunta per la terza sessione di laboratorio -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
@@ -198,6 +205,14 @@
 
   <build>
     <plugins>
+      <plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <configuration>
+  </configuration>
+</plugin>
+
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
@@ -218,6 +233,7 @@
           </execution>
         </executions>
       </plugin>
+
       <plugin>
         <groupId>io.spring.javaformat</groupId>
         <artifactId>spring-javaformat-maven-plugin</artifactId>
@@ -231,6 +247,7 @@
           </execution>
         </executions>
       </plugin>
+
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>
@@ -264,10 +281,12 @@
           </execution>
         </executions>
       </plugin>
+
       <plugin>
         <groupId>org.graalvm.buildtools</groupId>
         <artifactId>native-maven-plugin</artifactId>
       </plugin>
+
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
@@ -289,6 +308,7 @@
           </execution>
         </executions>
       </plugin>
+
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
@@ -306,84 +326,71 @@
             </goals>
             <phase>test</phase>
           </execution>
-
           <execution>
-              <id>check</id>
-              <phase>verify</phase>
-              <goals>
-                  <goal>check</goal>
-              </goals>
-              <configuration>
-                  <rules>
-                      <rule>
-                          <element>PACKAGE</element>
-                          <limits>
-                              <limit>
-                                  <counter>LINE</counter>
-                                  <value>COVEREDRATIO</value>
-                                  <minimum>0.80</minimum>
-                              </limit>
-                              <limit>
-                                  <counter>BRANCH</counter>
-                                  <value>COVEREDRATIO</value>
-                                  <minimum>0.75</minimum>
-                              </limit>
-                              <limit>
-                                  <counter>CLASS</counter>
-                                  <value>COVEREDRATIO</value>
-                                  <minimum>1.0</minimum>
-                              </limit>
-                          </limits>
-                      </rule>
-                  </rules>
-              </configuration>
+            <id>check</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>check</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <rule>
+                  <element>PACKAGE</element>
+                  <limits>
+                    <limit>
+                      <counter>LINE</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>0.80</minimum>
+                    </limit>
+                    <limit>
+                      <counter>BRANCH</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>0.75</minimum>
+                    </limit>
+                    <limit>
+                      <counter>CLASS</counter>
+                      <value>COVEREDRATIO</value>
+                      <minimum>1.0</minimum>
+                    </limit>
+                  </limits>
+                </rule>
+              </rules>
+            </configuration>
           </execution>
-
         </executions>
       </plugin>
 
-
       <plugin>
-          <groupId>org.pitest</groupId>
-          <artifactId>pitest-maven</artifactId>
-          <version>1.30.2</version>
-
-          <dependencies>
-              <dependency>
-                  <groupId>org.pitest</groupId>
-                  <artifactId>pitest-junit5-plugin</artifactId>
-                  <version>1.2.3</version>
-              </dependency>
-          </dependencies>
-
-          <configuration>
-              
-              <targetClasses>
-                  <param>org.springframework.samples.petclinic.*</param>
-              </targetClasses>
-
-              <targetTests>
-                  <param>org.springframework.samples.petclinic.*</param>
-              </targetTests>
-
-
-              <!-- PITest Quality Gates -->
-              <mutationThreshold>80</mutationThreshold>
-              <coverageThreshold>80</coverageThreshold>
-
-              <!-- Mutation execution timeout -->
-              <timeoutConstant>5000</timeoutConstant>
-              <timeoutFactor>1.5</timeoutFactor>
-
-              <outputFormats>
-                  <outputFormat>HTML</outputFormat>
-                  <outputFormat>XML</outputFormat>
-              </outputFormats>
-
-              <verbose>true</verbose>
-          </configuration>
+        <groupId>org.pitest</groupId>
+        <artifactId>pitest-maven</artifactId>
+        <version>1.30.2</version>
+        <dependencies>
+          <dependency>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-junit5-plugin</artifactId>
+            <version>1.2.3</version>
+          </dependency>
+        </dependencies>
+        <configuration>
+          <targetClasses>
+            <param>org.springframework.samples.petclinic.*</param>
+          </targetClasses>
+          <targetTests>
+            <param>org.springframework.samples.petclinic.*</param>
+          </targetTests>
+          <!-- PITest Quality Gates -->
+          <mutationThreshold>80</mutationThreshold>
+          <coverageThreshold>80</coverageThreshold>
+          <!-- Mutation execution timeout -->
+          <timeoutConstant>5000</timeoutConstant>
+          <timeoutFactor>1.5</timeoutFactor>
+          <outputFormats>
+            <outputFormat>HTML</outputFormat>
+            <outputFormat>XML</outputFormat>
+          </outputFormats>
+          <verbose>true</verbose>
+        </configuration>
       </plugin>
-
 
       <!-- Spring Boot Actuator displays build-related information if a git.properties file is
       present at the classpath -->
@@ -395,6 +402,7 @@
           <failOnUnableToExtractRepoInfo>false</failOnUnableToExtractRepoInfo>
         </configuration>
       </plugin>
+
       <!-- Spring Boot Actuator displays sbom-related information if a CycloneDX SBOM file is
       present at the classpath -->
       <plugin>
@@ -404,6 +412,7 @@
       </plugin>
     </plugins>
   </build>
+
   <licenses>
     <license>
       <name>Apache License, Version 2.0</name>
@@ -462,6 +471,7 @@
         </plugins>
       </build>
     </profile>
+
     <profile>
       <id>m2e</id>
       <activation>
@@ -528,5 +538,108 @@
         </pluginManagement>
       </build>
     </profile>
+<profile>
+      <id>benchmarks</id>
+      <dependencies>
+        <dependency>
+          <groupId>org.openjdk.jmh</groupId>
+          <artifactId>jmh-core</artifactId>
+          <version>1.37-extended</version>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>add-jmh-source</id>
+                <phase>generate-sources</phase>
+                <goals>
+                  <goal>add-source</goal>
+                </goals>
+                <configuration>
+                  <sources>
+                    <source>src/jmh/java</source>
+                  </sources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <configuration>
+              <proc>full</proc>
+              <generatedSourcesDirectory>${project.build.directory}/generated-sources/annotations</generatedSourcesDirectory>
+              <annotationProcessorPaths combine.children="append">
+                <path>
+                  <groupId>org.openjdk.jmh</groupId>
+                  <artifactId>jmh-core</artifactId>
+                  <version>1.37-extended</version>
+                </path>
+                <path>
+                  <groupId>org.openjdk.jmh</groupId>
+                  <artifactId>jmh-generator-annprocess</artifactId>
+                  <version>1.37</version>
+                </path>
+              </annotationProcessorPaths>
+            </configuration>
+          </plugin>
+          <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-shade-plugin</artifactId>
+          <version>3.4.1</version>
+
+          <executions>
+            <!-- Disable the inherited Spring Boot shade execution -->
+            <execution>
+              <id>default</id>
+              <phase>none</phase>
+            </execution>
+
+            <!-- Generate the dedicated JMH executable JAR -->
+            <execution>
+              <id>jmh-benchmarks</id>
+              <phase>package</phase>
+
+              <goals>
+                <goal>shade</goal>
+              </goals>
+
+              <configuration>
+                <outputFile>${project.build.directory}/benchmarks.jar</outputFile>
+                <createDependencyReducedPom>false</createDependencyReducedPom>
+
+                <transformers>
+                  <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                    <mainClass>org.openjdk.jmh.Main</mainClass>
+                    <manifestEntries>
+                      <Multi-Release>true</Multi-Release>
+                    </manifestEntries>
+                  </transformer>
+
+                  <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+                </transformers>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+          <plugin>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>repackage</id>
+                <phase>none</phase>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+
   </profiles>
 </project>

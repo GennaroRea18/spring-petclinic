@@ -1,0 +1,141 @@
+# JMH version: 1.37
+# VM version: JDK 17.0.21.1, OpenJDK 64-Bit Server VM, 17.0.21.1+2
+# VM invoker: C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+# VM options: <none>
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 500 ms each
+# Measurement: 5 iterations, 2 s each
+# Timeout: 10 min per iteration
+# Threads: 1 thread, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+# Benchmark: org.springframework.samples.petclinic.benchmarks.VetHistoricalBenchmark.benchmarkGetSpecialties
+
+# Run progress: 0,00% complete, ETA 00:00:11
+# Fork: 1 of 1
+# Warmup Iteration   1: 1520,505 ops/ms
+# Warmup Iteration   2: 2233,574 ops/ms
+# Warmup Iteration   3: 1871,103 ops/ms
+# Warmup Iteration   4: 2201,333 ops/ms
+# Warmup Iteration   5: 2020,577 ops/ms
+# Warmup Iteration   6: 2100,995 ops/ms
+# Warmup Iteration   7: 1941,906 ops/ms
+# Warmup Iteration   8: 2196,711 ops/ms
+# Warmup Iteration   9: 2144,872 ops/ms
+# Warmup Iteration  10: 2029,464 ops/ms
+# Warmup Iteration  11: 2162,886 ops/ms
+# Warmup Iteration  12: 2158,285 ops/ms
+# Warmup Iteration  13: 2015,669 ops/ms
+# Warmup Iteration  14: 2135,055 ops/ms
+# Warmup Iteration  15: 2063,080 ops/ms
+# Warmup Iteration  16: 2014,935 ops/ms
+# Warmup Iteration  17: 2010,929 ops/ms
+# Warmup Iteration  18: 2085,459 ops/ms
+# Warmup Iteration  19: 1916,185 ops/ms
+# Warmup Iteration  20: 2086,580 ops/ms
+# Warmup Iteration  21: 2096,159 ops/ms
+# Warmup Iteration  22: 1823,176 ops/ms
+# Warmup Iteration  23: 2244,626 ops/ms
+# Warmup Iteration  24: 2052,447 ops/ms
+# Warmup Iteration  25: 2202,512 ops/ms
+# Warmup Iteration  26: 1861,664 ops/ms
+# Warmup Iteration  27: 1981,490 ops/ms
+# Warmup Iteration  28: 2121,301 ops/ms
+# Warmup Iteration  29: 2115,756 ops/ms
+# Warmup Iteration  30: 2334,619 ops/ms
+# Warmup Iteration  31: 1934,210 ops/ms
+# Warmup Iteration  32: 2360,990 ops/ms
+# Warmup Iteration  33: 2297,737 ops/ms
+# Warmup Iteration  34: 2048,525 ops/ms
+# Warmup Iteration  35: 2206,164 ops/ms
+# Warmup Iteration  36: 2010,271 ops/ms
+# Warmup Iteration  37: 2077,067 ops/ms
+# Warmup Iteration  38: 2087,434 ops/ms
+# Warmup Iteration  39: 2021,728 ops/ms
+# Warmup Iteration  40: 2069,881 ops/ms
+# Warmup Iteration  41: 1987,872 ops/ms
+# Warmup Iteration  42: 1785,685 ops/ms
+# Warmup Iteration  43: 2159,307 ops/ms
+# Warmup Iteration  44: 2086,987 ops/ms
+# Warmup Iteration  45: 2171,831 ops/ms
+# Warmup Iteration  46: 2113,314 ops/ms
+# Warmup Iteration  47: 2152,791 ops/ms
+# Warmup Iteration  48: 1920,605 ops/ms
+# Warmup Iteration  49: 2208,925 ops/ms
+# Warmup Iteration  50: 2210,940 ops/ms
+# Warmup Iteration  51: 2057,216 ops/ms
+# Warmup Iteration  52: 1910,604 ops/ms
+# Warmup Iteration  53: 2182,452 ops/ms
+# Warmup Iteration  54: 2111,945 ops/ms
+# Warmup Iteration  55: 2036,403 ops/ms
+# Warmup Iteration  56: 2022,296 ops/ms
+# Warmup Iteration  57: 2076,941 ops/ms
+# Warmup Iteration  58: 2303,163 ops/ms
+# Warmup Iteration  59: 2152,983 ops/ms
+# Warmup Iteration  60: 2178,557 ops/ms
+# Warmup Iteration  61: 2036,116 ops/ms
+# Warmup Iteration  62: 1761,510 ops/ms
+# Warmup Iteration  63: 2015,534 ops/ms
+# Warmup Iteration  64: 2245,272 ops/ms
+# Warmup Iteration  65: 2208,649 ops/ms
+# Warmup Iteration  66: 1934,594 ops/ms
+# Warmup Iteration  67: 2217,098 ops/ms
+# Warmup Iteration  68: 2218,628 ops/ms
+# Warmup Iteration  69: 2086,591 ops/ms
+# Warmup Iteration  70: 1979,284 ops/ms
+# Warmup Iteration  71: 2044,183 ops/ms
+# Warmup Iteration  72: 2175,251 ops/ms
+# Warmup Iteration  73: 1848,593 ops/ms
+# Warmup Iteration  74: 2327,797 ops/ms
+# Warmup Iteration  75: 2131,695 ops/ms
+# Warmup Iteration  76: 2190,197 ops/ms
+# Warmup Iteration  77: 2200,407 ops/ms
+# Warmup Iteration  78: 1911,946 ops/ms
+# Warmup Iteration  79: 2053,655 ops/ms
+# Warmup Iteration  80: 2073,476 ops/ms
+# Warmup Iteration  81: 2031,959 ops/ms
+# Warmup Iteration  82: 1879,361 ops/ms
+# Warmup Iteration  83: 2224,245 ops/ms
+# Warmup Iteration  84: 1987,793 ops/ms
+# Warmup Iteration  85: 2261,650 ops/ms
+# Warmup Iteration  86: 2161,656 ops/ms
+# Warmup Iteration  87: 2002,133 ops/ms
+# Warmup Iteration  88: 1979,203 ops/ms
+# Warmup Iteration  89: 2251,800 ops/ms
+# Warmup Iteration  90: 1986,167 ops/ms
+# Warmup Iteration  91: 2180,656 ops/ms
+# Warmup Iteration  92: 1979,699 ops/ms
+# Warmup Iteration  93: 2134,190 ops/ms
+# Warmup Iteration  94: 2127,244 ops/ms
+# Warmup Iteration  95: 2110,700 ops/ms
+# Warmup Iteration  96: 2111,017 ops/ms
+# Warmup Iteration  97: 2275,546 ops/ms
+# Warmup Iteration  98: 2034,694 ops/ms
+# Warmup Iteration  99: 2007,783 ops/ms
+# Warmup Iteration 100: 2061,007 ops/ms
+Halt eseguito
+
+
+Result "org.springframework.samples.petclinic.benchmarks.VetHistoricalBenchmark.benchmarkGetSpecialties":
+  2081,377 ▒(99.9%) 46,131 ops/ms [Average]
+  (min, avg, max) = (1520,505, 2081,377, 2360,990), stdev = 136,019
+  CI (99.9%): [2035,245, 2127,508] (assumes normal distribution)
+
+
+# Run complete. Total time: 00:00:51
+
+REMEMBER: The numbers below are just data. To gain reusable insights, you need to follow up on
+why the numbers are the way they are. Use profilers (see -prof, -lprof), design factorial
+experiments, perform baseline and negative tests that provide experimental control, make sure
+the benchmarking environment is safe on JVM/OS/HW level, ask for reviews from the domain experts.
+Do not assume the numbers tell you what you want them to tell.
+
+NOTE: Current JVM experimentally supports Compiler Blackholes, and they are in use. Please exercise
+extra caution when trusting the results, look into the generated code to check the benchmark still
+works, and factor in a small probability of new VM bugs. Additionally, while comparisons between
+different JVMs are already problematic, the performance difference caused by different Blackhole
+modes can be very significant. Please make sure you use the consistent Blackhole mode for comparisons.
+
+Benchmark                                        Mode  Cnt     Score    Error   Units
+VetHistoricalBenchmark.benchmarkGetSpecialties  thrpt  100  2081,377 ▒ 46,131  ops/ms
+
+Benchmark result is saved to %USERPROFILE%\Lab6-BenchmarkResults\historical-comparison\after-lab5.json
