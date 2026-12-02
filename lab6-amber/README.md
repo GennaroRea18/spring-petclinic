@@ -1,28 +1,28 @@
 
-# AMBER and JPT Reproducibility
+# AMBER e JPT - Riproducibilità degli esperimenti
 
-## 1. Experimental environment
+## 1. Ambiente sperimentale
 
-- Operating system: Windows 11
+- Sistema operativo: Windows 11
 - JDK: Eclipse Temurin 17.0.21.1
 - JMH: 1.37-extended
-- Prediction model: OSCNN
-- Model execution device: CPU
-- JPT host: 127.0.0.1
-- JPT port: 5001
-- Docker image: jpt-service:lab6
+- Modello di predizione: OSCNN
+- Dispositivo di esecuzione del modello: CPU
+- Host JPT: 127.0.0.1
+- Porta JPT: 5001
+- Immagine Docker: jpt-service:lab6
 
-## 2. AMBER source and local corrections
+## 2. Codice sorgente AMBER e correzioni locali
 
-Official repository:
+Repository ufficiale:
 
 https://github.com/AntonioTrovato/AMBER
 
-Reference commit:
+Commit di riferimento:
 
 `dcc5c654be1e87bf78079830b27c6a67eb8b8d25`
 
-The AMBER JAR included in Spring PetClinic is located at:
+Il file JAR di AMBER incluso in Spring PetClinic si trova in:
 
 `libs/jmh-core-1.37-all.jar`
 
@@ -30,17 +30,17 @@ SHA-256:
 
 `B13F082D9AA3956C158FE66F870123131A2206E4702E21BE867AF3685CB88D0D`
 
-The `amber-oscnn.patch` file contains the local corrections required to execute the JPT service:
+Il file `amber-oscnn.patch` contiene le correzioni locali necessarie per eseguire il servizio JPT:
 
-- `setup.py`: load the OSCNN model on CPU and associate it with the correct model dictionary entry.
-- `wrap_oscnn.py`: load the PyTorch checkpoint on the selected device and convert the model to double precision.
-- `service.py`: remove unnecessary TensorFlow imports that interfered with PyTorch initialization, and return HTTP 503 for disabled prediction models.
+- `setup.py`: caricamento del modello OSCNN su CPU e associazione alla corretta voce del dizionario dei modelli.
+- `wrap_oscnn.py`: caricamento del checkpoint PyTorch sul dispositivo selezionato e conversione del modello in doppia precisione.
+- `service.py`: rimozione delle importazioni TensorFlow non necessarie che interferivano con l'inizializzazione di PyTorch e restituzione del codice HTTP 503 per i modelli di predizione disabilitati.
 
-Only OSCNN is enabled in this experimental configuration. FCN and Rocket are not supported by the patched service configuration.
+In questa configurazione sperimentale è abilitato esclusivamente OSCNN. I modelli FCN e Rocket non sono supportati dalla configurazione modificata del servizio.
 
-## 3. Build and configure JPT
+## 3. Compilazione e configurazione di JPT
 
-Run the following PowerShell commands from the Spring PetClinic repository root.
+Eseguire i seguenti comandi PowerShell dalla directory principale della repository Spring PetClinic.
 
 ```powershell
 $project = (Get-Location).Path
@@ -63,9 +63,9 @@ cd (Join-Path $amber "jpt_service")
 docker build -t jpt-service:lab6 .
 ```
 
-These commands assume a fresh AMBER clone and a running Docker engine.
+Questi comandi presuppongono una nuova clonazione della repository AMBER e un motore Docker in esecuzione.
 
-Start the JPT container:
+Avviare il container JPT:
 
 ```powershell
 docker run -d --name jpt-lab6 `
@@ -74,7 +74,7 @@ docker run -d --name jpt-lab6 `
     python -u service.py
 ```
 
-Verify the service:
+Verificare il funzionamento del servizio:
 
 ```powershell
 docker logs --tail 100 jpt-lab6
@@ -84,7 +84,7 @@ Invoke-RestMethod `
     -Method Get
 ```
 
-Verify OSCNN inference using 100 observations:
+Verificare l'inferenza di OSCNN utilizzando 100 osservazioni:
 
 ```powershell
 $samples = @(1..100 | ForEach-Object {
@@ -102,13 +102,15 @@ Invoke-RestMethod `
     -Body $jsonBody
 ```
 
-The service should return a JSON object containing a Boolean `steady` field.
+Il servizio dovrebbe restituire un oggetto JSON contenente il campo booleano `steady`.
 
-During the original experiments, the Docker image was built before the local corrections were finalized. The three corrected Python files were therefore mounted into the container as read-only bind mounts. Building a fresh image after applying the patch incorporates the same corrected sources directly.
+Durante gli esperimenti originali, l'immagine Docker è stata compilata prima che le correzioni locali fossero completate. I tre file Python corretti sono stati quindi montati nel container mediante bind mount in sola lettura.
 
-## 4. Build the benchmark suite
+La compilazione di una nuova immagine dopo l'applicazione della patch incorpora direttamente gli stessi sorgenti corretti.
 
-Return to Spring PetClinic and install the extended JMH library into the local Maven repository.
+## 4. Compilazione della suite di benchmark
+
+Tornare nella repository Spring PetClinic e installare la libreria JMH estesa nella repository Maven locale.
 
 ```powershell
 cd $project
@@ -121,7 +123,7 @@ cd $project
     "-Dpackaging=jar"
 ```
 
-Build the benchmark JAR:
+Compilare il JAR eseguibile contenente i benchmark:
 
 ```powershell
 .\mvnw.cmd -B clean package -Pbenchmarks -DskipTests
@@ -129,17 +131,17 @@ Build the benchmark JAR:
 java -jar target/benchmarks.jar -l
 ```
 
-The final benchmark suite contains 15 methods:
+La suite definitiva contiene 15 metodi di benchmark:
 
-- Five manually implemented domain benchmarks.
-- Nine refined JU2JMH-derived benchmarks.
-- One historical comparison benchmark.
+- Cinque benchmark del dominio implementati manualmente.
+- Nove benchmark derivati da JU2JMH e successivamente adattati.
+- Un benchmark dedicato al confronto storico delle prestazioni.
 
-The historical comparison benchmark was added after the two main experimental runs.
+Il benchmark per il confronto storico è stato aggiunto dopo le due esecuzioni sperimentali principali.
 
-## 5. Reproduce the main experiments
+## 5. Riproduzione degli esperimenti principali
 
-The main experiments include the original 14 benchmark methods, excluding `VetHistoricalBenchmark`.
+Gli esperimenti principali includono i 14 metodi di benchmark originali, escludendo `VetHistoricalBenchmark`.
 
 ```powershell
 $filter = '^org\.springframework\.samples\.petclinic\.benchmarks\.(OwnerUnitTest_JU5Benchmark|PetUnitTest_JU5Benchmark|PetClinicDomainBenchmark)\.'
@@ -192,19 +194,21 @@ foreach ($duration in @("1000ms", "500ms")) {
 }
 ```
 
-These commands reproduce the experimental configurations. Exact throughput values may differ due to JVM, hardware and operating system variability.
+Questi comandi consentono di riprodurre le configurazioni sperimentali utilizzate.
 
-## 6. Historical performance comparison
+I valori esatti di throughput possono differire a causa della variabilità della JVM, dell'hardware e del sistema operativo.
 
-The historical comparison measures the actual production method `Vet.getSpecialties()` using `VetHistoricalBenchmark`.
+## 6. Confronto storico delle prestazioni
 
-The BEFORE implementation is retrieved from the parent of commit `ad449e9`, which predates the Lab 5 changes to this method.
+Il confronto storico misura direttamente il metodo di produzione `Vet.getSpecialties()` attraverso `VetHistoricalBenchmark`.
+
+L'implementazione precedente alla modifica, denominata BEFORE, viene recuperata dal commit genitore di `ad449e9`, antecedente alle modifiche introdotte durante il Lab 5.
 
 ```powershell
 git show "ad449e9^:src/main/java/org/springframework/samples/petclinic/vet/Vet.java"
 ```
 
-The historical method is:
+L'implementazione storica del metodo è la seguente:
 
 ```java
 public List<Specialty> getSpecialties() {
@@ -214,18 +218,18 @@ public List<Specialty> getSpecialties() {
 }
 ```
 
-To reproduce the historical comparison:
+Per riprodurre il confronto storico:
 
-1. Back up the current `Vet.java` file.
-2. Temporarily replace only the body of `getSpecialties()` with the historical implementation.
-3. Add the `java.util.stream.Collectors` import and remove the unused `java.util.ArrayList` import.
-4. Preserve LF line endings and the existing JML annotations.
-5. Compile the benchmark JAR with the Maven benchmarks profile.
-6. Copy the resulting JAR outside the Maven target directory.
-7. Restore the original `Vet.java` file byte for byte.
-8. Verify the restored file against the backup using SHA-256.
-9. Rebuild and copy the AFTER benchmark JAR.
-10. Execute the following benchmark separately using each JAR.
+1. Creare una copia di sicurezza del file `Vet.java` attuale.
+2. Sostituire temporaneamente soltanto il corpo del metodo `getSpecialties()` con l'implementazione storica.
+3. Aggiungere l'importazione `java.util.stream.Collectors` e rimuovere l'importazione inutilizzata `java.util.ArrayList`.
+4. Preservare i terminatori di riga LF e le annotazioni JML esistenti.
+5. Compilare il JAR dei benchmark utilizzando il profilo Maven `benchmarks`.
+6. Copiare il JAR risultante in una directory esterna alla cartella Maven `target`.
+7. Ripristinare il file `Vet.java` originale, mantenendolo identico byte per byte.
+8. Verificare che il file ripristinato coincida con la copia di sicurezza mediante SHA-256.
+9. Compilare nuovamente il progetto e copiare il JAR relativo alla versione attuale, denominata AFTER.
+10. Eseguire separatamente il seguente benchmark utilizzando ciascuno dei due JAR.
 
 ```powershell
 java -jar <benchmark-jar> `
@@ -246,49 +250,56 @@ java -jar <benchmark-jar> `
     -rff <output-file>
 ```
 
-Replace the placeholder arguments with the appropriate JAR and output paths.
+Sostituire i parametri segnaposto con i percorsi appropriati del JAR e del file di output.
 
-Only the historical method implementation was reconstructed. All other production classes and benchmark configurations were kept unchanged.
+È stata ricostruita esclusivamente l'implementazione storica del metodo. Tutte le altre classi di produzione e le configurazioni dei benchmark sono rimaste invariate.
 
-The benchmark initializes 20 specialties and validates their natural name ordering before the measured operation.
+Il benchmark inizializza 20 specializzazioni e verifica il corretto ordinamento naturale dei loro nomi prima dell'esecuzione dell'operazione misurata.
 
-## 7. Experimental evidence
+## 7. Evidenze sperimentali
 
-### Main experiments
+### Esperimenti principali
 
-The `results` directory contains the original JSON results, JMH logs, JPT logs and execution summaries for the two configurations.
+La directory `results` contiene i risultati originali in formato JSON, i log di JMH, i log di JPT e i riepiloghi delle esecuzioni relative alle due configurazioni.
 
-| Configuration | Benchmarks | Actual iterations | OSCNN requests | Elapsed |
+| Configurazione | Benchmark | Iterazioni effettive | Richieste OSCNN | Durata |
 |---|---:|---:|---:|---:|
 | 1000 ms | 14 | 1435 | 49 | 24:17 |
 | 500 ms | 14 | 1400 | 14 | 11:55 |
 
-All benchmarks completed successfully with Dynamic Halt.
+Tutti i benchmark sono stati completati correttamente mediante Dynamic Halt.
 
-### Historical comparison
+### Confronto storico
 
-The `historical` directory contains the BEFORE and AFTER experimental evidence and the SHA-256 hashes of the benchmark JARs.
+La directory `historical` contiene le evidenze sperimentali delle versioni BEFORE e AFTER, oltre agli hash SHA-256 dei rispettivi JAR.
 
-| Implementation | Throughput (ops/ms) |
+| Implementazione | Throughput (ops/ms) |
 |---|---:|
-| Java Streams | 1474.541 |
-| ArrayList and sort | 2081.377 |
+| Java Streams - PRIMA | 1474.541 |
+| ArrayList e sort - DOPO | 2081.377 |
 
-Observed throughput improvement: 41.15%.
+Incremento del throughput osservato: 41.15%.
 
-Each execution used a single fork and retained 100 observations. The results are descriptive and should not be interpreted as independent JVM replications.
+Ogni esecuzione ha utilizzato un singolo fork e ha conservato 100 osservazioni.
 
-## 8. Stop the service
+I risultati hanno carattere descrittivo e non devono essere interpretati come misurazioni ottenute da repliche indipendenti della JVM.
+
+## 8. Arresto del servizio
+
+Per arrestare il container JPT:
 
 ```powershell
 docker stop jpt-lab6
 ```
 
-To restart it:
+Per riavviarlo:
 
 ```powershell
 docker start jpt-lab6
 ```
 
-The experimental JARs and Docker image are not committed to Spring PetClinic. The AMBER dependency, patch, source benchmark implementations and experimental evidence provide the information needed to reconstruct the experiments.
-Personal user-directory paths in the published logs have been anonymized. Numerical results and experimental observations remain unchanged.
+I JAR sperimentali generati e l'immagine Docker non sono inclusi nella repository Spring PetClinic.
+
+La dipendenza AMBER, la patch, il codice sorgente dei benchmark e le evidenze sperimentali forniscono le informazioni necessarie per ricostruire gli esperimenti.
+
+I percorsi personali delle directory utente presenti nei log pubblicati sono stati anonimizzati. I risultati numerici e le osservazioni sperimentali sono rimasti invariati.
