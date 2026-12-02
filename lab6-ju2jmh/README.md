@@ -1,61 +1,62 @@
-# JU2JMH Conversion Evidence
 
-## Environment
+# Evidenze della conversione con JU2JMH
+
+## 1. Ambiente di esecuzione
 
 - JDK: Eclipse Temurin 17.0.21.1
 - Gradle Wrapper: 7.4.2
-- Operating system: Windows 11
-- Converter: https://github.com/alniniclas/junit-to-jmh
-- Converter commit: `7c232dadb7dde0cdd31087e75696c0d12da13643`
-- Conversion mode: `--ju-runner-benchmark`
+- Sistema operativo: Windows 11
+- Convertitore: https://github.com/alniniclas/junit-to-jmh
+- Commit del convertitore: `7c232dadb7dde0cdd31087e75696c0d12da13643`
+- Modalità di conversione: `--ju-runner-benchmark`
 
-## Selected test classes
+## 2. Classi di test selezionate
 
-- `org.springframework.samples.petclinic.owner.OwnerUnitTest`: 6 test methods.
-- `org.springframework.samples.petclinic.owner.PetUnitTest`: 3 test methods.
+- `org.springframework.samples.petclinic.owner.OwnerUnitTest`: 6 metodi di test.
+- `org.springframework.samples.petclinic.owner.PetUnitTest`: 3 metodi di test.
 
-These classes exercise domain operations involving pet lookup, collection management, visit registration, exception handling and entity properties.
+Queste classi verificano operazioni del dominio relative alla ricerca degli animali, alla gestione delle collezioni, alla registrazione delle visite, alla gestione delle eccezioni e alle proprietà delle entità.
 
-## Conversion procedure
+## 3. Procedura di conversione
 
-The converter was cloned and executed separately from the Spring PetClinic repository.
+Il convertitore è stato clonato ed eseguito separatamente dalla repository Spring PetClinic.
 
-The conversion command uses the following arguments:
+Il comando di conversione utilizza i seguenti argomenti:
 
-```
+```bash
 ./gradlew :converter:run --args="--ju-runner-benchmark <sourcePath> <classPath> <outputPath> org.springframework.samples.petclinic.owner.OwnerUnitTest org.springframework.samples.petclinic.owner.PetUnitTest"
 ```
 
-The paths refer to:
+I percorsi indicati fanno riferimento a:
 
-- `sourcePath`: Spring PetClinic's `src/test/java` directory.
-- `classPath`: Spring PetClinic's `target/test-classes` and `target/classes` directories, separated by a semicolon.
-- `outputPath`: the directory containing the generated Java sources.
+- `sourcePath`: directory `src/test/java` di Spring PetClinic.
+- `classPath`: directory `target/test-classes` e `target/classes` di Spring PetClinic, separate da un punto e virgola.
+- `outputPath`: directory destinata a contenere i sorgenti Java generati.
 
-The conversion completed successfully and generated nine JMH benchmark methods across two Java classes.
+La conversione è stata completata correttamente e ha generato nove metodi di benchmark JMH, distribuiti in due classi Java.
 
-## Generated sources
+## 4. Sorgenti generati
 
-The `generated` directory contains the original, unmodified output of JU2JMH.
+La directory `generated` contiene l'output originale e non modificato prodotto da JU2JMH.
 
-These files are retained as conversion evidence and are intentionally excluded from the application's compilation.
+I file generati sono conservati come evidenza dell'avvenuta conversione automatica e sono intenzionalmente esclusi dalla compilazione dell'applicazione.
 
-## Benchmark refinement
+## 5. Revisione e adattamento dei benchmark
 
-The generated benchmarks delegate execution to the JUnit Platform Launcher. This approach includes the overhead of JUnit test discovery and execution.
+I benchmark generati delegano l'esecuzione dei test al JUnit Platform Launcher. Questo approccio include il costo computazionale aggiuntivo associato all'individuazione e all'esecuzione dei test mediante l'infrastruttura JUnit.
 
-The experimental benchmarks located in `src/jmh/java` implement the corresponding test scenarios directly, avoiding JUnit infrastructure overhead.
+I benchmark sperimentali presenti nella directory `src/jmh/java` implementano direttamente gli scenari di test corrispondenti, evitando l'overhead dell'infrastruttura JUnit.
 
-The refinements include:
+Gli adattamenti effettuati comprendono:
 
-- Extraction of test initialization into JMH setup methods.
-- Direct invocation of domain operations.
-- Replacement of JUnit assertions with Blackhole consumption where appropriate.
-- Explicit verification of expected exceptions.
-- Controlled benchmark state.
-- Configuration of throughput, warm-up, measurement and forks.
-- Integration with AMBER through `@DynamicHalt`.
+- Estrazione delle operazioni di inizializzazione dei test e inserimento nei metodi di setup di JMH.
+- Invocazione diretta delle operazioni del dominio.
+- Sostituzione delle asserzioni JUnit con il consumo dei risultati mediante Blackhole, dove appropriato.
+- Verifica esplicita delle eccezioni attese.
+- Gestione controllata dello stato dei benchmark.
+- Configurazione della modalità throughput, delle iterazioni di warm-up, delle misurazioni e dei fork.
+- Integrazione con AMBER mediante l'annotazione `@DynamicHalt`.
 
-The original JUnit tests remain unchanged by this conversion procedure and continue to provide functional verification.
+I test JUnit originali non sono stati modificati durante la procedura di conversione e continuano a garantire la verifica funzionale delle operazioni analizzate.
 
-The final experimental suite consists of nine refined test-derived benchmarks and five manually implemented domain benchmarks.
+La suite sperimentale utilizzata per i due esperimenti principali è composta da nove benchmark derivati dai test e successivamente adattati, oltre a cinque benchmark del dominio implementati manualmente.
