@@ -12,7 +12,7 @@ Cinque benchmark manuali (`PetClinicDomainBenchmark`) analizzano:
 
 La scelta mira ad analizzare ricerca lineare, ordinamento, accesso alle proprietà e modifica delle collezioni.
 
-Nove benchmark derivano da `OwnerUnitTest` e `PetUnitTest`, convertiti mediante JU2JMH (`--ju-runner-benchmark`, commit `7c232da`). Gli scenari riguardano ricerca e inserimento di Pet, visite, eccezioni e proprietà delle entità. Il codice generato è conservato; gli scenari sono stati adattati separando il setup, evitando l'overhead di JUnit Platform Launcher e utilizzando Blackhole.
+Nove benchmark derivano da `OwnerUnitTest` e `PetUnitTest`, convertiti mediante JU2JMH (`--ju-runner-benchmark`, commit `7c232da`). Il codice generato è conservato; gli scenari sono stati adattati separando il setup, evitando l'overhead di JUnit Platform Launcher e utilizzando Blackhole.
 
 `VetHistoricalBenchmark` misura direttamente `Vet.getSpecialties()` prima e dopo la modifica del Lab 5.
 
@@ -32,20 +32,20 @@ Throughput medio ± errore JMH (IC 99.9%), in ops/ms.
 
 | Benchmark | A: 1000 ms | B: 500 ms |
 |---|---:|---:|
-| Owner.addPet existing ID | 36310.52 ± 173.83 | 34440.80 ± 832.15 |
-| Owner.addPet new | 36019.53 ± 229.07 | 33839.63 ± 724.15 |
-| Owner.addVisit invalid | 629.68 ± 6.98 | 539.36 ± 16.55 |
-| Owner.addVisit valid | 10677.84 ± 67.41 | 10102.90 ± 215.81 |
-| Owner.getPet by ID | 32986.65 ± 177.45 | 31191.80 ± 593.15 |
-| Owner.getPet by name | 14053.43 ± 337.11 | 13932.70 ± 399.44 |
+| Owner.addPet con ID | 36310.52 ± 173.83 | 34440.80 ± 832.15 |
+| Owner.addPet nuovo | 36019.53 ± 229.07 | 33839.63 ± 724.15 |
+| Owner.addVisit non valido | 629.68 ± 6.98 | 539.36 ± 16.55 |
+| Owner.addVisit valido | 10677.84 ± 67.41 | 10102.90 ± 215.81 |
+| Owner.getPet per ID | 32986.65 ± 177.45 | 31191.80 ± 593.15 |
+| Owner.getPet per nome | 14053.43 ± 337.11 | 13932.70 ± 399.44 |
 | Domain.equalsIgnoreCase | 1279.53 ± 25.52 | 1263.77 ± 35.13 |
 | Domain.toLowerCase | 845.87 ± 17.95 | 833.86 ± 27.46 |
 | Domain.addVisit | 18793.59 ± 379.29 | 19074.85 ± 320.10 |
 | Domain.PropertyComparator | 100.34 ± 11.54 | 255.75 ± 7.11 |
 | Domain.TypedComparator | 1039.59 ± 60.31 | 2005.17 ± 55.83 |
 | Pet.addVisit | 7593.57 ± 798.51 | 11395.56 ± 328.70 |
-| Pet.getVisits empty | 39159.64 ± 1641.79 | 40877.61 ± 636.45 |
-| Pet.set/get properties | 35645.96 ± 486.00 | 35343.82 ± 780.88 |
+| Pet.getVisits vuoto | 39159.64 ± 1641.79 | 40877.61 ± 636.45 |
+| Pet.set/get proprietà | 35645.96 ± 486.00 | 35343.82 ± 780.88 |
 
 Entrambe le suite hanno completato 14/14 benchmark con Dynamic Halt. A ha richiesto 1435 iterazioni e 49 predizioni OSCNN; B, 1400 iterazioni e 14 predizioni. La durata è scesa da 24:17 a 11:55 (-50.95%).
 
@@ -65,8 +65,8 @@ Il metodo `Vet.getSpecialties()` precedente al commit `ad449e9` è stato ricostr
 
 | Implementazione | Throughput (ops/ms) |
 |---|---:|
-| Java Streams - BEFORE | 1474.54 ± 50.75 |
-| ArrayList + sort - AFTER | 2081.38 ± 46.13 |
+| Java Streams - PRIMA | 1474.54 ± 50.75 |
+| ArrayList + sort - DOPO | 2081.38 ± 46.13 |
 
 Con AMBER e iterazioni da 500 ms, entrambe le versioni hanno raggiunto Dynamic Halt dopo 100 osservazioni. La modifica del Lab 5 mostra un incremento del throughput del 41.15% (1.412x).
 
@@ -75,6 +75,7 @@ Il sorgente originale è stato ripristinato dopo la compilazione storica.
 ## 6. Limiti e riproducibilità
 
 Un solo fork, campioni temporalmente correlati e possibili variazioni del carico limitano la generalizzabilità. Dynamic Halt non garantisce stabilità assoluta. Gli scenari JU2JMH possono comprendere più operazioni.
+
 Surefire: solo 2 test su 9 superano 1 ms; selezione basata sulla rilevanza delle operazioni.
 
 - [Conversione JU2JMH](lab6-ju2jmh/README.md)
