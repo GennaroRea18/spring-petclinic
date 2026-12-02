@@ -1,0 +1,177 @@
+diff --git a/jpt_service/service.py b/jpt_service/service.py
+index 325751c..1ba2384 100644
+--- a/jpt_service/service.py
++++ b/jpt_service/service.py
+@@ -1,7 +1,5 @@
+ from flask import Flask, request, jsonify
+ import numpy as np
+-import tensorflow as tf
+-from tensorflow.keras.models import load_model
+ 
+ from setup import load_models
+ from config import SERVICE_PORT
+@@ -10,28 +8,36 @@ app = Flask(__name__)
+ 
+ models = load_models()
+ 
++
+ def basic_validation(data):
+     if data.shape[-1] != 100:
+         return jsonify({"error": "Invalid input length. Expected length: 100"}), 400
+-    
++
+     return None
+ 
++
+ def preprocess(data):
+     window = np.array(data).squeeze()
+     window = window.reshape(1, len(window))
+ 
+     # Scale values without losing precision
+     window = window * 10**6
++
+     # Standardize data
+     window = (window - window.mean()) / window.std()
++
+     # Handle cases where std is equal to 0
+     window[np.isnan(window) | np.isinf(window)] = 0
+ 
+     return window
+ 
++
+ # Define predict endpoint for FCN model
+ @app.route("/predict/fcn", methods=["POST"])
+ def predict_fcn():
++    if "FCN" not in models:
++        return jsonify({"error": "FCN model is not enabled"}), 503
++
+     data = request.get_json()
+     data = preprocess(data)
+ 
+@@ -40,8 +46,10 @@ def predict_fcn():
+         return validation_error
+ 
+     prediction = models["FCN"].predict(data)[0]
++
+     return jsonify({"steady": bool(prediction)})
+ 
++
+ # Define predict endpoint for OSCNN model
+ @app.route("/predict/oscnn", methods=["POST"])
+ def predict_oscnn():
+@@ -51,30 +59,38 @@ def predict_oscnn():
+     validation_error = basic_validation(data)
+     if validation_error:
+         return validation_error
+-    
++
+     if data.dtype != np.float64:
+-        data = data.astype(np.float64)  
+-    
++        data = data.astype(np.float64)
++
+     prediction = models["OSCNN"].predict(data)[0]
++
+     return jsonify({"steady": bool(prediction)})
+ 
++
+ # Define predict endpoint for Rocket model
+ @app.route("/predict/rocket", methods=["POST"])
+ def predict_rocket():
++    if "Rocket" not in models:
++        return jsonify({"error": "Rocket model is not enabled"}), 503
++
+     data = request.get_json()
+     data = preprocess(data)
+-    
++
+     validation_error = basic_validation(data)
+     if validation_error:
+         return validation_error
+-    
++
+     prediction = models["Rocket"].predict(data)[0]
++
+     return jsonify({"steady": bool(prediction)})
+ 
++
+ # Default route for checking service
+ @app.route("/", methods=["GET"])
+ def health_check():
+     return jsonify({"status": "Service running"}), 200
+ 
++
+ if __name__ == "__main__":
+     app.run(host="0.0.0.0", port=SERVICE_PORT)
+\ No newline at end of file
+diff --git a/jpt_service/setup.py b/jpt_service/setup.py
+index 272d613..835c32a 100644
+--- a/jpt_service/setup.py
++++ b/jpt_service/setup.py
+@@ -1,29 +1,18 @@
+ from datetime import datetime
+ 
+-from config import FCN_PATH, OSCNN_PATH, Rocket_PATH
+-
+-from wrap_fcn import FCN
++from config import OSCNN_PATH
+ from wrap_oscnn import OSCNN
+-from wrap_rocket import Rocket
+ 
+ 
+ def load_models():
+ 
+     models = {}
+-    # Load your pre-trained Keras model
+-    fcn_mdl = FCN()
+-    fcn_mdl.load(FCN_PATH)
+-    models["FCN"] = fcn_mdl
+-    print(f"[{datetime.now()}] Model {FCN_PATH} loaded ...")
+ 
+-    oscnn_mdl = OSCNN()
++    oscnn_mdl = OSCNN(device="cpu")
+     oscnn_mdl.load(OSCNN_PATH)
+-    models["OSCNN"] = fcn_mdl
+-    print(f"[{datetime.now()}] Model {OSCNN_PATH} loaded ...")
+ 
+-    rkt_mdl = Rocket()
+-    rkt_mdl.load(Rocket_PATH)
+-    models["Rocket"] = fcn_mdl
+-    print(f"[{datetime.now()}] Model {Rocket_PATH} loaded ...")
++    models["OSCNN"] = oscnn_mdl
++
++    print(f"[{datetime.now()}] Model {OSCNN_PATH} loaded on CPU ...")
+ 
+     return models
+\ No newline at end of file
+diff --git a/jpt_service/wrap_oscnn.py b/jpt_service/wrap_oscnn.py
+index a6f33c3..3c4e5ac 100644
+--- a/jpt_service/wrap_oscnn.py
++++ b/jpt_service/wrap_oscnn.py
+@@ -102,15 +102,21 @@ class OSCNN:
+         print(self.layer_parameter_list)
+         
+ 
+-    def load(self, path : str, script : bool = False):
+-        # self.model = torch.jit.load(path) if script else self.model.OS_CNN.load_state_dict(torch.load(path))
+-        model = torch.load(path + '.pt')
++    def load(self, path: str, script: bool = False):
++        model = torch.load(
++            path + '.pt',
++            map_location=self.device
++        )
++
++        model = model.to(self.device).double()
+         model.eval()
++
+         self.model.OS_CNN = model
+ 
++
+     def set_seeds(self, seed : int = 42):
+         torch.manual_seed(seed)
+         np.random.seed(seed)
+         random.seed(seed)
+         torch.backends.cudnn.deterministic = True
+-        torch.backends.cudnn.benchmark = False
+\ No newline at end of file
++        torch.backends.cudnn.benchmark = False

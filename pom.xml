@@ -546,11 +546,6 @@
           <artifactId>jmh-core</artifactId>
           <version>1.37-extended</version>
         </dependency>
-        <dependency>
-          <groupId>org.openjdk.jmh</groupId>
-          <artifactId>jmh-generator-annprocess</artifactId>
-          <version>1.37</version>
-        </dependency>
       </dependencies>
       <build>
         <plugins>
@@ -593,29 +588,44 @@
             </configuration>
           </plugin>
           <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-shade-plugin</artifactId>
-            <version>3.4.1</version>
-            <executions>
-              <execution>
-                <id>jmh-benchmarks</id>
-                <phase>package</phase>
-                <goals>
-                  <goal>shade</goal>
-                </goals>
-                <configuration>
-                  <outputFile>${project.build.directory}/benchmarks.jar</outputFile>
-                  <createDependencyReducedPom>false</createDependencyReducedPom>
-                  <transformers>
-                    <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
-                      <mainClass>org.openjdk.jmh.Main</mainClass>
-                    </transformer>
-                    <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
-                  </transformers>
-                </configuration>
-              </execution>
-            </executions>
-          </plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-shade-plugin</artifactId>
+          <version>3.4.1</version>
+
+          <executions>
+            <!-- Disable the inherited Spring Boot shade execution -->
+            <execution>
+              <id>default</id>
+              <phase>none</phase>
+            </execution>
+
+            <!-- Generate the dedicated JMH executable JAR -->
+            <execution>
+              <id>jmh-benchmarks</id>
+              <phase>package</phase>
+
+              <goals>
+                <goal>shade</goal>
+              </goals>
+
+              <configuration>
+                <outputFile>${project.build.directory}/benchmarks.jar</outputFile>
+                <createDependencyReducedPom>false</createDependencyReducedPom>
+
+                <transformers>
+                  <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                    <mainClass>org.openjdk.jmh.Main</mainClass>
+                    <manifestEntries>
+                      <Multi-Release>true</Multi-Release>
+                    </manifestEntries>
+                  </transformer>
+
+                  <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer" />
+                </transformers>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
           <plugin>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-maven-plugin</artifactId>
@@ -633,4 +643,3 @@
 
   </profiles>
 </project>
-

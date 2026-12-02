@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import org.openjdk.jmh.annotations.Benchmark;
@@ -20,7 +21,6 @@ import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 import org.springframework.beans.support.MutableSortDefinition;
 import org.springframework.beans.support.PropertyComparator;
-import org.springframework.samples.petclinic.model.NamedEntity;
 import org.springframework.samples.petclinic.owner.Owner;
 import org.springframework.samples.petclinic.owner.Pet;
 import org.springframework.samples.petclinic.owner.Visit;
@@ -32,85 +32,197 @@ import org.springframework.samples.petclinic.vet.Vet;
 @Fork(1)
 @BenchmarkMode(Mode.Throughput)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
-@State(Scope.Thread)
 @DynamicHalt(model = "oscnn")
 public class PetClinicDomainBenchmark {
 
-private Owner owner;
+	@State(Scope.Thread)
+	public static class ReadState {
 
-private Vet vet;
+		private List<Pet> pets;
 
-private List<Specialty> unsortedSpecialties;
+		private List<Specialty> specialties;
 
-private Pet freshPet;
+		private String targetName;
 
-private Visit preparedVisit;
+		@Setup(Level.Iteration)
+		public void setup() {
+			Owner owner = new Owner();
 
-@Setup(Level.Iteration)
-public void setupIteration() {
-owner = new Owner();
-for (int i = 0; i < 100; i++) {
-Pet p = new Pet();
-p.setId(i + 1);
-p.setName("Pet-" + i);
-owner.addPet(p);
-}
+			for (int i = 0; i < 100; i++) {
+				Pet pet = new Pet();
+				pet.setId(i + 1);
+				pet.setName("Pet-" + i);
+				owner.addPet(pet);
+			}
 
-vet = new Vet();
-unsortedSpecialties = new ArrayList<>();
-for (int i = 0; i < 20; i++) {
-Specialty s = new Specialty();
-s.setId(i + 1);
-s.setName("Specialty-" + (20 - i));
-vet.addSpecialty(s);
-unsortedSpecialties.add(s);
-}
-}
+			pets = new ArrayList<>(owner.getPets());
+			targetName = "pet-99";
 
-@Setup(Level.Invocation)
-public void setupInvocation() {
-freshPet = new Pet();
-freshPet.setId(1);
-freshPet.setName("Pet-0");
+			if (pets.size() != 100) {
+				throw new IllegalStateException(
+						"Expected 100 pets in benchmark state");
+			}
 
-preparedVisit = new Visit();
-preparedVisit.setDate(LocalDate.of(2026, 1, 1));
-preparedVisit.setDescription("Routine checkup");
-}
+			Vet vet = new Vet();
+			specialties = new ArrayList<>();
 
-@Benchmark
-public Pet benchmarkOwnerGetPetLegacyToLowerCase() {
-String target = "pet-99";
-for (Pet pet : owner.getPets()) {
-String compName = pet.getName();
-if (compName != null && compName.toLowerCase().equals(target)) {
-return pet;
-}
-}
-return null;
-}
+			for (int i = 0; i < 20; i++) {
+				Specialty specialty = new Specialty();
+				specialty.setId(i + 1);
+				specialty.setName("Specialty-" + (20 - i));
 
-@Benchmark
-public Pet benchmarkOwnerGetPetEqualsIgnoreCase() {
-return owner.getPet("pet-99", false);
-}
+				vet.addSpecialty(specialty);
+				specialties.add(specialty);
+			}
 
-@Benchmark
-public List<Specialty> benchmarkVetGetSpecialtiesPropertyComparator() {
-List<Specialty> result = new ArrayList<>(unsortedSpecialties);
-PropertyComparator.sort(result, new MutableSortDefinition("name", true, true));
-return result;
-}
+			verifySearchEquivalence(owner);
+			verifySortingEquivalence(vet);
+		}
 
-@Benchmark
-public List<Specialty> benchmarkVetGetSpecialtiesTypedComparator() {
-return vet.getSpecialties();
-}
+		private void verifySearchEquivalence(Owner owner) {
+			Pet expected = owner.getPet(targetName, false);
 
-@Benchmark
-public Pet benchmarkPetAddVisit() {
-freshPet.addVisit(preparedVisit);
-return freshPet;
-}
+			Pet legacy = findPetLegacy(pets, targetName);
+			Pet optimized = findPetOptimized(pets, targetName);
+
+			if (expected == null
+					|| legacy != expected
+					|| optimized != expected) {
+				throw new IllegalStateException(
+						"Search implementations are not equivalent");
+			}
+
+			if (pets.get(pets.size() - 1) != expected) {
+				throw new IllegalStateException(
+						"Target pet must be the last element");
+			}
+		}
+
+		private void verifySortingEquivalence(Vet vet) {
+			List<Specialty> legacy = sortSpecialtiesLegacy(
+					specialties);
+
+			List<Specialty> optimized = sortSpecialtiesOptimized(
+					specialties);
+
+			List<Specialty> expected = vet.getSpecialties();
+
+			if (!legacy.equals(optimized)
+					|| !optimized.equals(expected)) {
+				throw new IllegalStateException(
+						"Sorting implementations are not equivalent");
+			}
+		}
+
+	}
+
+	@State(Scope.Thread)
+	public static class AddVisitState {
+
+		private Pet freshPet;
+
+		private Visit preparedVisit;
+
+		@Setup(Level.Invocation)
+		public void setup() {
+			freshPet = new Pet();
+			freshPet.setId(1);
+			freshPet.setName("Pet-0");
+
+			preparedVisit = new Visit();
+			preparedVisit.setDate(LocalDate.of(2026, 1, 1));
+			preparedVisit.setDescription("Routine checkup");
+		}
+
+	}
+
+	private static Pet findPetLegacy(List<Pet> pets, String name) {
+		String normalizedName = name.toLowerCase(Locale.ROOT);
+
+		for (Pet pet : pets) {
+			String petName = pet.getName();
+
+			if (petName != null
+					&& petName.toLowerCase(Locale.ROOT)
+						.equals(normalizedName)) {
+				return pet;
+			}
+		}
+
+		return null;
+	}
+
+	private static Pet findPetOptimized(List<Pet> pets, String name) {
+		for (Pet pet : pets) {
+			String petName = pet.getName();
+
+			if (petName != null
+					&& petName.equalsIgnoreCase(name)) {
+				return pet;
+			}
+		}
+
+		return null;
+	}
+
+	private static List<Specialty> sortSpecialtiesLegacy(
+			List<Specialty> specialties) {
+
+		List<Specialty> result = new ArrayList<>(specialties);
+
+		PropertyComparator.sort(
+				result,
+				new MutableSortDefinition("name", true, true));
+
+		return result;
+	}
+
+	private static List<Specialty> sortSpecialtiesOptimized(
+			List<Specialty> specialties) {
+
+		List<Specialty> result = new ArrayList<>(specialties);
+
+		result.sort(
+				Comparator.comparing(
+						Specialty::getName,
+						String.CASE_INSENSITIVE_ORDER));
+
+		return result;
+	}
+
+	@Benchmark
+	public Pet benchmarkOwnerGetPetLegacyToLowerCase(
+			ReadState state) {
+
+		return findPetLegacy(state.pets, state.targetName);
+	}
+
+	@Benchmark
+	public Pet benchmarkOwnerGetPetEqualsIgnoreCase(
+			ReadState state) {
+
+		return findPetOptimized(state.pets, state.targetName);
+	}
+
+	@Benchmark
+	public List<Specialty> benchmarkVetGetSpecialtiesPropertyComparator(
+			ReadState state) {
+
+		return sortSpecialtiesLegacy(state.specialties);
+	}
+
+	@Benchmark
+	public List<Specialty> benchmarkVetGetSpecialtiesTypedComparator(
+			ReadState state) {
+
+		return sortSpecialtiesOptimized(state.specialties);
+	}
+
+	@Benchmark
+	public Pet benchmarkPetAddVisit(AddVisitState state) {
+		state.freshPet.addVisit(state.preparedVisit);
+
+		return state.freshPet;
+	}
 
 }
