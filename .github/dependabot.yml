@@ -1,0 +1,41 @@
+version: 2
+
+updates:
+  # Maven dependencies
+  - package-ecosystem: "maven"
+    directory: "/"
+
+    schedule:
+      interval: "daily"
+      time: "08:00"
+      timezone: "Europe/Rome"
+
+    open-pull-requests-limit: 10
+
+    assignees:
+      - "GennaroRea18"
+      - "GB-25"
+
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+  # GitHub Actions dependencies
+  - package-ecosystem: "github-actions"
+    directory: "/"
+
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "08:00"
+      timezone: "Europe/Rome"
+
+    open-pull-requests-limit: 5
+
+    assignees:
+      - "GennaroRea18"
+      - "GB-25"
+
+    commit-message:
+      prefix: "ci"
+      include: "scope"
