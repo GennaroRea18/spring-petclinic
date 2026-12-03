@@ -63,4 +63,16 @@ class VetControllerUnitTest {
 		verify(vetRepository, times(1)).findAll();
 	}
 
+	@Test
+	void getVetList_ReturnsDefensiveCopy() {
+		Vets vets = new Vets();
+		vets.addVets(List.of(vet1, vet2));
+
+		List<Vet> returnedList = vets.getVetList();
+		returnedList.clear();
+
+		assertEquals(2, vets.getVetList().size());
+		assertTrue(vets.getVetList().containsAll(List.of(vet1, vet2)));
+	}
+
 }
