@@ -1,27 +1,34 @@
+
 name: Spring PetClinic CI/CD Pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [main, lab]
+
   pull_request:
-    branches: [main]
+    branches: [main, lab]
 
 permissions:
   contents: read
 
 jobs:
+
+  # Build, testing and code coverage
   build-and-test:
     runs-on: ubuntu-latest
     name: Build, Test and Coverage with Java 17
 
     steps:
+
       # 1. Checkout repository
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       # 2. Configure Java 17 and Maven cache
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
@@ -40,7 +47,7 @@ jobs:
 
       # 5. Upload JaCoCo coverage report to Codecov
       - name: Upload JaCoCo Coverage to Codecov
-        if: ${{ !cancelled() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -51,7 +58,7 @@ jobs:
 
       # 6. Upload JUnit test results to Codecov
       - name: Upload JUnit Test Results to Codecov
-        if: ${{ !cancelled() && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
         uses: codecov/test-results-action@v1
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -61,7 +68,7 @@ jobs:
       # 7. Save test and JaCoCo reports
       - name: Upload Test and Coverage Reports
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: spring-petclinic-test-coverage-reports
           path: |
@@ -73,8 +80,92 @@ jobs:
       # 8. Upload packaged application
       - name: Upload JAR artifact
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: spring-petclinic-artifact
           path: target/*.jar
           retention-days: 7
+
+  # Review newly introduced dependencies
+  dependency-review:
+    name: Dependency Security Review
+    runs-on: ubuntu-latest
+
+    if: github.event_name == 'pull_request' && (github.base_ref == 'main' || github.base_ref == 'lab')
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+
+  # Monitor existing Dependabot alerts
+  dependabot-security:
+    name: Dependabot Security Report
+    runs-on: ubuntu-latest
+
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lab' || github.base_ref == 'main' || github.base_ref == 'lab'
+
+    permissions:
+      contents: read
+      vulnerability-alerts: read
+
+    steps:
+      - name: Collect open Dependabot alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+        shell: bash
+
+        run: |
+          set -euo pipefail
+
+          gh api --paginate --slurp \
+            "repos/${GH_REPO}/dependabot/alerts?state=open&per_page=100" \
+            > dependabot-pages.json
+
+          jq 'add // []' dependabot-pages.json \
+            > dependabot-alerts.json
+
+          TOTAL=$(jq 'length' dependabot-alerts.json)
+
+          CRITICAL=$(jq '[.[] | select(.security_vulnerability.severity == "critical")] | length' dependabot-alerts.json)
+
+          HIGH=$(jq '[.[] | select(.security_vulnerability.severity == "high")] | length' dependabot-alerts.json)
+
+          MEDIUM=$(jq '[.[] | select(.security_vulnerability.severity == "medium")] | length' dependabot-alerts.json)
+
+          LOW=$(jq '[.[] | select(.security_vulnerability.severity == "low")] | length' dependabot-alerts.json)
+
+          echo "Open Dependabot alerts: $TOTAL"
+          echo "Critical: $CRITICAL"
+          echo "High: $HIGH"
+          echo "Medium: $MEDIUM"
+          echo "Low: $LOW"
+
+          {
+            echo "## Dependabot Security Report"
+            echo ""
+            echo "| Severity | Open alerts |"
+            echo "| --- | ---: |"
+            echo "| Critical | $CRITICAL |"
+            echo "| High | $HIGH |"
+            echo "| Medium | $MEDIUM |"
+            echo "| Low | $LOW |"
+            echo "| Total | $TOTAL |"
+            echo ""
+            echo "Dependabot alerts refer to the repository's default branch."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$CRITICAL" -gt 0 ] || [ "$HIGH" -gt 0 ]; then
+            echo "::warning::High or critical Dependabot alerts require remediation."
+          fi

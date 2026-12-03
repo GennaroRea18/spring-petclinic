@@ -1,0 +1,13 @@
+# Lab 7 - Dependency and CI/CD ownership
+
+# Maven dependency management
+/pom.xml @GennaroRea18 @GB-25
+
+# GitHub Actions workflows
+/.github/workflows/ @GennaroRea18 @GB-25
+
+# Dependabot configuration
+/.github/dependabot.yml @GennaroRea18 @GB-25
+
+# Code ownership configuration
+/.github/CODEOWNERS @GennaroRea18 @GB-25
