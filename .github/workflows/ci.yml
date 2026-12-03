@@ -48,7 +48,7 @@ jobs:
       # 5. Upload JaCoCo coverage report to Codecov
       - name: Upload JaCoCo Coverage to Codecov
         if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./target/site/jacoco/jacoco.xml
