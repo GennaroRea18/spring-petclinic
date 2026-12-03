@@ -20,6 +20,7 @@ import java.util.List;
 
 import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import java.util.Collection;
 
 /**
  * Simple domain object representing a list of veterinarians. Mostly here to be used for
@@ -30,14 +31,15 @@ import jakarta.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 public class Vets {
 
-	private List<Vet> vets;
+	private final List<Vet> vets = new ArrayList<>();
 
 	@XmlElement
 	public List<Vet> getVetList() {
-		if (vets == null) {
-			vets = new ArrayList<>();
-		}
-		return vets;
+		return new ArrayList<>(this.vets);
+	}
+
+	public void addVets(Collection<Vet> veterinarians) {
+		this.vets.addAll(veterinarians);
 	}
 
 }
