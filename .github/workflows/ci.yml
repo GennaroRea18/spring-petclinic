@@ -91,7 +91,7 @@ jobs:
     name: Dependency Security Review
     runs-on: ubuntu-latest
 
-    if: github.event_name == 'pull_request' && github.base_ref == 'lab'
+    if: github.event_name == 'pull_request' && (github.base_ref == 'main' || github.base_ref == 'lab')
 
     permissions:
       contents: read
@@ -112,7 +112,7 @@ jobs:
     name: Dependabot Security Report
     runs-on: ubuntu-latest
 
-    if: github.ref == 'refs/heads/lab' || github.base_ref == 'lab'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lab' || github.base_ref == 'main' || github.base_ref == 'lab'
 
     permissions:
       contents: read
