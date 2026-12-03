@@ -68,7 +68,7 @@ jobs:
       # 7. Save test and JaCoCo reports
       - name: Upload Test and Coverage Reports
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: spring-petclinic-test-coverage-reports
           path: |
@@ -80,7 +80,7 @@ jobs:
       # 8. Upload packaged application
       - name: Upload JAR artifact
         if: success()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: spring-petclinic-artifact
           path: target/*.jar
