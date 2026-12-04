@@ -82,7 +82,7 @@ jobs:
       # 8. GitGuardian secret scanning
       - name: GitGuardian Secret Scanning
         if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: GitGuardian/ggshield/actions/secret@v1.57.0
+        uses: GitGuardian/ggshield/actions/secret@aa9a0c3487fd1dc4f883543bddc4da1bc064ac2b # v1.57.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_PUSH_BEFORE_SHA: ${{ github.event.before }}
@@ -95,7 +95,7 @@ jobs:
       - name: Set up Snyk
         id: snyk_setup
         if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
-        uses: snyk/actions/setup@v1
+        uses: snyk/actions/setup@9adf32b1121593767fc3c057af55b55db032dc04 # v1
 
       # 10. Snyk dependency vulnerability scanning
       - name: Snyk Vulnerability Scan
