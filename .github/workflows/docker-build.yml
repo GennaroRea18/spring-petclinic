@@ -56,7 +56,7 @@ jobs:
             type=raw,value=sha-${{ github.event.workflow_run.head_sha }}
 
       - name: Build and Push Docker Image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           platforms: linux/amd64,linux/arm64
