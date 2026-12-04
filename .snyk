@@ -1,0 +1,24 @@
+# Spring PetClinic - Lab 8 security policy
+# Risk acceptance approved and tracked in GitHub Issue #35
+
+version: v1.25.0
+
+ignore:
+  'SNYK-JAVA-ORGGLASSFISHJAXB-20883142':
+    - '*':
+        reason: >-
+          Temporary risk acceptance for CVE-2026-92877.
+          No published security fix was available at the time
+          of the risk assessment. Manual source code inspection
+          did not identify direct JAXB unmarshalling operations
+          or HTTP endpoints explicitly accepting untrusted XML.
+          Indirect exposure cannot be completely excluded.
+          Risk acceptance was approved by the project team
+          and is tracked in GitHub Issue #35:
+          https://github.com/GennaroRea18/spring-petclinic/issues/35
+          Remove this exception as soon as a compatible
+          security fix becomes available.
+        expires: '2026-12-18T00:00:00.000Z'
+        created: '2026-12-04T00:00:00.000Z'
+
+patch: {}
