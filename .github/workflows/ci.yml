@@ -3,7 +3,7 @@ name: Spring PetClinic CI/CD Pipeline
 
 on:
   push:
-    branches: [main, lab]
+    branches: [main, lab, lab8-final-security-remediation]
 
   pull_request:
     branches: [main, lab]
@@ -110,7 +110,7 @@ jobs:
 
       # 11. SonarQube Cloud code quality analysis
       - name: SonarQube Scan
-        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && steps.build.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() && github.actor != 'dependabot[bot]' && steps.build.outcome == 'success' && github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/lab8-final-security-remediation') }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: https://sonarcloud.io
