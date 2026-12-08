@@ -33,6 +33,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.MutablePropertyValues;
+import org.springframework.web.bind.WebDataBinder;
+
 import org.mockito.ArgumentCaptor;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -393,6 +396,44 @@ class OwnerControllerTests {
 
 		assertThat(owner.getFirstName()).isEqualTo(originalFirstName);
 		assertThat(owner.getCity()).isEqualTo(originalCity);
+	}
+
+	@Test
+	void directFieldBindingAllowsOnlyAuthorizedOwnerFields() {
+
+		OwnerForm form = new OwnerForm();
+
+		WebDataBinder binder = new WebDataBinder(form, "owner");
+
+		OwnerController controller = new OwnerController(owners);
+		controller.setAllowedFields(binder);
+
+		MutablePropertyValues values = new MutablePropertyValues();
+
+		values.add("firstName", "Joe");
+		values.add("lastName", "Bloggs");
+		values.add("address", "123 Caramel Street");
+		values.add("city", "London");
+		values.add("telephone", "1316761638");
+
+		values.add("id", "999");
+		values.add("newOwner", "false");
+		values.add("pets[0].name", "UnexpectedPet");
+
+		binder.bind(values);
+
+		assertThat(binder.getBindingResult().hasErrors()).isFalse();
+
+		assertThat(form.getFirstName()).isEqualTo("Joe");
+		assertThat(form.getLastName()).isEqualTo("Bloggs");
+		assertThat(form.getAddress()).isEqualTo("123 Caramel Street");
+		assertThat(form.getCity()).isEqualTo("London");
+		assertThat(form.getTelephone()).isEqualTo("1316761638");
+
+		assertThat(form.isNew()).isTrue();
+
+		assertThat(binder.getBindingResult().getSuppressedFields()).containsExactlyInAnyOrder("id", "newOwner",
+				"pets[0].name");
 	}
 
 }

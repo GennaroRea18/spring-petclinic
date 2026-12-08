@@ -58,6 +58,10 @@ class OwnerController {
 
 	@InitBinder("owner")
 	public void setAllowedFields(WebDataBinder dataBinder) {
+		if (dataBinder.getTarget() instanceof OwnerForm) {
+			dataBinder.initDirectFieldAccess();
+		}
+
 		dataBinder.setAllowedFields("firstName", "lastName", "address", "city", "telephone");
 	}
 
