@@ -34,6 +34,8 @@ import java.util.Optional;
 
 import org.springframework.dao.DataIntegrityViolationException;
 
+import static org.mockito.Mockito.never;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.verify;
 
@@ -299,6 +301,88 @@ class PetControllerTests {
 				.andExpect(view().name("pets/createOrUpdatePetForm"));
 		}
 
+	}
+
+	@Test
+	void processUpdateFormPreventsMassAssignment() throws Exception {
+
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+
+		owner.setFirstName("Original");
+
+		Pet pet = owner.getPet(TEST_PET_ID);
+
+		int initialPets = owner.getPets().size();
+		int initialVisits = pet.getVisits().size();
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "UpdatedPet")
+				.param("type", "hamster")
+				.param("birthDate", "2015-02-12")
+				.param("id", "999")
+				.param("firstName", "Unexpected")
+				.param("pets[0].name", "UnexpectedPet")
+				.param("visits[0].description", "UnexpectedVisit"))
+			.andExpect(status().is3xxRedirection())
+			.andExpect(view().name("redirect:/owners/{ownerId}"));
+
+		verify(owners).saveAndFlush(owner);
+
+		assertThat(owner.getFirstName()).isEqualTo("Original");
+		assertThat(pet.getId()).isEqualTo(TEST_PET_ID);
+		assertThat(pet.getName()).isEqualTo("UpdatedPet");
+		assertThat(pet.getType().getName()).isEqualTo("hamster");
+		assertThat(pet.getVisits()).hasSize(initialVisits);
+		assertThat(owner.getPets()).hasSize(initialPets);
+		assertThat(owner.getPet(TEST_PET_ID + 1).getName()).isEqualTo("doggy");
+	}
+
+	@Test
+	void processUpdateFormInvalidDataDoesNotModifyPet() throws Exception {
+
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+
+		Pet pet = owner.getPet(TEST_PET_ID);
+
+		String originalName = pet.getName();
+		LocalDate originalBirthDate = pet.getBirthDate();
+		PetType originalType = pet.getType();
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/pets/{petId}/edit", TEST_OWNER_ID, TEST_PET_ID).param("name", "Modified")
+				.param("type", "hamster")
+				.param("birthDate", LocalDate.now().plusDays(1).toString()))
+			.andExpect(status().isOk())
+			.andExpect(model().attributeHasFieldErrors("pet", "birthDate"))
+			.andExpect(view().name("pets/createOrUpdatePetForm"));
+
+		verify(owners, never()).saveAndFlush(any(Owner.class));
+
+		assertThat(pet.getName()).isEqualTo(originalName);
+		assertThat(pet.getBirthDate()).isEqualTo(originalBirthDate);
+		assertThat(pet.getType()).isEqualTo(originalType);
+	}
+
+	@Test
+	void processCreationFormRejectsUnknownPetType() throws Exception {
+
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+
+		int initialPets = owner.getPets().size();
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+				.param("type", "nonexistent-type")
+				.param("birthDate", "2015-02-12"))
+			.andExpect(status().isOk())
+			.andExpect(model().attributeHasFieldErrors("pet", "type"))
+			.andExpect(model().attributeHasFieldErrorCode("pet", "type", "typeMismatch"))
+			.andExpect(view().name("pets/createOrUpdatePetForm"));
+
+		verify(owners, never()).saveAndFlush(any(Owner.class));
+
+		assertThat(owner.getPets()).hasSize(initialPets);
+		assertThat(owner.getPet("Betty")).isNull();
 	}
 
 }
