@@ -3,7 +3,7 @@
 <html lang="en" xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'error')}">
 
 <head>
-  <title>PetClinic - Error</title>
+  <title th:text="|PetClinic - #{error}|">PetClinic - Error</title>
 </head>
 
 <body>

@@ -3,7 +3,7 @@
 <html lang="en" xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'vets')}">
 
 <head>
-  <title>PetClinic - Veterinarians</title>
+  <title th:text="|PetClinic - #{vets}|">PetClinic - Veterinarians</title>
 </head>
 
 <body>
