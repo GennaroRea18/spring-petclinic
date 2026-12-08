@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+<html lang="en" xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<head>
+  <title>PetClinic - Owner Form</title>
+</head>
 
 <body>
 
   <h2 th:text="#{owner}">Owner</h2>
   <form th:object="${owner}" class="form-horizontal" id="add-owner-form" method="post">
     <div class="form-group has-feedback">
-      <input th:replace="~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}" />
-      <input th:replace="~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}" />
-      <input th:replace="~{fragments/inputField :: input (#{address}, 'address', 'text')}" />
-      <input th:replace="~{fragments/inputField :: input (#{city}, 'city', 'text')}" />
-      <input th:replace="~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}" />
+      <th:block th:replace="~{fragments/inputField :: input (#{firstName}, 'firstName', 'text')}"></th:block>
+      <th:block th:replace="~{fragments/inputField :: input (#{lastName}, 'lastName', 'text')}"></th:block>
+      <th:block th:replace="~{fragments/inputField :: input (#{address}, 'address', 'text')}"></th:block>
+      <th:block th:replace="~{fragments/inputField :: input (#{city}, 'city', 'text')}"></th:block>
+      <th:block th:replace="~{fragments/inputField :: input (#{telephone}, 'telephone', 'text')}"></th:block>
     </div>
     <div class="form-group">
       <div class="col-sm-offset-2 col-sm-10">
