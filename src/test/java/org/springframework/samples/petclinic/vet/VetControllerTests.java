@@ -30,6 +30,10 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import java.util.List;
+
+import jakarta.xml.bind.JAXBContext;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -99,6 +103,24 @@ class VetControllerTests {
 			.andExpect(status().isOk());
 		actions.andExpect(content().contentType(MediaType.APPLICATION_JSON))
 			.andExpect(jsonPath("$.vetList[0].id").value(1));
+	}
+
+	@Test
+	void showResourcesVetListXml() throws Exception {
+		mockMvc.perform(get("/vets").accept(MediaType.APPLICATION_XML))
+			.andExpect(status().isOk())
+			.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_XML))
+			.andExpect(xpath("/vets/vetList").nodeCount(2))
+			.andExpect(xpath("/vets/vetList[1]/id").number(1.0))
+			.andExpect(xpath("/vets/vetList[1]/firstName").string("James"))
+			.andExpect(xpath("/vets/vetList[2]/firstName").string("Helen"));
+	}
+
+	@Test
+	void usesMoxyJaxbProvider() throws Exception {
+		JAXBContext context = JAXBContext.newInstance(Vets.class);
+
+		assertThat(context.getClass().getName()).startsWith("org.eclipse.persistence.jaxb.");
 	}
 
 }
