@@ -150,4 +150,22 @@ class VisitControllerTests {
 		assertThat(visit.getDescription()).isEqualTo("Visit Description");
 	}
 
+	@Test
+	void processNewVisitFormRejectsBlankDateWithoutChangingPet() throws Exception {
+
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+		Pet pet = owner.getPet(TEST_PET_ID);
+
+		int initialVisits = pet.getVisits().size();
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID).param("date", "")
+				.param("description", "Visit Description"))
+			.andExpect(status().isOk())
+			.andExpect(model().attributeHasFieldErrors("visit", "date"))
+			.andExpect(view().name("pets/createOrUpdateVisitForm"));
+
+		assertThat(pet.getVisits()).hasSize(initialVisits);
+	}
+
 }

@@ -59,30 +59,29 @@ class VisitController {
 	}
 
 	/**
-	 * Called before each and every @RequestMapping annotated method. 2 goals: - Make sure
-	 * we always have fresh data - Since we do not use the session scope, make sure that
-	 * Pet object always has an id (Even though id is not part of the form fields)
-	 * @param petId
-	 * @return Pet
+	 * Loads the owner and pet and prepares a dedicated visit form. Persistent entities
+	 * are not modified during form initialization.
 	 */
 	@ModelAttribute("visit")
-	public Visit loadPetWithVisit(@PathVariable("ownerId") int ownerId, @PathVariable("petId") int petId,
+	public VisitForm loadPetWithVisit(@PathVariable("ownerId") int ownerId, @PathVariable("petId") int petId,
 			Map<String, Object> model) {
+
 		Optional<Owner> optionalOwner = owners.findById(ownerId);
+
 		Owner owner = optionalOwner.orElseThrow(() -> new IllegalArgumentException(
 				"Owner not found with id: " + ownerId + ". Please ensure the ID is correct "));
 
 		Pet pet = owner.getPet(petId);
+
 		if (pet == null) {
 			throw new IllegalArgumentException(
 					"Pet with id " + petId + " not found for owner with id " + ownerId + ".");
 		}
+
 		model.put("pet", pet);
 		model.put("owner", owner);
 
-		Visit visit = new Visit();
-		pet.addVisit(visit);
-		return visit;
+		return new VisitForm();
 	}
 
 	@ModelAttribute("minVisitDate")
@@ -90,19 +89,17 @@ class VisitController {
 		return LocalDate.now().plusDays(1);
 	}
 
-	// Spring MVC calls method loadPetWithVisit(...) before initNewVisitForm is
-	// called
 	@GetMapping("/owners/{ownerId}/pets/{petId}/visits/new")
 	public String initNewVisitForm() {
 		return "pets/createOrUpdateVisitForm";
 	}
 
-	// Spring MVC calls method loadPetWithVisit(...) before processNewVisitForm is
-	// called
 	@PostMapping("/owners/{ownerId}/pets/{petId}/visits/new")
-	public String processNewVisitForm(@ModelAttribute(value = "owner", binding = false) Owner owner,
-			@PathVariable int petId, @Valid Visit visit, BindingResult result, RedirectAttributes redirectAttributes) {
-		if (visit.getDate() != null && !visit.getDate().isAfter(LocalDate.now())) {
+	public String processNewVisitForm(@PathVariable("petId") int petId,
+			@Valid @ModelAttribute("visit") VisitForm visitForm, BindingResult result, Map<String, Object> model,
+			RedirectAttributes redirectAttributes) {
+
+		if (visitForm.getDate() != null && !visitForm.getDate().isAfter(LocalDate.now())) {
 			result.rejectValue("date", "typeMismatch.visitDate");
 		}
 
@@ -110,9 +107,17 @@ class VisitController {
 			return "pets/createOrUpdateVisitForm";
 		}
 
+		Owner owner = (Owner) model.get("owner");
+
+		Visit visit = new Visit();
+		visit.setDate(visitForm.getDate());
+		visit.setDescription(visitForm.getDescription());
+
 		owner.addVisit(petId, visit);
 		this.owners.save(owner);
+
 		redirectAttributes.addFlashAttribute("message", "Your visit has been booked");
+
 		return "redirect:/owners/{ownerId}";
 	}
 
