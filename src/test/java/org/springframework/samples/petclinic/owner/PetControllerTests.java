@@ -34,6 +34,9 @@ import java.util.Optional;
 
 import org.springframework.dao.DataIntegrityViolationException;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.verify;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -102,6 +105,33 @@ class PetControllerTests {
 				.param("birthDate", "2015-02-12"))
 			.andExpect(status().is3xxRedirection())
 			.andExpect(view().name("redirect:/owners/{ownerId}"));
+	}
+
+	@Test
+	void processCreationFormPreventsMassAssignment() throws Exception {
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+		owner.setFirstName("Original");
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/pets/new", TEST_OWNER_ID).param("name", "Betty")
+				.param("type", "hamster")
+				.param("birthDate", "2015-02-12")
+				.param("id", "999")
+				.param("firstName", "Unexpected")
+				.param("pets[0].name", "UnexpectedPet"))
+			.andExpect(status().is3xxRedirection());
+
+		verify(owners).saveAndFlush(owner);
+
+		assertThat(owner.getFirstName()).isEqualTo("Original");
+		assertThat(owner.getPet(TEST_PET_ID).getName()).isEqualTo("petty");
+
+		Pet createdPet = owner.getPet("Betty");
+
+		assertThat(createdPet).isNotNull();
+		assertThat(createdPet.getId()).isNull();
+		assertThat(createdPet.getVisits()).isEmpty();
+		assertThat(owner.getPets()).hasSize(3);
 	}
 
 	@Nested

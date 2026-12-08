@@ -87,26 +87,25 @@ class PetController {
 
 	@InitBinder("owner")
 	public void initOwnerBinder(WebDataBinder dataBinder) {
-		dataBinder.setDisallowedFields("id", "*.id");
+		dataBinder.setDeclarativeBinding(true);
 	}
 
 	@InitBinder("pet")
 	public void initPetBinder(WebDataBinder dataBinder) {
 		dataBinder.setValidator(new PetValidator());
-		dataBinder.setDisallowedFields("id", "*.id");
+		dataBinder.setAllowedFields("name", "birthDate", "type");
 	}
 
 	@GetMapping("/pets/new")
-	public String initCreationForm(Owner owner) {
+	public String initCreationForm(@ModelAttribute(value = "owner", binding = false) Owner owner) {
 		Pet pet = new Pet();
 		owner.addPet(pet);
 		return VIEWS_PETS_CREATE_OR_UPDATE_FORM;
 	}
 
 	@PostMapping("/pets/new")
-	public String processCreationForm(Owner owner, @Valid Pet pet, BindingResult result,
-			RedirectAttributes redirectAttributes) {
-
+	public String processCreationForm(@ModelAttribute(value = "owner", binding = false) Owner owner, @Valid Pet pet,
+			BindingResult result, RedirectAttributes redirectAttributes) {
 		if (StringUtils.hasText(pet.getName()) && pet.isNew() && owner.getPet(pet.getName(), true) != null) {
 			result.rejectValue("name", "duplicate", "already exists");
 		}
@@ -141,8 +140,8 @@ class PetController {
 	}
 
 	@PostMapping("/pets/{petId}/edit")
-	public String processUpdateForm(Owner owner, @Valid Pet pet, BindingResult result,
-			RedirectAttributes redirectAttributes) {
+	public String processUpdateForm(@ModelAttribute(value = "owner", binding = false) Owner owner, @Valid Pet pet,
+			BindingResult result, RedirectAttributes redirectAttributes) {
 
 		String petName = pet.getName();
 

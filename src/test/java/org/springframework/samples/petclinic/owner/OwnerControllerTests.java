@@ -33,6 +33,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.mockito.ArgumentCaptor;
+import static org.assertj.core.api.Assertions.assertThat;
+
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
@@ -313,6 +316,29 @@ class OwnerControllerTests {
 			.andExpect(status().is3xxRedirection())
 			.andExpect(redirectedUrl("/owners/" + pathOwnerId + "/edit"))
 			.andExpect(flash().attributeExists("error"));
+	}
+
+	@Test
+	void processCreationFormPreventsMassAssignment() throws Exception {
+		mockMvc
+			.perform(post("/owners/new").param("firstName", "Joe")
+				.param("lastName", "Bloggs")
+				.param("address", "123 Caramel Street")
+				.param("city", "London")
+				.param("telephone", "1316761638")
+				.param("id", "999")
+				.param("pets[0].name", "UnexpectedPet"))
+			.andExpect(status().is3xxRedirection());
+
+		var captor = ArgumentCaptor.forClass(Owner.class);
+		verify(owners).save(captor.capture());
+
+		Owner savedOwner = captor.getValue();
+
+		assertThat(savedOwner.getId()).isNull();
+		assertThat(savedOwner.getPets()).isEmpty();
+		assertThat(savedOwner.getFirstName()).isEqualTo("Joe");
+		assertThat(savedOwner.getLastName()).isEqualTo("Bloggs");
 	}
 
 }

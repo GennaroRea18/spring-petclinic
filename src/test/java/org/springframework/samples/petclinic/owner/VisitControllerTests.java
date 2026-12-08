@@ -32,6 +32,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.time.LocalDate;
 import java.util.Optional;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.verify;
+
 /**
  * Test class for {@link VisitController}
  *
@@ -113,6 +116,38 @@ class VisitControllerTests {
 			.andExpect(model().attributeHasFieldErrors("visit", "description"))
 			.andExpect(status().isOk())
 			.andExpect(view().name("pets/createOrUpdateVisitForm"));
+	}
+
+	@Test
+	void processNewVisitFormPreventsMassAssignment() throws Exception {
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+		owner.setFirstName("Original");
+
+		Pet pet = owner.getPet(TEST_PET_ID);
+		pet.setName("OriginalPet");
+
+		LocalDate visitDate = LocalDate.now().plusDays(1);
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/pets/{petId}/visits/new", TEST_OWNER_ID, TEST_PET_ID)
+				.param("date", visitDate.toString())
+				.param("description", "Visit Description")
+				.param("id", "999")
+				.param("firstName", "Unexpected")
+				.param("pets[0].name", "UnexpectedPet"))
+			.andExpect(status().is3xxRedirection());
+
+		verify(owners).save(owner);
+
+		assertThat(owner.getFirstName()).isEqualTo("Original");
+		assertThat(pet.getName()).isEqualTo("OriginalPet");
+		assertThat(pet.getVisits()).hasSize(1);
+
+		Visit visit = pet.getVisits().iterator().next();
+
+		assertThat(visit.getId()).isNull();
+		assertThat(visit.getDate()).isEqualTo(visitDate);
+		assertThat(visit.getDescription()).isEqualTo("Visit Description");
 	}
 
 }
