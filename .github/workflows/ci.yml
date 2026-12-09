@@ -107,6 +107,8 @@ jobs:
           snyk test \
             --file=pom.xml \
             --package-manager=maven \
+            --dev \
+            --ignore-policy \
             --severity-threshold=high
 
       # 11. SonarQube Cloud code quality analysis
