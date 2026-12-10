@@ -191,3 +191,7 @@ The Spring PetClinic sample application is released under version 2.0 of the [Ap
 - [Lab5 - JML Report](verification.md)
 - [Lab6 - Benchmarking Report](benchmarking.md)
 - [Lab7 - Code Security Analysis Integrated in GitHub](security.md)
+
+## Lab 8 - Security and Quality
+
+- [Security and Quality Report](Security_and_Quality.md)
