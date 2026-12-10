@@ -37,12 +37,11 @@ EclipseLink MOXy 4.0.10. Regression tests verified XML
 serialization and the actual JAXB provider. The temporary
 Snyk exception tracked in GitHub Issue #35 was removed.
 
-Final Snyk scans without policy exceptions found zero
-Critical, High or Medium vulnerabilities across 172 Maven,
-108 Gradle runtime and 163 Gradle test dependencies.
-One Low finding in Jakarta Validation API 3.1.1 remains
-visible. SonarQube dependency analysis identified one Low
-risk in HdrHistogram 2.2.2 (CVE-2026-14686).
+Jakarta Validation API was upgraded from 3.1.1 to 4.0.0-M1 to remediate the remaining Low vulnerability (SNYK-JAVA-JAKARTAVALIDATION-20936881). Maven and Gradle versions were aligned and the Gradle lockfile was selectively updated.
+
+Full Snyk scans without severity thresholds or policy exceptions detected zero vulnerabilities across 172 Maven, 108 Gradle runtime and 163 Gradle test dependencies. Both build systems passed all 133 tests, including database integration tests.
+
+The previous SonarQube dependency analysis identified one Low risk in HdrHistogram 2.2.2 (CVE-2026-14686).
 
 GitGuardian historical scanning flagged a Docker Compose
 required-variable expression as a potential password.
@@ -60,6 +59,9 @@ service account hardening and Gradle dependency locking.
 Extended SonarQube analysis identified 61 open issues on
 the remediation branch. Subsequent corrections reduced
 the number to zero, with no accepted issues.
+
+The following SonarQube metrics refer to the validated baseline
+before the final Jakarta Validation upgrade.
 
 | Metric | Final result |
 | --- | --- |
@@ -101,7 +103,7 @@ code must be reviewed. Vulnerabilities should be remediated
 rather than hidden through exclusions or weaker thresholds.
 
 Residual limitations are documented transparently.
-Two Low dependency findings remain under observation.
+One previously detected Low dependency risk remains under observation. Jakarta Validation 4.0.0-M1 is a prerelease and is not officially supported by Hibernate Validator 9.1. Its adoption was validated through regression testing and security scans. Migration to a compatible stable release is recommended when available.
 The PL/SQL analyzer lacks an Oracle Data Dictionary, which
 limits four rules; PetClinic does not use Oracle.
 The optional Arcmutate Spring extension was not installed.
