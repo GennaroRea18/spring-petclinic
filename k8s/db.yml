@@ -26,9 +26,23 @@ spec:
         app: demo-db
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10002
       containers:
         - image: postgres:18.4
           name: postgresql
+          imagePullPolicy: Always
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10002
+            runAsGroup: 10002
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           resources:
             requests:
               cpu: "250m"
@@ -39,6 +53,8 @@ spec:
               memory: "1Gi"
               ephemeral-storage: "2Gi"
           env:
+            - name: PGDATA
+              value: /var/lib/postgresql/18/docker
             - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
@@ -66,3 +82,19 @@ spec:
           startupProbe:
             tcpSocket:
               port: postgresql
+            failureThreshold: 30
+            periodSeconds: 5
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql
+            - name: pgsocket
+              mountPath: /run/postgresql
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: pgdata
+          emptyDir: {}
+        - name: pgsocket
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}

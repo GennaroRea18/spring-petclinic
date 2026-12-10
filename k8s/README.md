@@ -1,71 +1,66 @@
-# Kubernetes Deployment
+# Kubernetes deployment (development and validation)
 
 ## Prerequisites
 
-- A configured Kubernetes cluster.
-- kubectl installed and connected to the intended cluster.
-- A dedicated namespace or an existing authorized namespace.
+- An authorized Kubernetes cluster and kubectl connected to the intended context.
+- Access to the PetClinic image published by the successful Docker Build workflow.
+- A dedicated namespace. The examples below assume a new, empty namespace.
 
-## Secure database credentials
+## Credentials
 
-Database credentials must not be stored in version-controlled manifests.
-
-Before deploying the application, create a local environment file outside the Git repository containing the following keys:
+Keep database credentials outside the Git repository. Create a restricted local environment file containing:
 
 ```properties
-type=postgresql
-provider=postgresql
-host=demo-db
-port=5432
-database=petclinic
 username=petclinic
+database=petclinic
 password=<replace-with-a-strong-random-password>
 ```
 
-Replace the password placeholder with a strong, randomly generated password. Restrict access to this file and do not commit or share it.
+Replace the placeholder before use. The manifests read these values from the `demo-db` Kubernetes Secret. The PetClinic datasource is configured explicitly via Spring environment variables, not Service Binding.
 
-Verify the Kubernetes context:
-
-```powershell
-kubectl config current-context
-```
-
-Create the database Secret in the intended namespace. The following example uses the default namespace and assumes a new deployment:
+From the repository root in PowerShell:
 
 ```powershell
+$ctx = kubectl config current-context
+$ns = "petclinic-demo"
 $secretFile = Read-Host "Absolute path to the credentials file"
-
-kubectl create secret generic demo-db `
-    --namespace=default `
-    --type=servicebinding.io/postgresql `
-    --from-env-file="$secretFile"
+kubectl --context $ctx create namespace $ns
+# Stop if namespace creation fails.
+kubectl --context $ctx -n $ns create secret generic demo-db --from-env-file="$secretFile"
+# Stop if Secret creation fails.
 ```
 
-Do not proceed if Secret creation fails. Existing deployments require coordinated credential rotation instead of creating or replacing credentials independently.
+Remove the local credentials file securely when no longer needed. Do not share Secret contents. Existing deployments require coordinated credential rotation.
 
-Remove the temporary credentials file securely when it is no longer needed.
+## Deploy a verified image
 
-## Deploy PostgreSQL and PetClinic
-
-From the repository root:
+The manifest uses the project registry's `latest` tag as a development default. Do not deploy until the corresponding Docker Build has successfully published the hardened image. For reproducible deployments, use its verified registry digest (or the commit-specific SHA tag if a digest is not available).
 
 ```powershell
-kubectl apply --namespace=default -f k8s/db.yml
-kubectl apply --namespace=default -f k8s/petclinic.yml
+$image = Read-Host "Verified PetClinic registry image reference (prefer name@sha256:digest)"
+kubectl --context $ctx -n $ns apply -f k8s/db.yml
+kubectl --context $ctx -n $ns rollout status deployment/demo-db --timeout=300s
+# Stop if rollout fails.
+kubectl set image --local -f k8s/petclinic.yml "workload=$image" -o yaml |
+    kubectl --context $ctx -n $ns apply -f -
+kubectl --context $ctx -n $ns rollout status deployment/petclinic --timeout=300s
+kubectl --context $ctx -n $ns get deployments,pods,services
 ```
 
-Check the deployment status:
+For a private repository, configure an authorized image pull Secret in the namespace before deployment. Never commit registry credentials.
+
+## Functional validation
 
 ```powershell
-kubectl get deployments,pods,services --namespace=default
+kubectl --context $ctx -n $ns exec deployment/petclinic -- curl -fsS http://127.0.0.1:8080/livez
+kubectl --context $ctx -n $ns exec deployment/petclinic -- curl -fsS http://127.0.0.1:8080/readyz
+kubectl --context $ctx -n $ns port-forward service/petclinic 18080:80
 ```
 
-## Security configuration
+Open http://localhost:18080 and stop port forwarding with Ctrl+C. The manifest preserves the NodePort service for the demo; use ClusterIP and port forwarding when external exposure is not needed.
 
-Automatic Service Account token mounting is disabled because these workloads do not require access to the Kubernetes API.
+## Security and limitations
 
-CPU, memory and ephemeral storage requests and limits are configured for both containers.
+Both workloads run with explicit non-root UIDs/GIDs, read-only root filesystems, no privilege escalation, all capabilities dropped, RuntimeDefault seccomp, resource requests/limits and no automatic ServiceAccount token. Dedicated writable volumes support runtime files. The local Docker Desktop validation used PetClinic UID 10001, PostgreSQL UID 10002 and PostgreSQL 18.4; both deployments became Ready with no restarts, HTTP 200, UP health probes and 10 owners in the database. The test used the locally built image, a temporary `Never` pull policy for PetClinic, and ClusterIP. The committed pull policy is `Always`.
 
-The resource settings are intended as initial development values and must be validated against actual workload requirements before production deployment.
-
-Kubernetes Secrets require appropriate access controls and encryption at rest in production environments.
+The database uses `emptyDir`: data is lost when the pod is removed. This is not a production deployment. PostgreSQL authentication rules confirmed trust for local and loopback connections and SCRAM-SHA-256 for other network connections; production requires reviewed authentication rules, least-privilege database roles, durable storage, backups, network policies, TLS where appropriate, and Kubernetes Secret access controls and encryption at rest. Resource settings require workload-specific validation.
