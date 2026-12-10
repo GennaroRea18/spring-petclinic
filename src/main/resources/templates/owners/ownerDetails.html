@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 
-<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+<html lang="en" xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<head>
+  <title th:text="|PetClinic - #{ownerInformation}|">PetClinic - Owner Details</title>
+</head>
 
 <body>
 
@@ -46,7 +50,7 @@
   <table class="table table-striped">
 
     <tr th:each="pet : ${owner.pets}">
-      <td valign="top">
+      <th scope="row" class="fw-normal" valign="top">
         <dl class="dl-horizontal">
           <dt th:text="#{name}">Name</dt>
           <dd th:text="${pet.name}"></dd>
@@ -55,7 +59,7 @@
           <dt th:text="#{type}">Type</dt>
           <dd th:text="${pet.type}"></dd>
         </dl>
-      </td>
+      </th>
       <td valign="top">
         <table class="table-condensed">
           <thead>
@@ -81,9 +85,11 @@
     // Function to hide the success and error messages after 3 seconds
     function hideMessages() {
       setTimeout(function () {
-        document.getElementById("success-message").style.display = "none";
-        document.getElementById("error-message").style.display = "none";
-      }, 3000); // 3000 milliseconds (3 seconds)
+        document.querySelectorAll("#success-message, #error-message")
+          .forEach(function (message) {
+            message.style.display = "none";
+          });
+      }, 3000);
     }
 
     // Call the function to hide messages

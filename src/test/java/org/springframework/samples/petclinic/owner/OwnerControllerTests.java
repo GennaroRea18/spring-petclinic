@@ -33,6 +33,14 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.MutablePropertyValues;
+import org.springframework.web.bind.WebDataBinder;
+
+import org.mockito.ArgumentCaptor;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import static org.mockito.Mockito.never;
+
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasItem;
@@ -297,6 +305,7 @@ class OwnerControllerTests {
 
 	@Test
 	void processUpdateOwnerFormWithIdMismatch() throws Exception {
+
 		int pathOwnerId = 1;
 
 		Owner owner = new Owner();
@@ -309,10 +318,122 @@ class OwnerControllerTests {
 
 		when(owners.findById(pathOwnerId)).thenReturn(Optional.of(owner));
 
-		mockMvc.perform(MockMvcRequestBuilders.post("/owners/{ownerId}/edit", pathOwnerId).flashAttr("owner", owner))
+		mockMvc.perform(post("/owners/{ownerId}/edit", pathOwnerId))
 			.andExpect(status().is3xxRedirection())
 			.andExpect(redirectedUrl("/owners/" + pathOwnerId + "/edit"))
 			.andExpect(flash().attributeExists("error"));
+
+		verify(owners, never()).save(any(Owner.class));
+	}
+
+	@Test
+	void processCreationFormPreventsMassAssignment() throws Exception {
+		mockMvc
+			.perform(post("/owners/new").param("firstName", "Joe")
+				.param("lastName", "Bloggs")
+				.param("address", "123 Caramel Street")
+				.param("city", "London")
+				.param("telephone", "1316761638")
+				.param("id", "999")
+				.param("pets[0].name", "UnexpectedPet"))
+			.andExpect(status().is3xxRedirection());
+
+		var captor = ArgumentCaptor.forClass(Owner.class);
+		verify(owners).save(captor.capture());
+
+		Owner savedOwner = captor.getValue();
+
+		assertThat(savedOwner.getId()).isNull();
+		assertThat(savedOwner.getPets()).isEmpty();
+		assertThat(savedOwner.getFirstName()).isEqualTo("Joe");
+		assertThat(savedOwner.getLastName()).isEqualTo("Bloggs");
+	}
+
+	@Test
+	void processUpdateOwnerFormPreventsMassAssignment() throws Exception {
+
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+
+		int initialPets = owner.getPets().size();
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/edit", TEST_OWNER_ID).param("firstName", "Joe")
+				.param("lastName", "Bloggs")
+				.param("address", "123 Caramel Street")
+				.param("city", "London")
+				.param("telephone", "1316761638")
+				.param("id", "999")
+				.param("pets[0].name", "UnexpectedPet"))
+			.andExpect(status().is3xxRedirection())
+			.andExpect(view().name("redirect:/owners/{ownerId}"));
+
+		verify(owners).save(owner);
+
+		assertThat(owner.getId()).isEqualTo(TEST_OWNER_ID);
+		assertThat(owner.getFirstName()).isEqualTo("Joe");
+		assertThat(owner.getLastName()).isEqualTo("Bloggs");
+		assertThat(owner.getPets()).hasSize(initialPets);
+		assertThat(owner.getPet("Max")).isNotNull();
+		assertThat(owner.getPet("UnexpectedPet")).isNull();
+	}
+
+	@Test
+	void processUpdateOwnerFormInvalidDataDoesNotModifyOwner() throws Exception {
+
+		Owner owner = owners.findById(TEST_OWNER_ID).orElseThrow();
+
+		String originalFirstName = owner.getFirstName();
+		String originalCity = owner.getCity();
+
+		mockMvc
+			.perform(post("/owners/{ownerId}/edit", TEST_OWNER_ID).param("firstName", "Modified")
+				.param("city", "C".repeat(81)))
+			.andExpect(status().isOk())
+			.andExpect(model().attributeHasFieldErrors("owner", "city"))
+			.andExpect(view().name("owners/createOrUpdateOwnerForm"));
+
+		verify(owners, never()).save(any(Owner.class));
+
+		assertThat(owner.getFirstName()).isEqualTo(originalFirstName);
+		assertThat(owner.getCity()).isEqualTo(originalCity);
+	}
+
+	@Test
+	void directFieldBindingAllowsOnlyAuthorizedOwnerFields() {
+
+		OwnerForm form = new OwnerForm();
+
+		WebDataBinder binder = new WebDataBinder(form, "owner");
+
+		OwnerController controller = new OwnerController(owners);
+		controller.setAllowedFields(binder);
+
+		MutablePropertyValues values = new MutablePropertyValues();
+
+		values.add("firstName", "Joe");
+		values.add("lastName", "Bloggs");
+		values.add("address", "123 Caramel Street");
+		values.add("city", "London");
+		values.add("telephone", "1316761638");
+
+		values.add("id", "999");
+		values.add("newOwner", "false");
+		values.add("pets[0].name", "UnexpectedPet");
+
+		binder.bind(values);
+
+		assertThat(binder.getBindingResult().hasErrors()).isFalse();
+
+		assertThat(form.getFirstName()).isEqualTo("Joe");
+		assertThat(form.getLastName()).isEqualTo("Bloggs");
+		assertThat(form.getAddress()).isEqualTo("123 Caramel Street");
+		assertThat(form.getCity()).isEqualTo("London");
+		assertThat(form.getTelephone()).isEqualTo("1316761638");
+
+		assertThat(form.isNew()).isTrue();
+
+		assertThat(binder.getBindingResult().getSuppressedFields()).containsExactlyInAnyOrder("id", "newOwner",
+				"pets[0].name");
 	}
 
 }
