@@ -3,61 +3,61 @@
 
 ## 1. Code Scanning
 
-Il workflow `.github/workflows/codeql-analysis.yml` utilizza CodeQL v4 in modalità Advanced Setup per l'analisi statica di sicurezza e qualità.
+Il workflow `.github/workflows/codeql-analysis.yml` utilizza CodeQL v4 in modalità Advanced Setup.
 
-- Linguaggio: `java-kotlin`.
-- Query suite: `security-and-quality`.
-- Runner: Ubuntu, Temurin Java 17.
+- Linguaggio: `java-kotlin`; query suite: `security-and-quality`.
+- Runner: Ubuntu con Temurin Java 17.
 - Build manuale: `./mvnw -B -ntp clean compile -DskipTests`.
-- Trigger: push e PR su `main` e `lab`, lunedì alle 06:30 UTC e avvio manuale.
-- Permessi: lettura di contenuti e Actions, scrittura degli eventi di sicurezza.
+- Trigger: push e PR su `main` e `lab`, scansione settimanale il lunedì alle 06:30 UTC e avvio manuale.
+- Permessi: `contents: read`, `actions: read`, `security-events: write`.
 
-I risultati sono pubblicati in Code Scanning. La scansione programmata sarà operativa dopo il merge su `main`.
+I risultati sono pubblicati in GitHub Code Scanning. Il workflow è validato su entrambi i branch; le scansioni periodiche sono configurate su `main`.
 
 ## 2. Secret Scanning
 
-Secret Protection e Push Protection sono abilitate a livello di repository, con i pattern predefiniti di GitHub e senza pattern personalizzati.
+Secret Protection e Push Protection sono attive: rilevano segreti supportati nel codice e nella cronologia e ne ostacolano l'introduzione tramite push. Pattern predefiniti, nessun pattern personalizzato.
 
-Il file `.env` è escluso dal versionamento. Le credenziali PostgreSQL dei test sono generate dinamicamente e mascherate nei log. Le credenziali Codecov e Docker Hub sono gestite tramite GitHub Actions Secrets. È vietato pubblicare credenziali reali.
+Il file `.env` è escluso dal versionamento. Le credenziali PostgreSQL dei test sono generate dinamicamente e mascherate nei log; quelle di Codecov e Docker Hub sono gestite tramite GitHub Actions Secrets.
 
 ## 3. Dependabot
 
-Dependency Graph, Dependabot Alerts e Security Updates sono abilitati. Il file `.github/dependabot.yml` configura:
+Dependency Graph, Alerts, Security Updates e Version Updates sono attivi. Il file `.github/dependabot.yml` configura:
 
 | Ecosistema | Frequenza | Limite PR |
 |---|---|---:|
 | Maven | Giornaliera, feriali | 10 |
 | GitHub Actions | Settimanale, lunedì | 5 |
 
-Entrambi i controlli sono programmati alle 08:00 (Europe/Rome). Le PR sono assegnate a GennaroRea18 e GB-25, con prefissi `deps` e `ci` e indicazione dello scope.
+Orario: 08:00 Europe/Rome. Assignees: GennaroRea18 e GB-25. Prefissi dei commit: `deps` e `ci`, con scope. `CODEOWNERS` sostituisce l'opzione `reviewers` per la revisione di dipendenze e workflow.
 
-Il file `.github/CODEOWNERS` sostituisce l'opzione `reviewers`, non più supportata, definendo la responsabilità condivisa di dipendenze e workflow. I Version Updates saranno verificati dopo il merge sul branch predefinito `main`.
+Entrambi gli ecosistemi generano PR verso `main`, branch predefinito. La PR #29 (`upload-artifact` v7) è stata revisionata e integrata dopo cinque controlli positivi; CI/CD, CodeQL, Docker Build e PITest post-merge riusciti. La PR #22 (Maven) è rimasta non integrata per errori in CI e CodeQL.
+
+Alcuni job hanno riportato `PR for branch already exists`: la creazione di PR funziona, ma la risoluzione dell'errore non è confermata.
 
 ## 4. Integrazione CI/CD e Quality Gates
 
 La pipeline integra Maven, JUnit, Checkstyle, JaCoCo, Codecov, CodeQL e Dependency Review. I report dei test e della coverage sono conservati come artifact.
 
-Dependency Review blocca le nuove vulnerabilità High e Critical. Il report Dependabot consulta le API con `vulnerability-alerts: read`, senza PAT aggiuntivi, e segnala gli alert High e Critical esistenti senza impedire l'integrazione delle correzioni.
+Dependency Review blocca le nuove vulnerabilità High/Critical nelle PR. Il report Dependabot interroga le API con `vulnerability-alerts: read`, senza PAT aggiuntivi, conteggia gli alert aperti per severità e segnala quelli High/Critical. Non blocca il merge per alert preesistenti, favorendone la correzione.
 
-Il ruleset su `lab` impone PR, risoluzione delle conversazioni, aggiornamento rispetto al branch di destinazione, controlli CI e risultati CodeQL obbligatori; protegge inoltre da cancellazioni e force push.
+Il ruleset impone PR, controlli CI (build, Dependency Review, report Dependabot) e risultati CodeQL obbligatori, protezione da cancellazioni e force push sui branch configurati. CodeQL blocca alert di sicurezza High/Critical e segnalazioni standard Error. JaCoCo impone per package soglie minime: linee 80%, branch 75%, classi 100%.
 
-Il gate CodeQL blocca alert di sicurezza High/Critical e segnalazioni standard Error. JaCoCo impone per package almeno 80% di Line Coverage, 75% di Branch Coverage e 100% di Class Coverage.
-
-La configurazione sarà estesa a `main` dopo la validazione finale. Il deployment Docker Hub resta limitato a `main`.
+Modifiche validate su `lab` e integrate in `main`. Dependency Review opera prima del merge; CI e CodeQL verificano anche i push. Il deployment Docker Hub è riservato a `main`. PITest validato dopo la PR #29; restano warning di deprecazione di checkout e setup-java v4.
 
 ## 5. Politica di sicurezza
 
-- Correggere prioritariamente le vulnerabilità Critical e High; valutare Medium e Low secondo impatto e sfruttabilità.
-- Revisionare le PR Dependabot per compatibilità, changelog e sicurezza; integrarle solo dopo il superamento dei controlli, favorendo la revisione reciproca.
-- Revocare e ruotare subito i segreti esposti, aggiornare i servizi e verificare eventuali accessi non autorizzati.
-- Chiudere gli alert senza correzione solo con motivazione documentata.
-- Preservare Java 17 e le soglie di qualità; verificare le correzioni con nuove scansioni e test di regressione.
+- Correggere prioritariamente Critical e High; valutare Medium e Low per impatto e sfruttabilità.
+- Analizzare dipendenze coinvolte, versioni corrette e compatibilità con Java 17; esaminare changelog e diff delle PR Dependabot.
+- Integrare gli aggiornamenti solo dopo controlli positivi e revisione, evitando merge automatici indiscriminati.
+- Revocare e ruotare subito i segreti esposti, aggiornare i servizi, rimuovere i segreti dal codice e verificare accessi non autorizzati.
+- Archiviare alert senza correzione solo con motivazione documentata.
+- Verificare le correzioni con nuove scansioni e test di regressione, preservando le soglie di qualità.
 
 ## 6. Metriche di sicurezza
 
-Risultati della validazione del 03/12/2026 su `lab`:
+Validazione del 03/12/2026:
 
-| Metrica | Prima | Dopo |
+| Metrica | Prima (lab) | Dopo (lab) |
 |---|---:|---:|
 | CodeQL Critical | 0 | 0 |
 | CodeQL High | 0 | 0 |
@@ -71,14 +71,13 @@ Risultati della validazione del 03/12/2026 su `lab`:
 | Branch Coverage | 89,86% | 89,73% |
 | Class Coverage | 100% | 100% |
 
-Risolti automaticamente 3/3 alert: parametro inutilizzato, esposizione della lista interna e annotazione `@Override` mancante. Aggiunto un test di regressione per la copia difensiva. Nessun test fallito, con errori o saltato.
+Risolti 3/3 alert (100%): parametro inutilizzato, esposizione della lista interna e `@Override` mancante. Aggiunto un test di regressione per la copia difensiva. Nessun test fallito, con errori o saltato.
 
-- Secret Scanning: 0 alert aperti e 0 chiusi.
-- Dependabot sul `main` iniziale: 0 Critical, High, Medium e Low.
-- Remediation: tutti i problemi di qualità risolti nella stessa giornata; durata esatta non misurata. Tempo di risoluzione delle vulnerabilità di sicurezza: N/A (nessuna rilevata).
+- CodeQL su `main`: 0 alert aperti.
+- Secret Scanning: 0 aperti e 0 chiusi.
+- Dependabot su `main`: 0 Critical, High, Medium e Low.
+- CI/CD, CodeQL, Docker Build e PITest: SUCCESS.
+- Remediation dei problemi di qualità nella stessa giornata; durata esatta non misurata.
+- Tempo di remediation delle vulnerabilità: N/A (nessuna rilevata).
 
-## 7. GitHub Skills e limitazioni
-
-Completati Supply Chain Security, Introduction to CodeQL e Introduction to Secret Protection.
-
-Ship with Quality non completato per indisponibilità di GitHub Code Quality sulla repository personale. Gli obiettivi formativi sono stati affrontati con CodeQL, Checkstyle, JaCoCo, Codecov e ruleset, senza attestare il completamento ufficiale.
+Zero alert non garantisce l'assenza assoluta di vulnerabilità.

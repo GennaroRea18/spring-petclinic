@@ -43,9 +43,11 @@ public class PetClinicIntegrationTests {
 
 	@Test
 	void findAll() {
-		vets.findAll();
-		// served from cache
-		vets.findAll();
+		var firstIds = vets.findAll().stream().map(vet -> vet.getId()).toList();
+		assertThat(firstIds).isNotEmpty().doesNotContainNull().doesNotHaveDuplicates();
+
+		var secondIds = vets.findAll().stream().map(vet -> vet.getId()).toList();
+		assertThat(secondIds).containsExactlyInAnyOrderElementsOf(firstIds);
 	}
 
 	@Test

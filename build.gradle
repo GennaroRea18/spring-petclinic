@@ -1,7 +1,7 @@
 plugins {
   id 'java'
   id 'checkstyle'
-  id 'org.springframework.boot' version '4.1.0'
+  id 'org.springframework.boot' version '4.1.3'
   id 'io.spring.dependency-management' version '1.1.7'
   id 'org.graalvm.buildtools.native' version '1.1.2'
   id 'org.cyclonedx.bom' version '3.2.4'
@@ -30,24 +30,47 @@ ext.webjarsLocatorLiteVersion = "1.1.3"
 ext.webjarsFontawesomeVersion = "4.7.0"
 ext.webjarsBootstrapVersion = "5.3.8"
 
+// Lab 8 - PostgreSQL JDBC security remediation
+ext['postgresql.version'] = '42.7.15'
+
+// Lab 8 - Commons Codec security remediation
+ext['commons-codec.version'] = '1.23.0'
+
+// Lab 8 - Logback security remediation
+ext['logback.version'] = '1.6.8'
+
+// Lab 8 - Objenesis security remediation
+ext['mockito.version'] = '5.25.0'
+ext['jakarta-validation.version'] = '4.0.0-M1'
+
+// Lab 8 - Alternative JAXB provider
+ext.moxyVersion = '4.0.10'
+
 dependencies {
   implementation 'org.springframework.boot:spring-boot-starter-cache'
-  implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+  implementation('org.springframework.boot:spring-boot-starter-data-jpa') {
+    exclude group: 'org.glassfish.jaxb', module: 'jaxb-runtime'
+  }
   implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
   implementation 'org.springframework.boot:spring-boot-starter-webmvc'
   implementation 'org.springframework.boot:spring-boot-starter-validation'
   implementation 'javax.cache:cache-api'
   implementation 'jakarta.xml.bind:jakarta.xml.bind-api'
+  runtimeOnly "org.eclipse.persistence:org.eclipse.persistence.moxy:${moxyVersion}"
   runtimeOnly 'org.springframework.boot:spring-boot-starter-actuator'
   runtimeOnly "org.webjars:webjars-locator-lite:${webjarsLocatorLiteVersion}"
   runtimeOnly "org.webjars.npm:bootstrap:${webjarsBootstrapVersion}"
   runtimeOnly "org.webjars.npm:font-awesome:${webjarsFontawesomeVersion}"
   runtimeOnly 'com.github.ben-manes.caffeine:caffeine'
   runtimeOnly 'com.h2database:h2'
-  runtimeOnly 'com.mysql:mysql-connector-j'
+  runtimeOnly('com.mysql:mysql-connector-j') {
+    exclude group: 'com.google.protobuf', module: 'protobuf-java'
+  }
   runtimeOnly 'org.postgresql:postgresql'
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
-  testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+  testImplementation('org.springframework.boot:spring-boot-starter-data-jpa-test') {
+    exclude group: 'org.glassfish.jaxb', module: 'jaxb-runtime'
+  }
   testImplementation 'org.springframework.boot:spring-boot-starter-restclient-test'
   testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
   testImplementation 'org.springframework.boot:spring-boot-testcontainers'
@@ -91,3 +114,34 @@ checkFormatAotTest.enabled = false
 
 formatAot.enabled = false
 formatAotTest.enabled = false
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+// Lab 8 - Checkstyle transitive dependency security remediation
+configurations.named('checkstyle') {
+    resolutionStrategy {
+        force 'com.google.guava:guava:33.7.2-jre'
+        force 'org.codehaus.plexus:plexus-utils:3.6.1'
+    }
+}
+
+// Lab 8 - NoHTTP transitive dependency security remediation
+configurations.named('nohttp') {
+    resolutionStrategy {
+        force 'com.google.guava:guava:33.7.2-jre'
+        force 'commons-beanutils:commons-beanutils:1.11.0'
+    }
+}
+
+// Lab 8 - Stable Checkstyle dependency resolution
+dependencies {
+    checkstyle 'commons-codec:commons-codec:1.23.0'
+    checkstyle 'org.checkerframework:checker-qual:3.52.1'
+}
+
+// Lab 8 - Ensure reproducible Gradle dependency resolution
+dependencyManagement {
+    applyMavenExclusions = false
+}
