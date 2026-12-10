@@ -60,8 +60,11 @@ class MySqlIntegrationTests {
 
 	@Test
 	void findAll() {
-		vets.findAll();
-		vets.findAll(); // served from cache
+		var firstIds = vets.findAll().stream().map(vet -> vet.getId()).toList();
+		assertThat(firstIds).isNotEmpty().doesNotContainNull().doesNotHaveDuplicates();
+
+		var secondIds = vets.findAll().stream().map(vet -> vet.getId()).toList();
+		assertThat(secondIds).containsExactlyInAnyOrderElementsOf(firstIds);
 	}
 
 	@Test

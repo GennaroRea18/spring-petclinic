@@ -80,8 +80,11 @@ public class PostgresIntegrationTests {
 
 	@Test
 	void findAll() throws Exception {
-		vets.findAll();
-		vets.findAll(); // served from cache
+		var firstIds = vets.findAll().stream().map(vet -> vet.getId()).toList();
+		assertThat(firstIds).isNotEmpty().doesNotContainNull().doesNotHaveDuplicates();
+
+		var secondIds = vets.findAll().stream().map(vet -> vet.getId()).toList();
+		assertThat(secondIds).containsExactlyInAnyOrderElementsOf(firstIds);
 	}
 
 	@Test
@@ -126,10 +129,10 @@ public class PostgresIntegrationTests {
 
 					String value = sourceProperty.toString();
 					if (resolved.equals(value)) {
-						log.info(name + "=" + resolved);
+						log.info(name + " [configured]");
 					}
 					else {
-						log.info(name + "=" + value + " OVERRIDDEN to " + resolved);
+						log.info(name + " [overridden]");
 					}
 				}
 			}

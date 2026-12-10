@@ -15,16 +15,14 @@
  */
 package org.springframework.samples.petclinic.owner;
 
+import java.time.LocalDate;
+
 import org.springframework.util.StringUtils;
 import org.springframework.validation.Errors;
 import org.springframework.validation.Validator;
 
 /**
- * <code>Validator</code> for <code>Pet</code> forms.
- * <p>
- * We're not using Bean Validation annotations here because it is easier to define such
- * validation rule in Java.
- * </p>
+ * Validator for Pet entities and dedicated PetForm objects.
  *
  * @author Ken Krebs
  * @author Juergen Hoeller
@@ -37,9 +35,20 @@ public class PetValidator implements Validator {
 
 	@Override
 	public void validate(Object obj, Errors errors) {
-		Pet pet = (Pet) obj;
-		String name = pet.getName();
-		// name validation
+
+		if (obj instanceof PetForm form) {
+			validateFields(form.getName(), form.isNew(), !StringUtils.hasText(form.getType()), form.getBirthDate(),
+					errors);
+		}
+		else {
+			Pet pet = (Pet) obj;
+
+			validateFields(pet.getName(), pet.isNew(), pet.getType() == null, pet.getBirthDate(), errors);
+		}
+	}
+
+	private void validateFields(String name, boolean newPet, boolean missingType, LocalDate birthDate, Errors errors) {
+
 		if (!StringUtils.hasText(name)) {
 			errors.rejectValue("name", REQUIRED, REQUIRED);
 		}
@@ -47,23 +56,18 @@ public class PetValidator implements Validator {
 			errors.rejectValue("name", "size", "Name must be no more than 30 characters");
 		}
 
-		// type validation
-		if (pet.isNew() && pet.getType() == null) {
+		if (newPet && missingType) {
 			errors.rejectValue("type", REQUIRED, REQUIRED);
 		}
 
-		// birth date validation
-		if (pet.getBirthDate() == null) {
+		if (birthDate == null) {
 			errors.rejectValue("birthDate", REQUIRED, REQUIRED);
 		}
 	}
 
-	/**
-	 * This Validator validates *just* Pet instances
-	 */
 	@Override
 	public boolean supports(Class<?> clazz) {
-		return Pet.class.isAssignableFrom(clazz);
+		return Pet.class.isAssignableFrom(clazz) || PetForm.class.isAssignableFrom(clazz);
 	}
 
 }
