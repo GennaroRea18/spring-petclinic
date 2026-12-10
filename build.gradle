@@ -41,6 +41,7 @@ ext['logback.version'] = '1.6.8'
 
 // Lab 8 - Objenesis security remediation
 ext['mockito.version'] = '5.25.0'
+ext['jakarta-validation.version'] = '4.0.0-M1'
 
 // Lab 8 - Alternative JAXB provider
 ext.moxyVersion = '4.0.10'
