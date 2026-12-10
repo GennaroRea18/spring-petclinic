@@ -29,9 +29,24 @@ spec:
         app: petclinic
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10001
       containers:
         - name: workload
-          image: dsyer/petclinic
+          # Project image published by the Docker Build workflow.
+          image: gennarorea/spring-petclinic:latest
+          imagePullPolicy: Always
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+            seccompProfile:
+              type: RuntimeDefault
           resources:
             requests:
               cpu: "250m"
@@ -44,8 +59,23 @@ spec:
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: postgres
-            - name: SERVICE_BINDING_ROOT
-              value: /bindings
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: demo-db
+                  key: database
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://demo-db:5432/$(POSTGRES_DB)
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: demo-db
+                  key: username
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: demo-db
+                  key: password
             - name: SPRING_APPLICATION_JSON
               value: |
                 {
@@ -62,13 +92,15 @@ spec:
             httpGet:
               path: /readyz
               port: http
+          startupProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
           volumeMounts:
-            - mountPath: /bindings/secret
-              name: binding
-              readOnly: true
+            - mountPath: /tmp
+              name: tmp
       volumes:
-        - name: binding
-          projected:
-            sources:
-              - secret:
-                  name: demo-db
+        - name: tmp
+          emptyDir: {}
