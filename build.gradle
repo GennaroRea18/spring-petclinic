@@ -63,7 +63,9 @@ dependencies {
   runtimeOnly "org.webjars.npm:font-awesome:${webjarsFontawesomeVersion}"
   runtimeOnly 'com.github.ben-manes.caffeine:caffeine'
   runtimeOnly 'com.h2database:h2'
-  runtimeOnly 'com.mysql:mysql-connector-j'
+  runtimeOnly('com.mysql:mysql-connector-j') {
+    exclude group: 'com.google.protobuf', module: 'protobuf-java'
+  }
   runtimeOnly 'org.postgresql:postgresql'
   developmentOnly 'org.springframework.boot:spring-boot-devtools'
   testImplementation('org.springframework.boot:spring-boot-starter-data-jpa-test') {
@@ -115,4 +117,31 @@ formatAotTest.enabled = false
 
 dependencyLocking {
     lockAllConfigurations()
+}
+
+// Lab 8 - Checkstyle transitive dependency security remediation
+configurations.named('checkstyle') {
+    resolutionStrategy {
+        force 'com.google.guava:guava:33.7.2-jre'
+        force 'org.codehaus.plexus:plexus-utils:3.6.1'
+    }
+}
+
+// Lab 8 - NoHTTP transitive dependency security remediation
+configurations.named('nohttp') {
+    resolutionStrategy {
+        force 'com.google.guava:guava:33.7.2-jre'
+        force 'commons-beanutils:commons-beanutils:1.11.0'
+    }
+}
+
+// Lab 8 - Stable Checkstyle dependency resolution
+dependencies {
+    checkstyle 'commons-codec:commons-codec:1.23.0'
+    checkstyle 'org.checkerframework:checker-qual:3.52.1'
+}
+
+// Lab 8 - Ensure reproducible Gradle dependency resolution
+dependencyManagement {
+    applyMavenExclusions = false
 }

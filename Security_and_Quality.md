@@ -2,115 +2,44 @@
 
 ## 1. Tool Integration
 
-GitGuardian, Snyk and SonarQube Cloud were integrated into
-the Spring PetClinic CI/CD pipeline using GitHub Actions
-and Java 17.
+GitGuardian, Snyk and SonarQube Cloud are integrated into the Spring PetClinic GitHub Actions CI/CD pipeline using Java 17. GitGuardian scans commits for secrets. Snyk scans Maven dependencies, including tests (--dev), without applying ignore policies (--ignore-policy); High and Critical findings fail CI. SonarQube Cloud uses the Maven scanner and JaCoCo reports; on main pushes CI waits for the Quality Gate before publishing the JAR.
 
-GitGuardian scans commits for exposed secrets. Snyk performs
-Software Composition Analysis of Maven dependencies,
-including test dependencies (--dev), without policy
-exceptions (--ignore-policy). High and Critical findings
-block the pipeline.
-
-SonarQube Cloud uses the Maven scanner with extended source
-analysis and JaCoCo coverage reports. The pipeline waits
-for the Quality Gate result before publishing the JAR.
-
-Authentication uses GitHub Secrets: GITGUARDIAN_API_KEY,
-SNYK_TOKEN and SONAR_TOKEN. Third-party actions flagged
-by SonarQube were pinned to full commit hashes.
-Codecov was upgraded to v7.1.1 for coverage and JUnit reports.
-Existing CodeQL, Dependabot and Dependency Review controls
-were preserved.
+Authentication uses GitHub Secrets (GITGUARDIAN_API_KEY, SNYK_TOKEN, SONAR_TOKEN). Selected third-party actions are pinned to full commit SHAs. Codecov uploads coverage and JUnit reports. CodeQL, Dependabot and Dependency Review are retained; Dependency Review blocks newly introduced High/Critical vulnerabilities, while Dependabot reports existing default-branch alerts.
 
 ## 2. Security Findings
 
-The initial Snyk scan identified 46 High/Critical findings
-(14 Critical and 32 High). Spring Boot was upgraded to
-4.1.3, PostgreSQL to 42.7.15, Commons Codec to 1.23.0,
-Logback to 1.6.8 and Mockito to 5.25.0. Maven and Gradle
-dependency versions were aligned.
+The initial Snyk scan reported 46 High/Critical findings (14 Critical, 32 High). Spring Boot was upgraded to 4.1.3, PostgreSQL to 42.7.15, Commons Codec to 1.23.0, Logback to 1.6.8 and Mockito to 5.25.0. Maven and Gradle versions were aligned.
 
-The remaining JAXB vulnerability (CVE-2026-92877) was
-addressed by replacing the affected JAXB runtime with
-EclipseLink MOXy 4.0.10. Regression tests verified XML
-serialization and the actual JAXB provider. The temporary
-Snyk exception tracked in GitHub Issue #35 was removed.
+The JAXB vulnerability (CVE-2026-92877) was addressed by replacing the affected runtime with EclipseLink MOXy 4.0.10, validated by XML regression and provider tests. The temporary Snyk exception in issue #35 was removed. Jakarta Validation API was upgraded to 4.0.0-M1 to address SNYK-JAVA-JAKARTAVALIDATION-20936881.
 
-Jakarta Validation API was upgraded from 3.1.1 to 4.0.0-M1 to remediate the remaining Low vulnerability (SNYK-JAVA-JAKARTAVALIDATION-20936881). Maven and Gradle versions were aligned and the Gradle lockfile was selectively updated.
+Checkstyle and NoHTTP dependencies were remediated, including Guava 33.7.2-jre, Plexus Utils and Commons BeanUtils. Gradle dependency locks were updated. Maven plugin dependencies were also secured. Upgrading JGit and JGit SSH Apache to 7.8.1.202611041320-r removed EdDSA 0.3.0 (CVE-2020-36843) from the loaded build-tool class realms.
 
-Full Snyk scans without severity thresholds or policy exceptions detected zero vulnerabilities across 172 Maven, 108 Gradle runtime and 163 Gradle test dependencies. Both build systems passed all 133 tests, including database integration tests.
+Final local validation (2026-12-10): Snyk reported zero issues at Low or higher, with ignore policies disabled, across Maven (172 dependencies), Gradle Full (208), Checkstyle (38), production runtime (107) and test runtime (163). OSV returned zero advisories for 199 unique package/version pairs from 13 Maven plugin/extension realms and the censused Gradle NoHTTP configurations. These counts describe overlapping scan scopes, not a guarantee of absolute security.
 
-The previous SonarQube dependency analysis identified one Low risk in HdrHistogram 2.2.2 (CVE-2026-14686).
-
-GitGuardian historical scanning flagged a Docker Compose
-required-variable expression as a potential password.
-Manual inspection confirmed that the expression contained
-no secret. It was classified as a false positive.
-
-Additional improvements included secure DTO-based MVC
-binding, protection against mass assignment, prevention
-of sensitive configuration logging, removal of hardcoded
-Kubernetes credentials, container resource constraints,
-service account hardening and Gradle dependency locking.
+GitGuardian flagged a Docker Compose required-variable expression; manual inspection found no secret and classified it as a false positive. Further improvements included DTO-based MVC binding, mass-assignment protection, safer configuration logging, removal of hardcoded Kubernetes credentials, resource limits and service account hardening.
 
 ## 3. Code Quality Metrics
 
-Extended SonarQube analysis identified 61 open issues on
-the remediation branch. Subsequent corrections reduced
-the number to zero, with no accepted issues.
+Earlier SonarQube remediation reduced 61 open issues to zero without accepting issues. The following measurements are from the previously validated baseline, not a new scan of the final build-tool changes.
 
-The following SonarQube metrics refer to the validated baseline
-before the final Jakarta Validation upgrade.
-
-| Metric | Final result |
+| Metric | Baseline |
 | --- | --- |
 | Quality Gate | Passed |
-| Security | A |
-| Reliability | A |
-| Maintainability | A |
-| Open issues | 0 |
-| Accepted issues | 0 |
+| Security / Reliability / Maintainability | A / A / A |
+| Open / accepted issues | 0 / 0 |
 | Security hotspots | 0 |
 | Overall coverage | 96.9% |
 | New code coverage | 97.5% |
-| Overall and new code duplication | 0.0% |
+| Overall / new code duplication | 0.0% |
 
-Integration tests were strengthened with meaningful
-assertions. DTO duplication was removed, Thymeleaf
-accessibility and internationalization were improved,
-and corrupted UTF-8 translations were corrected.
+Integration tests, DTO reuse, Thymeleaf accessibility and translations were improved. Final local Maven and Gradle builds each passed 133 tests, with zero failures, errors or skips. Maven Checkstyle reported zero violations; JaCoCo gates passed (80% line, 75% branch, 100% class coverage per package). SBOM and git.properties generation succeeded. Earlier PIT results were 98% line coverage, 93% mutation coverage and 94% test strength; five domain JMH benchmarks ran successfully.
 
-Regression validation: Maven and Gradle each passed all
-133 tests, with zero failures, errors or skipped tests.
-PIT achieved 98% line coverage, 93% mutation coverage and
-94% test strength, preserving the original 80% thresholds.
-JMH identified 15 benchmarks; five domain benchmarks
-were successfully executed.
+## 4. Lessons Learned and Limitations
 
-CI run #73 passed all executed steps, including Snyk,
-GitGuardian, SonarQube and Codecov uploads.
+Complementary controls and regression tests are essential: a green Quality Gate is not proof that all dependencies are safe. Vulnerabilities should be fixed rather than hidden by ignore rules or weaker gates.
 
-## 4. Lessons Learned
+SonarQube previously reported a Low risk in HdrHistogram 2.2.2 (CVE-2026-14686), still present in the dependency tree; its status must be rechecked. Jakarta Validation 4.0.0-M1 is a prerelease not officially supported by Hibernate Validator 9.1; migrate to a compatible stable release when available. Generated AOT formatting/Checkstyle tasks remain disabled in Gradle. Oracle-specific analysis, the optional Arcmutate extension and real Kubernetes deployment were not fully validated.
 
-Security and quality require complementary controls:
-secret scanning, dependency analysis, static analysis,
-secure coding and regression testing.
+The prior CI validation is documented below. Final CI and dashboard checks for the build-tool remediation remain pending until integration into main.
 
-A successful Quality Gate alone does not guarantee that
-the entire codebase is free of issues. Both new and overall
-code must be reviewed. Vulnerabilities should be remediated
-rather than hidden through exclusions or weaker thresholds.
-
-Residual limitations are documented transparently.
-One previously detected Low dependency risk remains under observation. Jakarta Validation 4.0.0-M1 is a prerelease and is not officially supported by Hibernate Validator 9.1. Its adoption was validated through regression testing and security scans. Migration to a compatible stable release is recommended when available.
-The PL/SQL analyzer lacks an Oracle Data Dictionary, which
-limits four rules; PetClinic does not use Oracle.
-The optional Arcmutate Spring extension was not installed.
-Kubernetes deployment on a real cluster was not validated.
-
-These results were validated on lab8-final-security-remediation.
-Final integration checks on main remain required.
-
-Validation evidence:
 https://github.com/GennaroRea18/spring-petclinic/actions/runs/48282888678
