@@ -14,7 +14,7 @@ On 2026-12-10, Snyk reported zero findings at Low or higher without ignore polic
 
 ## 3. Code Quality and Validation
 
-CI run #83 passed on main (136d2db0, PR #38), including Sonar. Sonar remediation reduced 61 open issues to zero without accepts.
+CI #83 (136d2db0) and #91 (d5a1385, PR #40) passed, including Sonar. Sonar remediation reduced 61 open issues to zero without accepts.
 
 | Sonar metric | Result |
 | --- | --- |
@@ -31,10 +31,10 @@ Maven and Gradle each passed 133 tests, with no failures, errors or skips. Maven
 
 Temurin 17 moved from Ubuntu Jammy to Noble with OS updates and UID/GID 10001, retaining curl. Local AMD64 image scans: Snyk OS advisories fell from 29 to 21 (18 Medium, 3 Low); Trivy OS CVE/package findings fell from 180 to 59 (44 Medium, 15 Low), including 3 High to zero. Both found zero Critical/High or Java vulnerabilities in the candidate; no fixes were indicated for remaining OS findings. glibc was updated to 2.39-0ubuntu8.13. UBI was rejected because Snyk detected zero packages despite an RPM inventory of 149.
 
-Snyk IaC reported 12 to zero findings across two candidate manifests without ignores. Both use non-root UIDs, read-only roots, dropped capabilities, no privilege escalation and writable volumes. Docker H2 smoke test passed. Kubernetes 1.34.1 local test: PostgreSQL 18.4 and PetClinic both 1/1 Ready, zero restarts, HTTP 200, live/ready UP, and SQL count of 10 owners. Local testing used a locally built image and ClusterIP. Registry publication and final CI are separate checks.
+Snyk IaC reported 12 to zero findings across two candidate manifests without ignores. Both use non-root UIDs, read-only roots, dropped capabilities, no privilege escalation and writable volumes. Docker H2 smoke test passed. Kubernetes 1.34.1 local test: PostgreSQL 18.4 and PetClinic both 1/1 Ready, zero restarts, HTTP 200, live/ready UP, and SQL count of 10 owners. Local testing used a locally built image and ClusterIP. Docker Build #20 published AMD64/ARM64; OCI revision matched d5a1385. Published AMD64 Snyk: 18 Medium, 3 Low OS findings; zero in 102 identified Java dependencies, with incomplete identification.
 
 ## 5. Lessons and Limitations
 
-A green gate is not proof of absolute security. Sonar still reports one disputed Low dependency risk (HdrHistogram 2.2.2, CVE-2026-14686); it remains open. OS residual findings were not suppressed. Jakarta Validation 4.0.0-M1 is a prerelease; migrate to a supported stable version when available. Gradle generated AOT Checkstyle remains disabled. Oracle PL/SQL data dictionary and optional Arcmutate were not configured. Kubernetes is a demo with ephemeral database storage; PostgreSQL rules confirmed local/loopback trust and SCRAM-SHA-256 for other network connections. Production hardening, ARM64 runtime and the published image require separate validation. Dependency update PRs require validation.
+A green gate is not proof of absolute security. Sonar still reports one disputed Low dependency risk (HdrHistogram 2.2.2, CVE-2026-14686); it remains open. OS residual findings were not suppressed. Jakarta Validation 4.0.0-M1 is a prerelease; migrate to a supported stable version when available. Gradle generated AOT Checkstyle remains disabled. Oracle PL/SQL data dictionary and optional Arcmutate were not configured. Kubernetes is a demo with ephemeral database storage; PostgreSQL rules confirmed local/loopback trust and SCRAM-SHA-256 for other network connections. Production, ARM64 runtime and registry-image startup remain untested. PR #17: Java 21 incompatibility; #22: NoHTTP; #21: superseded Mockito update.
 
 Baseline commit: https://github.com/GennaroRea18/spring-petclinic/commit/136d2db0f03119bc923f89dad926904f734098f3
